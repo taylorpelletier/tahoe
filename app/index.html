@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2836">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tahoe 2027">
+<title>Tahoe 2027</title>
+<meta property="og:title" content="⛷️ Tahoe 2027 trip app">
+<meta property="og:description" content="The house, flights and cars, the mountain, food and the grocery list.">
+<meta property="og:image" content="https://taylorpelletier.github.io/tahoe/app/img/cover.jpg">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2836;--blue:#0b5a7a;--orange:#e0703a;--sun:#f08a4b;--teal:#8fc9d4;--ink:#13303f;--muted:#5b6f78;--line:#d8e2e4;--bg:#f5f8f8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Work Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:var(--orange);text-decoration:none}
+button{font:inherit;color:inherit}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+.bebas{font-family:'Bebas Neue',sans-serif;font-weight:400}
+.kick{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+.head{background:var(--navy);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 20px 18px}
+.head h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:44px;line-height:1;margin:4px 0 0}
+.body{padding:16px 20px 8px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+.pad{padding:12px 14px}
+.h2{font-family:'Bebas Neue',sans-serif;font-size:26px;margin:0}
+.sub{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center}
+.list>*{border-top:1px solid #e8eef0}.list>*:first-child{border-top:0}
+.warn{background:#fff4ec;border:1px solid #f3cdb3;border-radius:14px;padding:12px 14px}
+.warn b{color:#b34a14}
+.btn{display:block;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;text-align:center;padding:12px}
+.btn.or{background:var(--orange)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pill{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:13px;cursor:pointer}
+.pill.on{background:var(--sun);border-color:var(--sun);color:#1b0d05;font-weight:600}
+.hero{position:relative;height:288px;background:var(--navy)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:38% 30%;display:block}
+.hero .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,40,54,.1) 30%,rgba(13,40,54,.95))}
+.hero .t{position:absolute;left:20px;right:20px;bottom:20px;color:#fff}
+.stat{flex:1;padding:12px 14px}
+.stat .n{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:block;padding:14px;color:var(--ink)}
+.tile b{display:block;margin-top:8px}
+.week>div{display:flex;gap:12px;padding:11px 14px}
+.week span:first-child{width:62px;flex:none;font-weight:600;color:var(--orange)}
+.room{display:flex;gap:12px;padding:8px}
+.room img{width:96px;height:70px;border-radius:10px;object-fit:cover;flex:none}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.photos img{width:100%;height:116px;object-fit:cover;border-radius:12px;display:block}
+.av{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.time{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--orange);white-space:nowrap}
+.gh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#eaf3f5;border-radius:14px 14px 0 0;font-weight:600;font-size:14px}
+.gh span{font-size:12px;color:var(--blue)}
+.car{width:34px;height:34px;border-radius:10px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;flex:none}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days div{text-align:center;border-radius:10px;padding:8px 0;background:#fff;border:1px solid var(--line);font-size:11px;color:var(--muted)}
+.days b{display:block;font-size:15px;color:var(--ink)}
+.days .res{background:var(--orange);border-color:var(--orange);color:#fff}.days .res b{color:#fff}
+.days .off{background:#eef2f3;border-color:#eef2f3}
+.place{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
+.heart{min-width:56px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;flex:none}
+.heart.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.add{display:flex;gap:8px}
+input,select{min-height:46px;border-radius:12px;border:1px solid #c9d6d9;background:#fff;padding:0 12px;font:16px 'Work Sans',sans-serif;color:var(--ink);width:100%}
+.add input{flex:1}
+.add button{min-width:66px;border:0;border-radius:12px;background:var(--orange);color:#fff;font-weight:600;cursor:pointer}
+.item{display:flex;align-items:center;gap:12px;padding:11px 14px;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font-size:15px}
+.box{width:22px;height:22px;border-radius:6px;border:2px solid #9db4bc;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px}
+.got .box{background:var(--blue);border-color:var(--blue);color:#fff}
+.got .nm{text-decoration:line-through;color:#7a8b91}
+.x{border:0;background:transparent;color:#9db4bc;font-size:20px;min-width:36px;min-height:36px;cursor:pointer}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}.bar div{height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--navy);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav .in{display:flex;justify-content:space-around;width:100%;max-width:520px}
+nav a{flex:1;color:#cfe1e6;font-size:11px;text-align:center;padding:10px 2px 12px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav a svg{width:22px;height:22px}
+nav a.on{color:var(--sun);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(13,40,54,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:30}
+.empty{padding:14px;color:var(--muted);font-size:14px;text-align:center}
+.demo{background:#fff4ec;color:#b34a14;font-size:12px;text-align:center;padding:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<div id="demo" class="demo" hidden>Demo mode: changes stay on this phone until the shared list is connected.</div>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero"><img src="img/cover.jpg" alt="Lake Tahoe at sunset"><div class="fade"></div>
+    <div class="t"><div class="kick">Squaw Valley 2027 · Lake Tahoe</div>
+      <div class="bebas" style="font-size:52px;line-height:.9;margin-top:8px">Company About Business</div>
+      <div style="font-weight:300;font-size:20px;letter-spacing:.32em;color:var(--sun);margin-top:4px">ANNUAL RETREAT</div></div></div>
+  <div class="body">
+    <div class="row" style="gap:10px;align-items:stretch">
+      <div class="card stat"><div class="kick" style="color:var(--muted);font-size:11px">Countdown</div><div class="n" style="color:var(--orange)" id="count">—</div><div class="sub" id="countSub">until we land in Reno</div></div>
+      <div class="card stat"><div class="kick" style="color:var(--muted);font-size:11px">The crew</div><div class="n" style="color:var(--blue)">11 of us</div><div class="sub">4 couples · 3 singles</div></div>
+    </div>
+    <a href="#house" class="row" style="background:var(--navy);color:#fff;border-radius:16px;padding:16px;gap:14px">
+      <img src="img/hero.jpg" alt="" style="width:84px;height:84px;border-radius:12px;object-fit:cover">
+      <div><div class="kick" style="font-size:11px">Home base</div><div class="bebas" style="font-size:28px;line-height:1">Sunset Blue</div>
+        <div style="font-size:13px;color:#cfe1e6">4762 N Lake Blvd, Carnelian Bay</div>
+        <div style="font-size:13px;color:var(--sun);font-weight:600;margin-top:4px">Check in Sat 3/6 · <span data-c="checkIn"></span></div></div></a>
+    <div class="tiles">
+      <a href="#house" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><b>The House</b><span class="sub">Rooms, Wi-Fi, house rules</span></a>
+      <a href="#crew" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-5-5-2 1 3 6-5 2-2-2-1 1z"/></svg><b>Flights &amp; Cars</b><span class="sub">Who lands when</span></a>
+      <a href="#mountain" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg><b>The Mountain</b><span class="sub">Parking, lifts, shuttles</span></a>
+      <a href="#eat" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg><b>Eat &amp; Drink</b><span class="sub">Dinners, après, nights out</span></a>
+    </div>
+    <div><h2 class="h2">The week</h2>
+      <div class="card week list" style="margin-top:6px">
+        <div><span>Sat 6</span><span>Fly into Reno, groceries, check in</span></div>
+        <div><span>Sun 7</span><span>First ski day · parking reservation needed</span></div>
+        <div><span>Mon–Fri</span><span>Ski days, après, group dinners</span></div>
+        <div><span>Sat 13</span><span>Check out, fly home</span></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- HOUSE -->
+<section class="view" id="v-house">
+  <div class="hero" style="height:230px"><img src="img/hero.jpg" alt="Sunset Blue great room" style="object-position:center"><div class="fade"></div>
+    <div class="t" style="bottom:16px"><div class="kick">Lakefront · Carnelian Bay</div><div class="bebas" style="font-size:44px;line-height:1">Sunset Blue</div></div></div>
+  <div class="body">
+    <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <div class="card pad" style="text-align:center;padding:10px"><div class="sub" style="font-size:11px">WI-FI</div><b style="font-size:13px" data-c="wifi"></b></div>
+      <div class="card pad" style="text-align:center;padding:10px"><div class="sub" style="font-size:11px">CHECK OUT</div><b style="font-size:13px" data-c="checkOut"></b></div>
+      <div class="card pad" style="text-align:center;padding:10px"><div class="sub" style="font-size:11px">TO PALISADES</div><b style="font-size:13px">~23 min</b></div>
+    </div>
+    <a class="btn" id="mapLink" target="_blank" rel="noopener">Directions to the house ↗</a>
+    <div><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">Who sleeps where</h2></div>
+      <div class="card list" style="margin-top:6px" id="rooms"></div></div>
+    <div class="photos"><img src="img/tub.jpg" alt="Hot tub over the lake"><img src="img/kitchen.jpg" alt="Kitchen"></div>
+    <div class="warn"><b>House notes</b><div style="font-size:14px;margin-top:4px" data-c="houseNotes"></div></div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section class="view" id="v-crew">
+  <div class="head"><div class="kick">Reno-Tahoe (RNO) · 11 travelers</div><h1>Flights &amp; Cars</h1>
+    <div class="pills"><button class="pill on" data-mode="arr">Arrivals · Sat 3/6</button><button class="pill" data-mode="dep">Departures · Sat 3/13</button></div></div>
+  <div class="body">
+    <button class="btn or" id="addFlight">+ Add or edit my flights</button>
+    <div class="card pad"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">Rental cars</h2><span class="sub">RNO rental center</span></div>
+      <div class="list" id="cars" style="margin-top:4px"></div></div>
+    <div id="groups" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</section>
+
+<!-- MOUNTAIN -->
+<section class="view" id="v-mountain">
+  <div class="head"><div class="kick">Olympic Valley · ~23 min from the house</div><h1>Palisades Tahoe</h1>
+    <a href="https://www.palisadestahoe.com/mountain-information/snow-and-weather-report" target="_blank" rel="noopener" class="pill" style="display:inline-flex;align-items:center;margin-top:12px">Today's snow report ↗</a></div>
+  <div class="body">
+    <div><h2 class="h2">Parking this week</h2>
+      <div class="sub" style="margin-bottom:8px">Reservations have been required on weekends and holidays before 1 p.m. Weekdays are first come, first served. Confirm the 2026-27 dates closer to the trip.</div>
+      <div class="days"><div class="res">SUN<b>7</b>Reserve</div><div>MON<b>8</b>Open</div><div>TUE<b>9</b>Open</div><div>WED<b>10</b>Open</div><div>THU<b>11</b>Open</div><div>FRI<b>12</b>Open</div><div class="off">SAT<b>13</b>Home</div></div>
+      <a class="btn" style="margin-top:10px" href="https://parkpalisadestahoe.com" target="_blank" rel="noopener">Reserve Sunday parking ↗</a>
+      <div class="sub" style="margin-top:6px">Free spots for each weekend are released the week before.</div></div>
+    <div class="card pad"><b>Lot full? Take the shuttle</b><div class="sub">Free weekend shuttles have run from Truckee and Tahoe City to the Village.</div></div>
+    <div><h2 class="h2">Lifts to know</h2>
+      <div class="card list" style="margin-top:6px">
+        <div class="pad"><b>KT-22</b><div class="sub">The legendary steeps.</div></div>
+        <div class="pad"><b>Aerial Tram to High Camp</b><div class="sub">Lake views and an on-mountain drink.</div></div>
+        <div class="pad"><b>Base-to-Base Gondola</b><div class="sub">Links to the Alpine Meadows side.</div></div>
+      </div></div>
+    <div class="warn"><b>Meet-up spot</b><div style="font-size:14px;margin-top:2px" data-c="meetup"></div></div>
+  </div>
+</section>
+
+<!-- EAT -->
+<section class="view" id="v-eat">
+  <div class="head"><div class="kick">The Village · Tahoe City · Truckee</div><h1>Eat &amp; Drink</h1><div class="pills" id="eatTabs"></div></div>
+  <div class="body">
+    <div style="background:var(--orange);color:#fff;border-radius:14px;padding:12px 14px"><div class="kick" style="color:#fff;font-size:11px">Group dinner</div><div style="font-weight:600;font-size:16px" data-c="groupDinner"></div></div>
+    <div class="sub" id="eatBlurb"></div>
+    <div class="card list" id="places"></div>
+  </div>
+</section>
+
+<!-- LIST -->
+<section class="view" id="v-list">
+  <div class="head"><div class="kick">Shared with all 11</div><h1>Grocery List</h1><div style="font-size:13px;color:#cfe1e6;margin-top:4px" id="gSum"></div><div class="bar"><div id="gBar" style="width:0"></div></div></div>
+  <div class="body">
+    <form class="add" id="gForm"><label for="gIn" style="position:absolute;left:-9999px">Add an item</label><input id="gIn" placeholder="Add something… (e.g. coffee)" maxlength="80" autocomplete="off"><button type="submit">Add</button></form>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">To buy</h2><span class="sub">Tap to check off</span></div>
+    <div class="card list" id="gOpen"></div>
+    <h2 class="h2" style="color:var(--muted)">Got it</h2>
+    <div class="list" id="gDone" style="background:#eef2f3;border-radius:14px"></div>
+  </div>
+</section>
+</div>
+
+<nav><div class="in">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#house" data-v="house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9h18v11"/><path d="M3 14h18"/><path d="M7 9V6h4v3"/></svg>House</a>
+  <a href="#crew" data-v="crew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-5-5-2 1 3 6-5 2-2-2-1 1z"/></svg>Flights</a>
+  <a href="#mountain" data-v="mountain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Mountain</a>
+  <a href="#eat" data-v="eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg>Eat</a>
+  <a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>List</a>
+</div></nav>
+
+<div class="modal" id="flightModal"><form class="sheet" id="flightForm">
+  <h2 class="h2">My flights</h2><div class="sub">Times are local. Saving again with the same name updates your entry.</div>
+  <label for="fName">Your name</label><input id="fName" required maxlength="30">
+  <div class="kick" style="color:var(--blue);margin-top:14px">Arriving Sat 3/6</div>
+  <div class="two"><div><label for="fArrFrom">From</label><input id="fArrFrom" placeholder="BOS" maxlength="8"></div><div><label for="fArrTime">Lands at RNO</label><input id="fArrTime" type="time"></div></div>
+  <label for="fArrFlight">Flight</label><input id="fArrFlight" placeholder="e.g. JetBlue 123" maxlength="12">
+  <div class="kick" style="color:var(--blue);margin-top:14px">Leaving Sat 3/13</div>
+  <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime">Takes off</label><input id="fDepTime" type="time"></div></div>
+  <label for="fDepFlight">Flight</label><input id="fDepFlight" placeholder="e.g. JetBlue 456" maxlength="12">
+  <label for="fCar">Rental car</label><select id="fCar"></select>
+  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="fCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+</form></div>
+
+<div class="modal" id="nameModal"><form class="sheet" id="nameForm">
+  <h2 class="h2">Who's this?</h2><div class="sub">Your name goes next to things you add. You only need to do this once.</div>
+  <label for="whoIn">First name</label><input id="whoIn" required maxlength="30">
+  <button type="submit" class="btn or" style="margin-top:14px">Continue</button>
+</form></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ============ EDIT THIS SECTION ============ */
+const API_URL = ''; // paste your Apps Script Web app URL here, between the quotes
+const C = {
+  arrive: '2027-03-06T12:00:00-08:00',
+  checkIn: '[CHECK-IN TIME]',
+  checkOut: 'Sat 3/13 · [TIME]',
+  wifi: '[NETWORK]',
+  address: '4762 N Lake Blvd, Carnelian Bay, CA 96140',
+  houseNotes: 'Only one garage space in winter and 4 cars max, so we carpool. The steps down to the lake are steep. The neighbors have construction planned. Hot tub hours: [HOURS].',
+  meetup: 'Lunch at [SPOT] at [TIME]. Lost? Text the group.',
+  groupDinner: 'Wed 3/10 · [RESTAURANT] · table for 11',
+  rooms: [
+    ['br1', 'Bedroom 1 · King', 'Taylor & Sarah', 'Lake view'],
+    ['br2', 'Bedroom 2 · Cal king', 'Jeff & Jordan', 'Lake view'],
+    ['br3', 'Bedroom 3 · Two queens', '[Couple 3]', 'Second queen stays open'],
+    ['br4', 'Bedroom 4 · Double', '[Couple 4]', 'Built-in bed'],
+    ['br5', 'Bedroom 5 · Three twins', 'Jeremy, Brad, Dan', 'One bed each']
+  ],
+  cars: [
+    { n: '1', what: '[Company] · SUV', driver: '[Driver]' },
+    { n: '2', what: '[Company] · SUV', driver: '[Driver]' },
+    { n: '3', what: '[Company] · Minivan', driver: '[Driver]' }
+  ],
+  eat: {
+    apres: ['Right at the base, for right after last chair.', [
+      ['Le Chamois', 'The Village', 'The "Chammy." Pitchers and pizza by the lift.'],
+      ['The Slot Bar', 'The Village', 'Tiny dive covered in old skis. Shot-ski territory.'],
+      ['KT Base Bar', 'KT-22 base', 'Sun deck right where the run ends.'],
+      ['Rocker', 'The Village', 'Big whiskey list, hearty food, good music.'],
+      ['Auld Dubliner', 'The Village', 'Irish pub for a pint and a bite.']]],
+    dinner: ['Close to the house first, then worth the drive.', [
+      ['Gar Woods Grill & Pier', 'Carnelian Bay', 'Lakefront spot just up the road. Wet Woodies.'],
+      ['Moody’s Bistro', 'Truckee', 'Downtown Truckee dinner, live music some nights.'],
+      ['Bridgetender', 'Tahoe City', 'Casual burgers and beers on the river.'],
+      ['Spindleshanks', 'Tahoe Vista', 'Cozy American bistro on the lake.']]],
+    breakfast: ['Fuel up on the way to the mountain.', [
+      ['Fire Sign Café', 'Tahoe City', 'Local favorite. Go early: the line builds.'],
+      ['Log Cabin Caffe', 'Kings Beach', 'Big breakfasts a few minutes east of the house.']]],
+    night: ['For the nights we leave the hot tub.', [
+      ['Crystal Bay Club Casino', 'Crystal Bay, NV · ~13 min', 'Tables, a steakhouse and live shows over the state line.'],
+      ['Downtown Truckee', 'Truckee', 'Bar hop along Commercial Row.']]]
+  }
+};
+/* ============ END OF EDIT SECTION ============ */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
+let S = { groceries: [], flights: [], likes: [] };
+let mode = 'arr', eatTab = 'apres', pending = null;
+const demo = !API_URL;
+if (demo) { $('#demo').hidden = false; S = LS.get('demo', S); }
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 2600); }
+function who() { return LS.get('name', ''); }
+function needName(then) { if (who()) return then(); pending = then; $('#nameModal').classList.add('on'); $('#whoIn').focus(); }
+$('#nameForm').onsubmit = e => { e.preventDefault(); const n = $('#whoIn').value.trim(); if (!n) return; LS.set('name', n); $('#nameModal').classList.remove('on'); const p = pending; pending = null; p && p(); };
+
+async function load() {
+  if (demo) return render();
+  try { const r = await fetch(API_URL); const j = await r.json(); if (j.ok) { S = j.state; render(); } } catch (e) { toast("Can't reach the shared list right now"); }
+}
+async function send(body, local) {
+  if (demo) { local(); LS.set('demo', S); render(); return; }
+  local(); render();
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (j.ok) { S = j.state; render(); } else { toast(j.error || 'Something went wrong'); load(); }
+  } catch (e) { toast("Couldn't save. Check your connection."); load(); }
+}
+
+/* ---- static fills ---- */
+document.querySelectorAll('[data-c]').forEach(el => el.textContent = C[el.dataset.c]);
+$('#mapLink').href = 'https://maps.apple.com/?q=' + encodeURIComponent(C.address);
+$('#rooms').innerHTML = C.rooms.map(r => `<div class="room"><img src="img/${r[0]}.jpg" alt=""><div><b>${esc(r[1])}</b><div class="sub">${esc(r[2])}</div><div style="font-size:12px;color:var(--blue)">${esc(r[3])}</div></div></div>`).join('');
+$('#fCar').innerHTML = '<option value="">Not sure yet</option>' + C.cars.map(c => `<option value="${c.n}">Car ${c.n} · ${esc(c.driver)}</option>`).join('');
+(function countdown() {
+  const d = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
+  $('#count').textContent = d > 1 ? d + ' days' : d === 1 ? 'Tomorrow' : d === 0 ? 'Today!' : 'We’re here';
+  if (d <= 0) $('#countSub').textContent = 'Enjoy the snow';
+})();
+
+/* ---- flights ---- */
+const t12 = t => { if (!t) return '—'; const [h, m] = String(t).split(':').map(Number); if (isNaN(h)) return esc(t); return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? 'a' : 'p'); };
+const ini = n => esc(String(n).trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase());
+function renderCrew() {
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  const tk = mode === 'arr' ? 'arrTime' : 'depTime';
+  const fl = S.flights.slice().sort((a, b) => String(a[tk] || '99').localeCompare(String(b[tk] || '99')));
+  $('#cars').innerHTML = C.cars.map(c => {
+    const ppl = fl.filter(f => String(f.car) === c.n);
+    const times = ppl.map(p => p[tk]).filter(Boolean).sort();
+    const when = !times.length ? '' : mode === 'arr' ? 'Pick up after ' + t12(times[times.length - 1]) : 'Earliest flight ' + t12(times[0]);
+    return `<div class="row" style="padding:9px 0"><div class="car">${c.n}</div><div style="flex:1"><b style="font-size:14px">${esc(c.what)}</b><div class="sub" style="font-size:12px">${esc(c.driver)} drives · ${ppl.length} rider${ppl.length === 1 ? '' : 's'}</div></div><div style="font-size:12px;font-weight:600;color:var(--blue);text-align:right">${when}</div></div>`;
+  }).join('');
+  const groups = C.cars.map(c => ({ label: 'Car ' + c.n + ' · ' + c.driver, ppl: fl.filter(f => String(f.car) === c.n) }))
+    .concat([{ label: 'No car yet', ppl: fl.filter(f => !C.cars.some(c => c.n === String(f.car))) }]).filter(g => g.ppl.length);
+  $('#groups').innerHTML = !fl.length ? '<div class="card empty">No flights yet. Tap the orange button to add yours.</div>' : groups.map(g => `<div class="card"><div class="gh">${esc(g.label)}<span>${g.ppl.length}</span></div><div class="list">${g.ppl.map(p => {
+    const route = mode === 'arr' ? `${esc(p.arrFrom || '?')} → RNO · ${esc(p.arrFlight || '')}` : `RNO → ${esc(p.depTo || '?')} · ${esc(p.depFlight || '')}`;
+    return `<div class="row" style="padding:10px 14px"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="sub" style="font-size:12px">${route}</div></div><div class="time">${t12(p[tk])}</div></div>`;
+  }).join('')}</div></div>`).join('');
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; renderCrew(); });
+$('#addFlight').onclick = () => {
+  const me = S.flights.find(f => String(f.name).toLowerCase() === who().toLowerCase()) || {};
+  $('#fName').value = me.name || who(); $('#fArrFrom').value = me.arrFrom || ''; $('#fArrTime').value = me.arrTime || ''; $('#fArrFlight').value = me.arrFlight || '';
+  $('#fDepTo').value = me.depTo || ''; $('#fDepTime').value = me.depTime || ''; $('#fDepFlight').value = me.depFlight || ''; $('#fCar').value = me.car || '';
+  $('#flightModal').classList.add('on');
+};
+$('#fCancel').onclick = () => $('#flightModal').classList.remove('on');
+$('#flightForm').onsubmit = e => {
+  e.preventDefault();
+  const f = { name: $('#fName').value.trim(), arrFrom: $('#fArrFrom').value.trim().toUpperCase(), arrTime: $('#fArrTime').value, arrFlight: $('#fArrFlight').value.trim(),
+    depTo: $('#fDepTo').value.trim().toUpperCase(), depTime: $('#fDepTime').value, depFlight: $('#fDepFlight').value.trim(), car: $('#fCar').value };
+  if (!f.name) return;
+  if (!who()) LS.set('name', f.name);
+  $('#flightModal').classList.remove('on');
+  send({ action: 'saveFlight', flight: f }, () => { S.flights = S.flights.filter(x => String(x.name).toLowerCase() !== f.name.toLowerCase()).concat([f]); });
+  toast('Flights saved');
+};
+
+/* ---- eat ---- */
+const tabs = [['apres', 'Après'], ['dinner', 'Dinner'], ['breakfast', 'Breakfast'], ['night', 'Night out']];
+function renderEat() {
+  $('#eatTabs').innerHTML = tabs.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${l}</button>`).join('');
+  $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
+  const [blurb, list] = C.eat[eatTab];
+  $('#eatBlurb').textContent = blurb;
+  const me = who().toLowerCase();
+  $('#places').innerHTML = list.map(([n, w, d]) => {
+    const likes = S.likes.filter(l => l.place === n);
+    const mine = me && likes.some(l => String(l.name).toLowerCase() === me);
+    return `<div class="place"><div style="flex:1"><b style="font-size:16px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(w)}</div><div class="sub" style="margin-top:4px">${esc(d)}</div>${likes.length ? `<div style="font-size:12px;color:var(--orange);margin-top:4px">♥ ${likes.map(l => esc(l.name)).join(', ')}</div>` : ''}</div><button class="heart${mine ? ' on' : ''}" data-p="${esc(n)}" aria-label="Want to go to ${esc(n)}">${likes.length} ♥</button></div>`;
+  }).join('');
+  $('#places').querySelectorAll('.heart').forEach(b => b.onclick = () => needName(() => {
+    const place = b.dataset.p, name = who();
+    send({ action: 'toggleLike', place, name }, () => {
+      const i = S.likes.findIndex(l => l.place === place && String(l.name).toLowerCase() === name.toLowerCase());
+      if (i >= 0) S.likes.splice(i, 1); else S.likes.push({ place, name });
+    });
+  }));
+}
+
+/* ---- groceries ---- */
+function renderList() {
+  const open = S.groceries.filter(g => !g.got), done = S.groceries.filter(g => g.got);
+  $('#gSum').textContent = `${open.length} to buy · ${done.length} bought`;
+  $('#gBar').style.width = (S.groceries.length ? done.length / S.groceries.length * 100 : 0) + '%';
+  const row = g => `<div class="row${g.got ? ' got' : ''}" style="gap:0"><button class="item" data-id="${esc(g.id)}"><span class="box">${g.got ? '✓' : ''}</span><span class="nm" style="flex:1">${esc(g.name)}</span><span class="sub" style="font-size:12px">${esc(g.who)}</span></button><button class="x" data-del="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button></div>`;
+  $('#gOpen').innerHTML = open.length ? open.map(row).join('') : '<div class="empty">Nothing on the list. Add something above.</div>';
+  $('#gDone').innerHTML = done.map(row).join('');
+  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; send({ action: 'toggleItem', id }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = !g.got; }); });
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }); });
+}
+$('#gForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#gIn').value.trim(); if (!name) return;
+  needName(() => { $('#gIn').value = ''; send({ action: 'addItem', name, who: who() }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false }); }); });
+};
+
+/* ---- routing ---- */
+function render() { renderCrew(); renderEat(); renderList(); }
+function route() {
+  const v = (location.hash || '#home').slice(1);
+  const id = ['home', 'house', 'crew', 'mountain', 'eat', 'list'].includes(v) ? v : 'home';
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + id));
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === id));
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route(); render(); load();
+if (!demo) setInterval(() => { if (!document.hidden) load(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+}
+</script>
+</body>
+</html>
