@@ -60,6 +60,9 @@ button{font:inherit;color:inherit}
 .gh span{font-size:12px;color:var(--blue)}
 .addf{border:1.5px dashed #9db4bc;border-radius:10px;background:transparent;color:var(--orange);font-weight:600;font-size:14px;min-height:44px;padding:0 12px;cursor:pointer;white-space:nowrap}
 .prow{display:flex;gap:12px;align-items:center;padding:10px 14px;width:100%;border:0;background:transparent;text-align:left;cursor:pointer}
+.badge{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.b-late{background:#fff4ec;color:#b34a14}.b-cx{background:#b3261e;color:#fff}.b-ok{background:#e6f2ec;color:#1f6b45}
+.was{font-size:12px;color:#9db4bc;text-decoration:line-through;display:block;text-align:right}
 .car{width:34px;height:34px;border-radius:10px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;flex:none}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .days div{text-align:center;border-radius:10px;padding:8px 0;background:#fff;border:1px solid var(--line);font-size:11px;color:var(--muted)}
@@ -213,14 +216,18 @@ nav a.on{color:var(--sun);font-weight:600}
 </div></nav>
 
 <div class="modal" id="flightModal"><form class="sheet" id="flightForm">
-  <h2 class="h2" id="flightTitle">Flights</h2><div class="sub">Times are local. You can come back and edit anytime.</div>
+  <h2 class="h2" id="flightTitle">Flights</h2><div class="sub">Type a flight number and tap Look up. Times are local and update on their own.</div>
   <input id="fName" type="hidden">
   <div class="kick" style="color:var(--blue);margin-top:14px">Arriving Sat 3/6</div>
+  <label for="fArrFlight">Flight number</label>
+  <div class="add"><input id="fArrFlight" placeholder="e.g. B6 1234" maxlength="12" autocapitalize="characters"><button type="button" data-look="arr">Look up</button></div>
+  <div class="sub" id="arrMsg" style="margin-top:6px"></div>
   <div class="two"><div><label for="fArrFrom">From</label><input id="fArrFrom" placeholder="BOS" maxlength="8"></div><div><label for="fArrTime">Lands at RNO</label><input id="fArrTime" type="time"></div></div>
-  <label for="fArrFlight">Flight</label><input id="fArrFlight" placeholder="e.g. JetBlue 123" maxlength="12">
   <div class="kick" style="color:var(--blue);margin-top:14px">Leaving Sat 3/13</div>
-  <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime">Takes off</label><input id="fDepTime" type="time"></div></div>
-  <label for="fDepFlight">Flight</label><input id="fDepFlight" placeholder="e.g. JetBlue 456" maxlength="12">
+  <label for="fDepFlight">Flight number</label>
+  <div class="add"><input id="fDepFlight" placeholder="e.g. B6 5678" maxlength="12" autocapitalize="characters"><button type="button" data-look="dep">Look up</button></div>
+  <div class="sub" id="depMsg" style="margin-top:6px"></div>
+  <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime">Takes off from RNO</label><input id="fDepTime" type="time"></div></div>
   <label for="fCar">Rental car</label><select id="fCar"></select>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="fCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
@@ -337,10 +344,15 @@ function renderCrew() {
     .concat([{ label: 'Flights in, no car yet', ppl: fl.filter(f => !C.cars.some(c => c.n === String(f.car))) }]).filter(g => g.ppl.length);
   const person = p => {
     const route = mode === 'arr' ? `${esc(p.arrFrom || '?')} → RNO${p.arrFlight ? ' · ' + esc(p.arrFlight) : ''}` : `RNO → ${esc(p.depTo || '?')}${p.depFlight ? ' · ' + esc(p.depFlight) : ''}`;
-    return `<button class="prow" data-edit="${esc(p.name)}" aria-label="Edit ${esc(p.name)}'s flights"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="sub" style="font-size:12px">${route}</div></div><div class="time">${t12(p[tk])}</div></button>`;
+    const st = String(p[mode + 'Status'] || ''), sc = p[mode + 'Sched'], tm = p[tk];
+    const moved = sc && tm && String(sc) !== String(tm);
+    const badge = /cancel/i.test(st) ? '<span class="badge b-cx">Cancelled</span>' : /delay/i.test(st) || moved ? '<span class="badge b-late">' + (/delay/i.test(st) ? 'Delayed' : 'Changed') + '</span>' : /arrived|landed/i.test(st) ? '<span class="badge b-ok">Landed</span>' : /departed/i.test(st) ? '<span class="badge b-ok">Departed</span>' : '';
+    return `<button class="prow" data-edit="${esc(p.name)}" aria-label="Edit ${esc(p.name)}'s flights"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b>${badge}<div class="sub" style="font-size:12px">${route}</div></div><div>${moved ? `<span class="was">${t12(sc)}</span>` : ''}<div class="time">${t12(tm)}</div></div></button>`;
   };
   const html = groups.map(g => `<div class="card"><div class="gh">${esc(g.label)}<span>${g.ppl.length}</span></div><div class="list">${g.ppl.map(person).join('')}</div></div>`);
   if (missing.length) html.push(`<div class="card"><div class="gh" style="background:#fff4ec">Still need flights<span style="color:#b34a14">${missing.length} of ${C.crew.length}</span></div><div class="list">${missing.map(n => `<div class="row" style="padding:10px 14px"><div class="av" style="background:#c9d6d9">${ini(n)}</div><b style="flex:1">${esc(n)}</b><button class="addf" data-edit="${esc(n)}">+ Add flights</button></div>`).join('')}</div></div>`);
+  const ck = S.flights.map(f => Date.parse(f.checked)).filter(n => !isNaN(n)).sort((a, b) => b - a)[0];
+  if (ck) { const m = Math.round((Date.now() - ck) / 6e4); html.push(`<div class="sub" style="text-align:center">Flight times checked ${m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' hr' : Math.round(m / 1440) + ' days'} ago · updates automatically</div>`); }
   $('#groups').innerHTML = html.join('');
   $('#groups').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openFlight(b.dataset.edit));
 }
@@ -349,14 +361,39 @@ function openFlight(name) {
   const me = S.flights.find(f => String(f.name).toLowerCase() === String(name).toLowerCase()) || {};
   $('#fName').value = me.name || name; $('#fArrFrom').value = me.arrFrom || ''; $('#fArrTime').value = me.arrTime || ''; $('#fArrFlight').value = me.arrFlight || '';
   $('#fDepTo').value = me.depTo || ''; $('#fDepTime').value = me.depTime || ''; $('#fDepFlight').value = me.depFlight || ''; $('#fCar').value = me.car || '';
+  LK = { arrSched: me.arrSched || '', arrStatus: me.arrStatus || '', depSched: me.depSched || '', depStatus: me.depStatus || '' };
+  $('#arrMsg').textContent = ''; $('#depMsg').textContent = '';
+  document.querySelectorAll('[data-look]').forEach(b => b.hidden = !S.lookups && !demo);
   $('#flightTitle').textContent = (me.name ? 'Edit ' : 'Add ') + (me.name || name) + '’s flights';
   $('#flightModal').classList.add('on');
 }
+let LK = {};
+document.querySelectorAll('[data-look]').forEach(b => b.onclick = async () => {
+  const dir = b.dataset.look, P = dir === 'arr' ? 'Arr' : 'Dep';
+  const num = $('#f' + P + 'Flight').value.trim(), msg = $('#' + dir + 'Msg');
+  if (!num) { msg.textContent = 'Type a flight number first.'; return; }
+  if (demo) { msg.textContent = 'Lookups work once the app is connected.'; return; }
+  b.disabled = true; msg.textContent = 'Looking up ' + num.toUpperCase() + ' on ' + (dir === 'arr' ? 'Sat 3/6' : 'Sat 3/13') + '…';
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lookup', number: num, dir }) });
+    const j = await r.json();
+    if (!j.ok) msg.textContent = j.error + '. You can type the details below instead.';
+    else if (!j.result) msg.textContent = 'No ' + num.toUpperCase() + (dir === 'arr' ? ' into Reno on 3/6' : ' out of Reno on 3/13') + ' yet. Type the details below instead.';
+    else {
+      const x = j.result;
+      $('#f' + P + 'Flight').value = x.number;
+      if (dir === 'arr') { $('#fArrFrom').value = x.other; $('#fArrTime').value = x.time; LK.arrSched = x.sched; LK.arrStatus = x.status; }
+      else { $('#fDepTo').value = x.other; $('#fDepTime').value = x.time; LK.depSched = x.sched; LK.depStatus = x.status; }
+      msg.textContent = '✓ ' + (x.airline ? x.airline + ' · ' : '') + (dir === 'arr' ? x.other + ' → RNO, lands ' : 'RNO → ' + x.other + ', leaves ') + t12(x.time) + '. Tap Save.';
+    }
+  } catch (e) { msg.textContent = "Couldn't reach the lookup. Type the details below instead."; }
+  b.disabled = false;
+});
 $('#fCancel').onclick = () => $('#flightModal').classList.remove('on');
 $('#flightForm').onsubmit = e => {
   e.preventDefault();
   const f = { name: $('#fName').value.trim(), arrFrom: $('#fArrFrom').value.trim().toUpperCase(), arrTime: $('#fArrTime').value, arrFlight: $('#fArrFlight').value.trim(),
-    depTo: $('#fDepTo').value.trim().toUpperCase(), depTime: $('#fDepTime').value, depFlight: $('#fDepFlight').value.trim(), car: $('#fCar').value };
+    depTo: $('#fDepTo').value.trim().toUpperCase(), depTime: $('#fDepTime').value, depFlight: $('#fDepFlight').value.trim(), car: $('#fCar').value, ...LK };
   if (!f.name) return;
   $('#flightModal').classList.remove('on');
   send({ action: 'saveFlight', flight: f }, () => { S.flights = S.flights.filter(x => String(x.name).toLowerCase() !== f.name.toLowerCase()).concat([f]); });
