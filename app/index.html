@@ -63,6 +63,8 @@ button{font:inherit;color:inherit}
 .badge{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
 .b-late{background:#fff4ec;color:#b34a14}.b-cx{background:#b3261e;color:#fff}.b-ok{background:#e6f2ec;color:#1f6b45}
 .was{font-size:12px;color:#9db4bc;text-decoration:line-through;display:block;text-align:right}
+.apt{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;background:#eaf3f5;color:var(--blue)}
+.apt.sfo{background:#fff1e6;color:#b34a14}
 .car{width:34px;height:34px;border-radius:10px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;flex:none}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .days div{text-align:center;border-radius:10px;padding:8px 0;background:#fff;border:1px solid var(--line);font-size:11px;color:var(--muted)}
@@ -153,10 +155,10 @@ nav a.on{color:var(--sun);font-weight:600}
 
 <!-- CREW -->
 <section class="view" id="v-crew">
-  <div class="head"><div class="kick">Reno-Tahoe (RNO) · 11 travelers</div><h1>Flights &amp; Cars</h1>
+  <div class="head"><div class="kick">Reno (RNO) + San Francisco (SFO) · 11 travelers</div><h1>Flights &amp; Cars</h1>
     <div class="pills"><button class="pill on" data-mode="arr">Arrivals · Sat 3/6</button><button class="pill" data-mode="dep">Departures · Sat 3/13</button></div></div>
   <div class="body">
-    <div class="card pad"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">Rental cars</h2><span class="sub">RNO rental center</span></div>
+    <div class="card pad"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">Rental cars</h2><span class="sub">RNO + SFO</span></div>
       <div class="list" id="cars" style="margin-top:4px"></div></div>
     <div id="groups" style="display:flex;flex-direction:column;gap:10px"></div>
   </div>
@@ -218,18 +220,25 @@ nav a.on{color:var(--sun);font-weight:600}
 <div class="modal" id="flightModal"><form class="sheet" id="flightForm">
   <h2 class="h2" id="flightTitle">Flights</h2><div class="sub">Type a flight number and tap Look up. Times are local and update on their own.</div>
   <input id="fName" type="hidden">
-  <div class="kick" style="color:var(--blue);margin-top:14px">Arriving Sat 3/6</div>
+  <div class="kick" style="color:var(--blue);margin-top:14px" id="kArr">Arriving Sat 3/6</div>
   <label for="fArrFlight">Flight number</label>
   <div class="add"><input id="fArrFlight" placeholder="e.g. B6 1234" maxlength="12" autocapitalize="characters"><button type="button" data-look="arr">Look up</button></div>
   <div class="sub" id="arrMsg" style="margin-top:6px"></div>
-  <div class="two"><div><label for="fArrFrom">From</label><input id="fArrFrom" placeholder="BOS" maxlength="8"></div><div><label for="fArrTime">Lands at RNO</label><input id="fArrTime" type="time"></div></div>
+  <div class="two"><div><label for="fArrFrom">From</label><input id="fArrFrom" placeholder="BOS" maxlength="8"></div><div><label for="fArrTime" id="lArr">Lands at RNO</label><input id="fArrTime" type="time"></div></div>
   <div class="kick" style="color:var(--blue);margin-top:14px">Leaving Sat 3/13</div>
   <label for="fDepFlight">Flight number</label>
   <div class="add"><input id="fDepFlight" placeholder="e.g. B6 5678" maxlength="12" autocapitalize="characters"><button type="button" data-look="dep">Look up</button></div>
   <div class="sub" id="depMsg" style="margin-top:6px"></div>
-  <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime">Takes off from RNO</label><input id="fDepTime" type="time"></div></div>
+  <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime" id="lDep">Takes off from RNO</label><input id="fDepTime" type="time"></div></div>
   <label for="fCar">Rental car</label><select id="fCar"></select>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="fCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+</form></div>
+
+<div class="modal" id="carModal"><form class="sheet" id="carForm">
+  <h2 class="h2" id="carTitle">Car</h2><div class="sub" id="carSub"></div>
+  <label for="cCompany">Rental company</label><input id="cCompany" placeholder="e.g. Hertz" maxlength="30">
+  <label for="cDriver">Driver</label><select id="cDriver"></select>
+  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="cCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
 
 <div class="modal" id="nameModal"><form class="sheet" id="nameForm">
@@ -259,11 +268,12 @@ const C = {
     ['br4', 'Bedroom 4 · Double', 'One couple', 'Built-in bed'],
     ['br5', 'Bedroom 5 · Three twins', 'Ben, Brennan, Dan', 'One bed each']
   ],
-  crew: ['Taylor', 'Sarah', 'Jeremy', 'Syd', 'Jeff', 'Jordan', 'Brad', 'Britt', 'Ben', 'Brennan', 'Dan'],
+  crew: ['Taylor', 'Sarah', 'Jeremy', 'Sydney', 'Jeff', 'Jordan', 'Brad', 'Brittany', 'Ben', 'Brennan', 'Dan'],
+  airports: { Brad: 'SFO', Brittany: 'SFO' }, // everyone else flies into RNO
   cars: [
-    { n: '1', what: '[Company] · SUV', driver: '[Driver]' },
-    { n: '2', what: '[Company] · SUV', driver: '[Driver]' },
-    { n: '3', what: '[Company] · Minivan', driver: '[Driver]' }
+    { n: '1', type: 'Full-size SUV', at: 'RNO' },
+    { n: '2', type: 'Full-size SUV', at: 'RNO' },
+    { n: '3', type: 'Midsize SUV', at: 'SFO', driver: 'Brad', note: 'Driving up from San Francisco · ~3.5 hr' }
   ],
   eat: {
     apres: ['Right at the base, for right after last chair.', [
@@ -290,7 +300,9 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
-let S = { groceries: [], flights: [], likes: [] };
+var S = { groceries: [], flights: [], likes: [], cars: [] };
+function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
+function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
 let mode = 'arr', eatTab = 'apres', pending = null;
 const demo = !API_URL;
 if (demo) { $('#demo').hidden = false; S = LS.get('demo', S); }
@@ -318,7 +330,7 @@ async function send(body, local) {
 document.querySelectorAll('[data-c]').forEach(el => el.textContent = C[el.dataset.c]);
 $('#mapLink').href = 'https://maps.apple.com/?q=' + encodeURIComponent(C.address);
 $('#rooms').innerHTML = C.rooms.map(r => `<div class="room"><img src="img/${r[0]}.jpg" alt=""><div><b>${esc(r[1])}</b><div class="sub">${esc(r[2])}</div><div style="font-size:12px;color:var(--blue)">${esc(r[3])}</div></div></div>`).join('');
-$('#fCar').innerHTML = '<option value="">Not sure yet</option>' + C.cars.map(c => `<option value="${c.n}">Car ${c.n} · ${esc(c.driver)}</option>`).join('');
+$('#fCar').innerHTML = '<option value="">Not sure yet</option>' + C.cars.map(c => `<option value="${c.n}">${esc(carName(c))}</option>`).join('');
 (function countdown() {
   const d = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
   $('#count').textContent = d > 1 ? d + ' days' : d === 1 ? 'Tomorrow' : d === 0 ? 'Today!' : 'We’re here';
@@ -327,6 +339,9 @@ $('#fCar').innerHTML = '<option value="">Not sure yet</option>' + C.cars.map(c =
 
 /* ---- flights ---- */
 const t12 = t => { if (!t) return '—'; const [h, m] = String(t).split(':').map(Number); if (isNaN(h)) return esc(t); return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? 'a' : 'p'); };
+const ap = n => { const k = Object.keys(C.airports || {}).find(x => x.toLowerCase() === String(n).trim().toLowerCase()); return k ? C.airports[k] : 'RNO'; };
+const aptTag = a => `<span class="apt${a === 'SFO' ? ' sfo' : ''}">${esc(a)}</span>`;
+let FA = 'RNO';
 const ini = n => esc(String(n).trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase());
 function renderCrew() {
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
@@ -336,21 +351,24 @@ function renderCrew() {
     const ppl = fl.filter(f => String(f.car) === c.n);
     const times = ppl.map(p => p[tk]).filter(Boolean).sort();
     const when = !times.length ? '' : mode === 'arr' ? 'Pick up after ' + t12(times[times.length - 1]) : 'Earliest flight ' + t12(times[0]);
-    return `<div class="row" style="padding:9px 0"><div class="car">${c.n}</div><div style="flex:1"><b style="font-size:14px">${esc(c.what)}</b><div class="sub" style="font-size:12px">${esc(c.driver)} drives · ${ppl.length} rider${ppl.length === 1 ? '' : 's'}</div></div><div style="font-size:12px;font-weight:600;color:var(--blue);text-align:right">${when}</div></div>`;
+    const ci = carInfo(c), full = ci.company && ci.driver;
+    return `<div class="row" style="padding:9px 0"><div class="car">${c.n}</div><div style="flex:1"><b style="font-size:14px">${ci.company ? esc(ci.company) + ' · ' : ''}${esc(c.type)}</b>${aptTag(c.at || 'RNO')}<div class="sub" style="font-size:12px">${ci.driver ? esc(ci.driver) + ' drives' : 'Driver TBD'} · ${ppl.length} rider${ppl.length === 1 ? '' : 's'}${c.note ? ' · ' + esc(c.note) : ''}</div>${when ? `<div style="font-size:12px;font-weight:600;color:var(--blue);margin-top:2px">${when}</div>` : ''}</div>${full ? `<button class="x" data-car="${c.n}" aria-label="Edit car ${c.n}" style="font-size:14px;color:var(--blue);min-width:44px">Edit</button>` : `<button class="addf" data-car="${c.n}">+ Add info</button>`}</div>`;
   }).join('');
+  $('#cars').querySelectorAll('[data-car]').forEach(b => b.onclick = () => openCar(b.dataset.car));
   const known = n => fl.find(f => String(f.name).toLowerCase() === String(n).toLowerCase());
   const missing = C.crew.filter(n => !known(n));
-  const groups = C.cars.map(c => ({ label: 'Car ' + c.n + ' · ' + c.driver, ppl: fl.filter(f => String(f.car) === c.n) }))
+  const groups = C.cars.map(c => ({ label: carName(c) + ((c.at || 'RNO') !== 'RNO' ? ' · from ' + c.at : ''), ppl: fl.filter(f => String(f.car) === c.n) }))
     .concat([{ label: 'Flights in, no car yet', ppl: fl.filter(f => !C.cars.some(c => c.n === String(f.car))) }]).filter(g => g.ppl.length);
   const person = p => {
-    const route = mode === 'arr' ? `${esc(p.arrFrom || '?')} → RNO${p.arrFlight ? ' · ' + esc(p.arrFlight) : ''}` : `RNO → ${esc(p.depTo || '?')}${p.depFlight ? ' · ' + esc(p.depFlight) : ''}`;
+    const A = esc(p.airport || ap(p.name));
+    const route = mode === 'arr' ? `${esc(p.arrFrom || '?')} → ${A}${p.arrFlight ? ' · ' + esc(p.arrFlight) : ''}` : `${A} → ${esc(p.depTo || '?')}${p.depFlight ? ' · ' + esc(p.depFlight) : ''}`;
     const st = String(p[mode + 'Status'] || ''), sc = p[mode + 'Sched'], tm = p[tk];
     const moved = sc && tm && String(sc) !== String(tm);
     const badge = /cancel/i.test(st) ? '<span class="badge b-cx">Cancelled</span>' : /delay/i.test(st) || moved ? '<span class="badge b-late">' + (/delay/i.test(st) ? 'Delayed' : 'Changed') + '</span>' : /arrived|landed/i.test(st) ? '<span class="badge b-ok">Landed</span>' : /departed/i.test(st) ? '<span class="badge b-ok">Departed</span>' : '';
     return `<button class="prow" data-edit="${esc(p.name)}" aria-label="Edit ${esc(p.name)}'s flights"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b>${badge}<div class="sub" style="font-size:12px">${route}</div></div><div>${moved ? `<span class="was">${t12(sc)}</span>` : ''}<div class="time">${t12(tm)}</div></div></button>`;
   };
   const html = groups.map(g => `<div class="card"><div class="gh">${esc(g.label)}<span>${g.ppl.length}</span></div><div class="list">${g.ppl.map(person).join('')}</div></div>`);
-  if (missing.length) html.push(`<div class="card"><div class="gh" style="background:#fff4ec">Still need flights<span style="color:#b34a14">${missing.length} of ${C.crew.length}</span></div><div class="list">${missing.map(n => `<div class="row" style="padding:10px 14px"><div class="av" style="background:#c9d6d9">${ini(n)}</div><b style="flex:1">${esc(n)}</b><button class="addf" data-edit="${esc(n)}">+ Add flights</button></div>`).join('')}</div></div>`);
+  if (missing.length) html.push(`<div class="card"><div class="gh" style="background:#fff4ec">Still need flights<span style="color:#b34a14">${missing.length} of ${C.crew.length}</span></div><div class="list">${missing.map(n => `<div class="row" style="padding:10px 14px"><div class="av" style="background:#c9d6d9">${ini(n)}</div><b style="flex:1">${esc(n)}${ap(n) !== 'RNO' ? aptTag(ap(n)) : ''}</b><button class="addf" data-edit="${esc(n)}">+ Add flights</button></div>`).join('')}</div></div>`);
   const ck = S.flights.map(f => Date.parse(f.checked)).filter(n => !isNaN(n)).sort((a, b) => b - a)[0];
   if (ck) { const m = Math.round((Date.now() - ck) / 6e4); html.push(`<div class="sub" style="text-align:center">Flight times checked ${m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' hr' : Math.round(m / 1440) + ' days'} ago · updates automatically</div>`); }
   $('#groups').innerHTML = html.join('');
@@ -361,11 +379,39 @@ function openFlight(name) {
   const me = S.flights.find(f => String(f.name).toLowerCase() === String(name).toLowerCase()) || {};
   $('#fName').value = me.name || name; $('#fArrFrom').value = me.arrFrom || ''; $('#fArrTime').value = me.arrTime || ''; $('#fArrFlight').value = me.arrFlight || '';
   $('#fDepTo').value = me.depTo || ''; $('#fDepTime').value = me.depTime || ''; $('#fDepFlight').value = me.depFlight || ''; $('#fCar').value = me.car || '';
+  FA = me.airport || ap(name);
+  $('#lArr').textContent = 'Lands at ' + FA; $('#lDep').textContent = 'Takes off from ' + FA;
+  $('#kArr').textContent = 'Arriving Sat 3/6' + (FA !== 'RNO' ? ' · into ' + FA : '');
+  const okCars = C.cars.filter(c => (c.at || 'RNO') === FA);
+  $('#fCar').innerHTML = '<option value="">Not sure yet</option>' + okCars.map(c => `<option value="${c.n}">${esc(carName(c))}</option>`).join('');
+  $('#fCar').value = me.car || (okCars.length === 1 ? okCars[0].n : '');
   LK = { arrSched: me.arrSched || '', arrStatus: me.arrStatus || '', depSched: me.depSched || '', depStatus: me.depStatus || '' };
   $('#arrMsg').textContent = ''; $('#depMsg').textContent = '';
   $('#flightTitle').textContent = (me.name ? 'Edit ' : 'Add ') + (me.name || name) + '’s flights';
   $('#flightModal').classList.add('on');
 }
+let CN = '';
+function openCar(n) {
+  const c = C.cars.find(x => x.n === n); if (!c) return;
+  CN = n; const ci = carInfo(c);
+  $('#carTitle').textContent = 'Car ' + n + ' · ' + c.type;
+  $('#carSub').textContent = 'Picked up at ' + (c.at || 'RNO') + '. Everyone sees what you save here.';
+  $('#cCompany').value = ci.company;
+  const opts = C.crew.filter(p => ap(p) === (c.at || 'RNO'));
+  $('#cDriver').innerHTML = '<option value="">Not decided yet</option>' + opts.map(p => `<option>${esc(p)}</option>`).join('');
+  $('#cDriver').value = ci.driver;
+  $('#carModal').classList.add('on');
+}
+$('#cCancel').onclick = () => $('#carModal').classList.remove('on');
+$('#carForm').onsubmit = e => {
+  e.preventDefault();
+  const company = $('#cCompany').value.trim(), driver = $('#cDriver').value;
+  $('#carModal').classList.remove('on');
+  send({ action: 'saveCar', n: CN, company, driver }, () => {
+    S.cars = (S.cars || []).filter(r => String(r.n) !== CN).concat([{ n: CN, company, driver }]);
+  });
+  toast('Car ' + CN + ' saved');
+};
 let LK = {};
 document.querySelectorAll('[data-look]').forEach(b => b.onclick = async () => {
   const dir = b.dataset.look, P = dir === 'arr' ? 'Arr' : 'Dep';
@@ -374,16 +420,16 @@ document.querySelectorAll('[data-look]').forEach(b => b.onclick = async () => {
   if (demo) { msg.textContent = 'Lookups work once the app is connected.'; return; }
   b.disabled = true; msg.textContent = 'Looking up ' + num.toUpperCase() + ' on ' + (dir === 'arr' ? 'Sat 3/6' : 'Sat 3/13') + '…';
   try {
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lookup', number: num, dir }) });
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lookup', number: num, dir, airport: FA }) });
     const j = await r.json();
     if (!j.ok) msg.textContent = j.error + '. You can type the details below instead.';
-    else if (!j.result) msg.textContent = 'No ' + num.toUpperCase() + (dir === 'arr' ? ' into Reno on 3/6' : ' out of Reno on 3/13') + ' yet. Type the details below instead.';
+    else if (!j.result) msg.textContent = 'No ' + num.toUpperCase() + (dir === 'arr' ? ' into ' + FA + ' on 3/6' : ' out of ' + FA + ' on 3/13') + ' yet. Type the details below instead.';
     else {
       const x = j.result;
       $('#f' + P + 'Flight').value = x.number;
       if (dir === 'arr') { $('#fArrFrom').value = x.other; $('#fArrTime').value = x.time; LK.arrSched = x.sched; LK.arrStatus = x.status; }
       else { $('#fDepTo').value = x.other; $('#fDepTime').value = x.time; LK.depSched = x.sched; LK.depStatus = x.status; }
-      msg.textContent = '✓ ' + (x.airline ? x.airline + ' · ' : '') + (dir === 'arr' ? x.other + ' → RNO, lands ' : 'RNO → ' + x.other + ', leaves ') + t12(x.time) + '. Tap Save.';
+      msg.textContent = '✓ ' + (x.airline ? x.airline + ' · ' : '') + (dir === 'arr' ? x.other + ' → ' + FA + ', lands ' : FA + ' → ' + x.other + ', leaves ') + t12(x.time) + '. Tap Save.';
     }
   } catch (e) { msg.textContent = "Couldn't reach the lookup. Type the details below instead."; }
   b.disabled = false;
@@ -392,7 +438,7 @@ $('#fCancel').onclick = () => $('#flightModal').classList.remove('on');
 $('#flightForm').onsubmit = e => {
   e.preventDefault();
   const f = { name: $('#fName').value.trim(), arrFrom: $('#fArrFrom').value.trim().toUpperCase(), arrTime: $('#fArrTime').value, arrFlight: $('#fArrFlight').value.trim(),
-    depTo: $('#fDepTo').value.trim().toUpperCase(), depTime: $('#fDepTime').value, depFlight: $('#fDepFlight').value.trim(), car: $('#fCar').value, ...LK };
+    depTo: $('#fDepTo').value.trim().toUpperCase(), depTime: $('#fDepTime').value, depFlight: $('#fDepFlight').value.trim(), car: $('#fCar').value, airport: FA, ...LK };
   if (!f.name) return;
   $('#flightModal').classList.remove('on');
   send({ action: 'saveFlight', flight: f }, () => { S.flights = S.flights.filter(x => String(x.name).toLowerCase() !== f.name.toLowerCase()).concat([f]); });
