@@ -73,6 +73,10 @@ button{font:inherit;color:inherit}
 .days .off{background:#eef2f3;border-color:#eef2f3}
 .place{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
 .heart{min-width:56px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;flex:none}
+.ev .heart{align-self:flex-start}
+.ev{display:flex;gap:12px;padding:14px;border-top:1px solid var(--line)}.ev:first-child{border-top:0}
+.evd{flex:none;width:48px;border-radius:12px;background:#fff1e6;color:#b34a14;text-align:center;padding:6px 0;font-weight:700;line-height:1.1;align-self:flex-start}.evd small{display:block;font-size:10px;letter-spacing:.06em}.evd span{font-size:20px}
+.evtag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
 .heart.on{background:var(--orange);border-color:var(--orange);color:#fff}
 .add{display:flex;gap:8px}
 input,select{min-height:46px;border-radius:12px;border:1px solid #c9d6d9;background:#fff;padding:0 12px;font:16px 'Work Sans',sans-serif;color:var(--ink);width:100%}
@@ -112,7 +116,7 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="body">
     <div class="row" style="gap:10px;align-items:stretch">
       <div class="card stat"><div class="kick" style="color:var(--muted);font-size:11px">Countdown</div><div class="n" style="color:var(--orange)" id="count">—</div><div class="sub" id="countSub">until we land in Reno</div></div>
-      <div class="card stat"><div class="kick" style="color:var(--muted);font-size:11px">The crew</div><div class="n" style="color:var(--blue)">11 of us</div><div class="sub">4 couples · 3 singles</div></div>
+      <div class="card stat"><div class="kick" style="color:var(--muted);font-size:11px">Season snow</div><div class="n" style="color:var(--blue)" id="snow">—</div><div class="sub" id="snowSub">at Palisades this season</div></div>
     </div>
     <a href="#house" class="row" style="background:var(--navy);color:#fff;border-radius:16px;padding:16px;gap:14px">
       <img src="img/hero.jpg" alt="" style="width:84px;height:84px;border-radius:12px;object-fit:cover">
@@ -122,7 +126,7 @@ nav a.on{color:var(--sun);font-weight:600}
     <div class="tiles">
       <a href="#house" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><b>The House</b><span class="sub">Rooms, Wi-Fi, house rules</span></a>
       <a href="#crew" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-5-5-2 1 3 6-5 2-2-2-1 1z"/></svg><b>Flights &amp; Cars</b><span class="sub">Who lands when</span></a>
-      <a href="#mountain" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg><b>The Mountain</b><span class="sub">Parking, lifts, shuttles</span></a>
+      <a href="#mountain" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg><b>Ski</b><span class="sub">Parking, lifts, shuttles</span></a>
       <a href="#eat" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg><b>Eat &amp; Drink</b><span class="sub">Dinners, après, nights out</span></a>
     </div>
     <div><h2 class="h2">The week</h2>
@@ -195,6 +199,16 @@ nav a.on{color:var(--sun);font-weight:600}
   </div>
 </section>
 
+<!-- ACTIVITIES -->
+<section class="view" id="v-events">
+  <div class="head"><div class="kick">Around the lake · Mar 6–13</div><h1>Activities</h1></div>
+  <div class="body">
+    <button class="btn or" id="evAdd" style="width:100%">+ Add an event</button>
+    <div class="sub">Concerts, races and shows people have spotted for our week.</div>
+    <div class="card" id="events" style="padding:0"></div>
+  </div>
+</section>
+
 <!-- LIST -->
 <section class="view" id="v-list">
   <div class="head"><div class="kick">Shared with all 11</div><h1>Grocery List</h1><div style="font-size:13px;color:#cfe1e6;margin-top:4px" id="gSum"></div><div class="bar"><div id="gBar" style="width:0"></div></div></div>
@@ -212,7 +226,8 @@ nav a.on{color:var(--sun);font-weight:600}
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
   <a href="#house" data-v="house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9h18v11"/><path d="M3 14h18"/><path d="M7 9V6h4v3"/></svg>House</a>
   <a href="#crew" data-v="crew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-5-5-2 1 3 6-5 2-2-2-1 1z"/></svg>Flights</a>
-  <a href="#mountain" data-v="mountain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Mountain</a>
+  <a href="#mountain" data-v="mountain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Ski</a>
+  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3.1-5.4 3.1 1.2-6L3.3 9.3l6.1-.7z"/></svg>Events</a>
   <a href="#eat" data-v="eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg>Eat</a>
   <a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>List</a>
 </div></nav>
@@ -232,6 +247,16 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime" id="lDep">Takes off from RNO</label><input id="fDepTime" type="time"></div></div>
   <label for="fCar">Rental car</label><select id="fCar"></select>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="fCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+</form></div>
+
+<div class="modal" id="eventModal"><form class="sheet" id="eventForm">
+  <h2 class="h2">Add an event</h2><div class="sub">Everyone will see it on the Activities tab.</div>
+  <label for="eTitle">What</label><input id="eTitle" placeholder="e.g. Grateful Shred" maxlength="60" required>
+  <div class="two"><div><label for="eDay">Day</label><select id="eDay"></select></div><div><label for="eTime">Time</label><input id="eTime" placeholder="8:00 PM" maxlength="30"></div></div>
+  <label for="ePlace">Where</label><input id="ePlace" placeholder="e.g. Crystal Bay Casino" maxlength="80">
+  <label for="eLink">Link (optional)</label><input id="eLink" type="url" inputmode="url" placeholder="Tickets or event page" maxlength="300">
+  <label for="eNote">Note (optional)</label><input id="eNote" placeholder="Anything people should know" maxlength="200">
+  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="eCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
 </form></div>
 
 <div class="modal" id="carModal"><form class="sheet" id="carForm">
@@ -254,7 +279,7 @@ nav a.on{color:var(--sun);font-weight:600}
 const API_URL = 'https://script.google.com/macros/s/AKfycbxlzTRZvoC_Pw2KzUBzC3gmN9MMjDfU8p575q0TM1tsef_IgjvYMEoxxpaWlLnfh7EY/exec';
 const C = {
   arrive: '2027-03-06T12:00:00-08:00',
-  checkIn: '[CHECK-IN TIME]',
+  checkIn: '4:00 PM',
   checkOut: 'Sat 3/13 · [TIME]',
   wifi: '[NETWORK]',
   address: '4762 N Lake Blvd, Carnelian Bay, CA 96140',
@@ -300,7 +325,7 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
-var S = { groceries: [], flights: [], likes: [], cars: [] };
+var S = { groceries: [], flights: [], likes: [], cars: [], events: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
 let mode = 'arr', eatTab = 'apres', pending = null;
@@ -365,10 +390,10 @@ function renderCrew() {
     const st = String(p[mode + 'Status'] || ''), sc = p[mode + 'Sched'], tm = p[tk];
     const moved = sc && tm && String(sc) !== String(tm);
     const badge = /cancel/i.test(st) ? '<span class="badge b-cx">Cancelled</span>' : /delay/i.test(st) || moved ? '<span class="badge b-late">' + (/delay/i.test(st) ? 'Delayed' : 'Changed') + '</span>' : /arrived|landed/i.test(st) ? '<span class="badge b-ok">Landed</span>' : /departed/i.test(st) ? '<span class="badge b-ok">Departed</span>' : '';
-    return `<button class="prow" data-edit="${esc(p.name)}" aria-label="Edit ${esc(p.name)}'s flights"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b>${badge}<div class="sub" style="font-size:12px">${route}</div></div><div>${moved ? `<span class="was">${t12(sc)}</span>` : ''}<div class="time">${t12(tm)}</div></div></button>`;
+    return `<button class="prow" data-edit="${esc(p.name)}" aria-label="Edit ${esc(p.name)}'s flights"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b>${aptTag(p.airport || ap(p.name))}${badge}<div class="sub" style="font-size:12px">${route}</div></div><div>${moved ? `<span class="was">${t12(sc)}</span>` : ''}<div class="time">${t12(tm)}</div></div></button>`;
   };
-  const html = groups.map(g => `<div class="card"><div class="gh">${esc(g.label)}<span>${g.ppl.length}</span></div><div class="list">${g.ppl.map(person).join('')}</div></div>`);
-  if (missing.length) html.push(`<div class="card"><div class="gh" style="background:#fff4ec">Still need flights<span style="color:#b34a14">${missing.length} of ${C.crew.length}</span></div><div class="list">${missing.map(n => `<div class="row" style="padding:10px 14px"><div class="av" style="background:#c9d6d9">${ini(n)}</div><b style="flex:1">${esc(n)}${ap(n) !== 'RNO' ? aptTag(ap(n)) : ''}</b><button class="addf" data-edit="${esc(n)}">+ Add flights</button></div>`).join('')}</div></div>`);
+  const html = groups.map(g => `<div class="card"><div class="gh">${esc(g.label)}</div><div class="list">${g.ppl.map(person).join('')}</div></div>`);
+  if (missing.length) html.push(`<div class="card"><div class="gh" style="background:#fff4ec">Still need flights<span style="color:#b34a14">${missing.length} of ${C.crew.length}</span></div><div class="list">${missing.map(n => `<div class="row" style="padding:10px 14px"><div class="av" style="background:#c9d6d9">${ini(n)}</div><b style="flex:1">${esc(n)}${aptTag(ap(n))}</b><button class="addf" data-edit="${esc(n)}">+ Add flights</button></div>`).join('')}</div></div>`);
   const ck = S.flights.map(f => Date.parse(f.checked)).filter(n => !isNaN(n)).sort((a, b) => b - a)[0];
   if (ck) { const m = Math.round((Date.now() - ck) / 6e4); html.push(`<div class="sub" style="text-align:center">Flight times checked ${m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' hr' : Math.round(m / 1440) + ' days'} ago · updates automatically</div>`); }
   $('#groups').innerHTML = html.join('');
@@ -452,20 +477,41 @@ function renderEat() {
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
   const [blurb, list] = C.eat[eatTab];
   $('#eatBlurb').textContent = blurb;
-  const me = who().toLowerCase();
   $('#places').innerHTML = list.map(([n, w, d]) => {
-    const likes = S.likes.filter(l => l.place === n);
-    const mine = me && likes.some(l => String(l.name).toLowerCase() === me);
-    return `<div class="place"><div style="flex:1"><b style="font-size:16px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(w)}</div><div class="sub" style="margin-top:4px">${esc(d)}</div>${likes.length ? `<div style="font-size:12px;color:var(--orange);margin-top:4px">♥ ${likes.map(l => esc(l.name)).join(', ')}</div>` : ''}</div><button class="heart${mine ? ' on' : ''}" data-p="${esc(n)}" aria-label="Want to go to ${esc(n)}">${likes.length} ♥</button></div>`;
+    return `<div class="place"><div style="flex:1"><b style="font-size:16px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(w)}</div><div class="sub" style="margin-top:4px">${esc(d)}</div></div></div>`;
   }).join('');
-  $('#places').querySelectorAll('.heart').forEach(b => b.onclick = () => needName(() => {
-    const place = b.dataset.p, name = who();
-    send({ action: 'toggleLike', place, name }, () => {
-      const i = S.likes.findIndex(l => l.place === place && String(l.name).toLowerCase() === name.toLowerCase());
-      if (i >= 0) S.likes.splice(i, 1); else S.likes.push({ place, name });
-    });
-  }));
 }
+
+/* ---- activities ---- */
+const DOW = d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(2027, 2, d).getDay()];
+function renderEvents() {
+  const list = (S.events || []).slice().sort((a, b) => Number(a.day) - Number(b.day) || String(a.updated || '').localeCompare(String(b.updated || '')));
+  $('#events').innerHTML = list.length ? list.map(e => {
+    const d = Number(e.day) || 6;
+    const link = /^https?:\/\//i.test(e.link || '') ? e.link : '';
+    return `<div class="ev"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px;display:block">${esc(e.title)}</b>${e.time ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(e.time)}</div>` : ''}${e.place ? `<div class="sub" style="font-size:12px">${esc(e.place)}</div>` : ''}${e.note ? `<div class="sub" style="margin-top:4px">${esc(e.note)}</div>` : ''}<div style="display:flex;gap:14px;align-items:center;margin-top:6px;white-space:nowrap">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:var(--blue)">Details ›</a>` : ''}<span class="sub" style="font-size:11px">Added by ${esc(e.by || '?')}</span><button class="x" data-evdel="${esc(e.id)}" style="font-size:12px;min-height:32px;margin-left:auto" aria-label="Remove ${esc(e.title)}">Remove</button></div></div></div>`;
+  }).join('') : '<div class="sub" style="padding:14px">No events yet. Add the first one.</div>';
+  $('#events').querySelectorAll('[data-evdel]').forEach(b => b.onclick = () => {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
+    const id = b.dataset.evdel;
+    send({ action: 'deleteEvent', id }, () => { S.events = S.events.filter(x => x.id !== id); });
+  });
+}
+$('#evAdd').onclick = () => needName(() => {
+  $('#eventForm').reset();
+  $('#eDay').innerHTML = [6, 7, 8, 9, 10, 11, 12, 13].map(d => `<option value="${d}">${DOW(d)} 3/${d}</option>`).join('');
+  $('#eventModal').classList.add('on');
+});
+$('#eCancel').onclick = () => $('#eventModal').classList.remove('on');
+$('#eventForm').onsubmit = ev => {
+  ev.preventDefault();
+  const e = { title: $('#eTitle').value.trim(), day: $('#eDay').value, time: $('#eTime').value.trim(), place: $('#ePlace').value.trim(), link: $('#eLink').value.trim(), note: $('#eNote').value.trim(), by: who() };
+  if (!e.title) return;
+  if (e.link && !/^https?:\/\//i.test(e.link)) e.link = 'https://' + e.link;
+  $('#eventModal').classList.remove('on');
+  send(Object.assign({ action: 'addEvent' }, e), () => { S.events = (S.events || []).concat([Object.assign({ id: 'tmp' + Date.now(), updated: new Date().toISOString() }, e)]); });
+  toast('Event added');
+};
 
 /* ---- groceries ---- */
 function renderList() {
@@ -485,10 +531,26 @@ $('#gForm').onsubmit = e => {
 };
 
 /* ---- routing ---- */
-function render() { renderCrew(); renderEat(); renderList(); }
+// Season snowfall at Palisades (Open-Meteo weather model, refreshed at most once a day)
+async function loadSnow() {
+  const now = new Date(), y = now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1;
+  const today = now.toISOString().slice(0, 10), key = 'snow.' + today;
+  const show = v => { $('#snow').textContent = Math.round(v) + '″'; $('#snowSub').textContent = 'at Palisades this season'; };
+  const hit = LS.get(key, null); if (hit != null) return show(hit);
+  const last = LS.get('snowLast', null); if (last != null) show(last);
+  try {
+    const u = 'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=39.197&longitude=-120.235&elevation=2400'
+      + '&start_date=' + y + '-10-01&end_date=' + today + '&daily=snowfall_sum&precipitation_unit=inch&timezone=America%2FLos_Angeles';
+    const j = await (await fetch(u)).json();
+    const tot = (j.daily && j.daily.snowfall_sum || []).reduce((a, v) => a + (v || 0), 0);
+    LS.set(key, tot); LS.set('snowLast', tot); show(tot);
+  } catch (e) { if (last == null) $('#snowSub').textContent = 'snow report unavailable'; }
+}
+loadSnow();
+function render() { renderCrew(); renderEvents(); renderEat(); renderList(); }
 function route() {
   const v = (location.hash || '#home').slice(1);
-  const id = ['home', 'house', 'crew', 'mountain', 'eat', 'list'].includes(v) ? v : 'home';
+  const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + id));
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === id));
   window.scrollTo(0, 0);
