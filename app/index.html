@@ -50,12 +50,34 @@ button{font:inherit;color:inherit}
 .tile b{display:block;margin-top:8px}
 .week>div{display:flex;gap:12px;padding:11px 14px}
 .week span:first-child{width:62px;flex:none;font-weight:600;color:var(--orange)}
-.room{display:flex;gap:12px;padding:8px}
-.room img{width:96px;height:70px;border-radius:10px;object-fit:cover;flex:none}
+.lb-cover{position:relative;height:72vh;min-height:440px;max-height:640px;background:var(--navy)}
+.lb-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-cover .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,40,54,.05) 35%,rgba(13,40,54,.96))}
+.lb-cover .t{position:absolute;left:22px;right:22px;bottom:22px;color:#fff}
+.lb-specs{font-size:13px;letter-spacing:.04em;color:#cfe3e8;margin-top:6px}
+.lb-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lb-jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.lb-jump::-webkit-scrollbar{display:none}
+.lb-jump button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;min-height:36px}
+.lb-sec{padding:30px 0 6px;scroll-margin-top:8px}
+.lb-head{padding:0 22px 14px}
+.lb-kick{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+@font-face{font-family:'DM Serif Display';font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-400.woff2) format('woff2')}
+.lb-title{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:36px;line-height:1.05;margin:4px 0 0;color:var(--ink)}
+.lb-ph{display:flex;flex-direction:column;gap:4px}
+.lb-p{position:relative;aspect-ratio:3/2;background:linear-gradient(135deg,#e6edef,#d7e2e5);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#7c959c;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.lb-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lb-p svg{width:28px;height:28px}
+.lb-cap{position:absolute;left:12px;bottom:10px;background:rgba(13,40,54,.72);color:#fff;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:none;padding:4px 9px;border-radius:999px}
+.lb-list{list-style:none;margin:16px 22px 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.lb-list li{position:relative;padding-left:20px;font-size:15px;line-height:1.4}
+.lb-list li:before{content:'';position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--orange);border-radius:2px}
+.lb-who{display:inline-flex;align-items:center;gap:6px;margin:14px 22px 0;background:#eef5f6;color:var(--blue);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.lb-tbd{color:var(--muted)}
+.lb-note{margin:6px 22px 0}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .photos img{width:100%;height:116px;object-fit:cover;border-radius:12px;display:block}
 .av{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
-.time{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--orange);white-space:nowrap}
+.time{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--orange);white-space:nowrap;display:flex;align-items:center;justify-content:flex-end;gap:5px}.pico{width:17px;height:17px;flex:none;margin-top:-2px}
 .gh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#eaf3f5;border-radius:14px 14px 0 0;font-weight:600;font-size:14px}
 .gh span{font-size:12px;color:var(--blue)}
 .addf{border:1.5px dashed #9db4bc;border-radius:10px;background:transparent;color:var(--orange);font-weight:600;font-size:14px;min-height:44px;padding:0 12px;cursor:pointer;white-space:nowrap}
@@ -72,9 +94,11 @@ button{font:inherit;color:inherit}
 .days .res{background:var(--orange);border-color:var(--orange);color:#fff}.days .res b{color:#fff}
 .days .off{background:#eef2f3;border-color:#eef2f3}
 .place{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
+.placec+.placec{border-top:1px solid var(--line)}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
 .heart{min-width:56px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;flex:none}
 .ev .heart{align-self:flex-start}
-.ev{display:flex;gap:12px;padding:14px;border-top:1px solid var(--line)}.ev:first-child{border-top:0}
+.ev{display:flex;gap:12px;padding:14px;border-top:1px solid var(--line)}.ev:first-child,.evimg+.ev{border-top:0}
+.evimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-top:1px solid var(--line);background:#e8eef0}.evimg:first-child{border-top:0}
 .evd{flex:none;width:48px;border-radius:12px;background:#fff1e6;color:#b34a14;text-align:center;padding:6px 0;font-weight:700;line-height:1.1;align-self:flex-start}.evd small{display:block;font-size:10px;letter-spacing:.06em}.evd span{font-size:20px}
 .evtag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
 .heart.on{background:var(--orange);border-color:var(--orange);color:#fff}
@@ -141,20 +165,20 @@ nav a.on{color:var(--sun);font-weight:600}
 
 <!-- HOUSE -->
 <section class="view" id="v-house">
-  <div class="hero" style="height:230px"><img src="img/hero.jpg" alt="Sunset Blue great room" style="object-position:center"><div class="fade"></div>
-    <div class="t" style="bottom:16px"><div class="kick">Lakefront · Carnelian Bay</div><div class="bebas" style="font-size:44px;line-height:1">Sunset Blue</div></div></div>
-  <div class="body">
-    <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-      <div class="card pad" style="text-align:center;padding:10px"><div class="sub" style="font-size:11px">WI-FI</div><b style="font-size:13px" data-c="wifi"></b></div>
-      <div class="card pad" style="text-align:center;padding:10px"><div class="sub" style="font-size:11px">CHECK OUT</div><b style="font-size:13px" data-c="checkOut"></b></div>
-      <div class="card pad" style="text-align:center;padding:10px"><div class="sub" style="font-size:11px">TO PALISADES</div><b style="font-size:13px">~23 min</b></div>
+  <div class="lb-cover"><img src="img/hero.jpg" alt="Sunset Blue living room over the lake"><div class="fade"></div>
+    <div class="t"><div class="kick" style="color:#9fd3dd">Lakefront · Carnelian Bay · Our home for the week</div><div class="bebas" style="font-size:64px;line-height:.95;margin-top:4px">Sunset Blue</div><div class="lb-specs" data-c="houseSpecs"></div></div></div>
+  <div class="body" style="padding-top:18px">
+    <div class="lb-facts">
+      <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">CHECK IN</div><b style="font-size:14px">Sat 3/6 · <span data-c="checkIn"></span></b></div>
+      <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">CHECK OUT</div><b style="font-size:14px" data-c="checkOut"></b></div>
+      <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">WI-FI</div><b style="font-size:14px" data-c="wifi"></b></div>
+      <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">TO PALISADES</div><b style="font-size:14px">~23 min drive</b></div>
     </div>
     <a class="btn" id="mapLink" target="_blank" rel="noopener">Directions to the house ↗</a>
-    <div><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">Who sleeps where</h2></div>
-      <div class="card list" style="margin-top:6px" id="rooms"></div></div>
-    <div class="photos"><img src="img/tub.jpg" alt="Hot tub over the lake"><img src="img/kitchen.jpg" alt="Kitchen"></div>
-    <div class="warn"><b>House notes</b><div style="font-size:14px;margin-top:4px" data-c="houseNotes"></div></div>
+    <div class="lb-jump" id="lbJump"></div>
   </div>
+  <div id="lbRooms"></div>
+  <div class="body" style="padding-bottom:24px"><div class="warn"><b>Good to know</b><ul class="lb-list" id="lbNotes" style="margin:10px 0 0"></ul></div></div>
 </section>
 
 <!-- CREW -->
@@ -195,7 +219,7 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="body">
     <div style="background:var(--orange);color:#fff;border-radius:14px;padding:12px 14px"><div class="kick" style="color:#fff;font-size:11px">Group dinner</div><div style="font-weight:600;font-size:16px" data-c="groupDinner"></div></div>
     <div class="sub" id="eatBlurb"></div>
-    <div class="card list" id="places"></div>
+    <div class="card list" id="places" style="overflow:hidden;padding:0"></div>
   </div>
 </section>
 
@@ -205,7 +229,7 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="body">
     <button class="btn or" id="evAdd" style="width:100%">+ Add an event</button>
     <div class="sub">Concerts, races and shows people have spotted for our week.</div>
-    <div class="card" id="events" style="padding:0"></div>
+    <div class="card" id="events" style="padding:0;overflow:hidden"></div>
   </div>
 </section>
 
@@ -245,7 +269,6 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="add"><input id="fDepFlight" placeholder="e.g. B6 5678" maxlength="12" autocapitalize="characters"><button type="button" data-look="dep">Look up</button></div>
   <div class="sub" id="depMsg" style="margin-top:6px"></div>
   <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime" id="lDep">Takes off from RNO</label><input id="fDepTime" type="time"></div></div>
-  <label for="fCar">Rental car</label><select id="fCar"></select>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="fCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
 
@@ -255,6 +278,7 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="two"><div><label for="eDay">Day</label><select id="eDay"></select></div><div><label for="eTime">Time</label><input id="eTime" placeholder="8:00 PM" maxlength="30"></div></div>
   <label for="ePlace">Where</label><input id="ePlace" placeholder="e.g. Crystal Bay Casino" maxlength="80">
   <label for="eLink">Link (optional)</label><input id="eLink" type="url" inputmode="url" placeholder="Tickets or event page" maxlength="300">
+  <label for="eImg">Photo link (optional)</label><input id="eImg" type="url" inputmode="url" placeholder="Leave blank to use the event page's photo" maxlength="500">
   <label for="eNote">Note (optional)</label><input id="eNote" placeholder="Anything people should know" maxlength="200">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="eCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
 </form></div>
@@ -280,18 +304,42 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxlzTRZvoC_Pw2KzUBzC3gm
 const C = {
   arrive: '2027-03-06T12:00:00-08:00',
   checkIn: '4:00 PM',
-  checkOut: 'Sat 3/13 · [TIME]',
+  checkOut: 'Sat 3/13 · 10:00 AM',
   wifi: '[NETWORK]',
   address: '4762 N Lake Blvd, Carnelian Bay, CA 96140',
-  houseNotes: 'Only one garage space in winter and 4 cars max, so we carpool. The steps down to the lake are steep. The neighbors have construction planned. Hot tub hours: [HOURS].',
+  houseSpecs: '5 bedrooms · 8 beds · 4.5 baths · 3 levels · 100 ft of shoreline',
   meetup: 'Lunch at [SPOT] at [TIME]. Lost? Text the group.',
   groupDinner: 'Wed 3/10 · [RESTAURANT] · table for 11',
-  rooms: [
-    ['br1', 'Bedroom 1 · King', 'One couple', 'Lake view'],
-    ['br2', 'Bedroom 2 · Cal king', 'One couple', 'Lake view'],
-    ['br3', 'Bedroom 3 · Two queens', 'One couple', 'Second queen stays open'],
-    ['br4', 'Bedroom 4 · Double', 'One couple', 'Built-in bed'],
-    ['br5', 'Bedroom 5 · Three twins', 'Ben, Brennan, Dan', 'One bed each']
+  // House tab: one section per room. Photos: 'img/x.jpg' (in the app folder), a full https:// link, or '' for a placeholder.
+  // A photo can carry a label: ['img/x.jpg', 'Label'].
+  house: [
+    { id: 'great', kick: 'Common space · Main level', title: 'The Great Room', photos: [['img/hero.jpg', 'Living room'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-14de2cd7-full.jpg', 'Stone fireplace'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-40b6305b-full.jpg', 'Lake view']],
+      bullets: ['Open floor plan with a wall of big windows on the lake', 'Stone fireplace and wood-beam ceilings', 'TVs and a sound system'] },
+    { id: 'kitchen', kick: 'Common space', title: 'Kitchen & Dining', photos: [['img/kitchen.jpg', 'Kitchen'], ['', 'Dining table']],
+      bullets: ['Big kitchen built for cooking for a group', 'Coffee maker', 'Dining table seats [#]', 'Grill out on the deck'] },
+    { id: 'game', kick: 'Common space', title: 'Game Room', photos: [['', 'Game room'], ['', 'Arcade']],
+      bullets: ['Arcade games', '[What else is in here?]'] },
+    { id: 'br1', kick: 'Bedroom 1 · Floor 2', title: 'The Primary Suite', who: 'One couple', photos: [['img/br1.jpg', 'King bed'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-bedroom-1-primary-suite-king-floor-2-4f2f5f8b-full.jpg', 'Primary suite']],
+      bullets: ['King bed', 'Its own fireplace', 'Private en-suite bath with a four-head shower', 'Lake view'] },
+    { id: 'br2', kick: 'Bedroom 2 · Floor 2', title: 'The California King', who: 'One couple', photos: [['img/br2.jpg', 'California king'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-bedroom-2-california-king-floor-6a31444d-full.jpg', 'Bedroom 2']],
+      bullets: ['California king bed', 'Lake view', 'Bathroom: [en-suite or shared?]'] },
+    { id: 'br3', kick: 'Bedroom 3 · Floor 2', title: 'The Two Queens', who: 'One couple', photos: [['img/br3.jpg', 'Two queens']],
+      bullets: ['Two queen beds; the second one stays open', 'Bathroom: [en-suite or shared?]'] },
+    { id: 'br4', kick: 'Bedroom 4 · Floor 1', title: 'The Double', who: 'One couple', photos: [['img/br4.jpg', 'Double bed']],
+      bullets: ['Built-in double bed', 'Bathroom: [en-suite or shared?]'] },
+    { id: 'br5', kick: 'Bedroom 5 · Floor 1', title: 'The Bunk Room', who: 'Ben, Brennan, Dan', photos: [['img/br5.jpg', 'Three twins']],
+      bullets: ['Three twin beds, one each', 'Jack-and-Jill bathroom'] },
+    { id: 'tub', kick: 'Outside', title: 'Hot Tub & Decks', photos: [['img/tub.jpg', 'Hot tub'], ['', 'Decks']],
+      bullets: ['Hot tub looking right out over the lake', 'Six decks across the three levels', 'Grill', 'Hot tub hours: [HOURS]. No smoking on the decks.'] },
+    { id: 'lake', kick: 'Outside', title: 'The Lakefront', photos: [['', 'Shoreline']],
+      bullets: ['100 feet of our own shoreline', 'Kayaks and stand-up paddleboards', 'A private buoy', 'The steps down to the water are steep, so take it slow in snow'] }
+  ],
+  houseNotes: [
+    'Parking: 4 cars max and only one garage space in winter, so we carpool',
+    'Washer and dryer in the house',
+    'A/C and radiant heat',
+    'The neighbors have construction planned this year (the rate included a discount for it)',
+    'Four of the five bedrooms have their own balcony'
   ],
   crew: ['Taylor', 'Sarah', 'Jeremy', 'Sydney', 'Jeff', 'Jordan', 'Brad', 'Brittany', 'Ben', 'Brennan', 'Dan'],
   airports: { Brad: 'SFO', Brittany: 'SFO' }, // everyone else flies into RNO
@@ -300,24 +348,25 @@ const C = {
     { n: '2', type: 'Full-size SUV', at: 'RNO' },
     { n: '3', type: 'Midsize SUV', at: 'SFO', driver: 'Brad', note: 'Driving up from San Francisco · ~3.5 hr' }
   ],
+  // Eat & Drink: [name, area, description, web page (its preview photo is used), optional photo link]
   eat: {
     apres: ['Right at the base, for right after last chair.', [
-      ['Le Chamois', 'The Village', 'The "Chammy." Pitchers and pizza by the lift.'],
-      ['The Slot Bar', 'The Village', 'Tiny dive covered in old skis. Shot-ski territory.'],
-      ['KT Base Bar', 'KT-22 base', 'Sun deck right where the run ends.'],
-      ['Rocker', 'The Village', 'Big whiskey list, hearty food, good music.'],
-      ['Auld Dubliner', 'The Village', 'Irish pub for a pint and a bite.']]],
+      ['Le Chamois', 'The Village', 'The "Chammy." Pitchers and pizza by the lift.', 'https://tahoe.com/listings/restaurants/le-chamois-and-loft-bar'],
+      ['The Slot Bar', 'The Village', 'Tiny dive covered in old skis. Shot-ski territory.', 'https://roadsandkingdoms.com/2016/taking-shots-with-the-ski-bros-in-tahoe/'],
+      ['KT Base Bar', 'KT-22 base', 'Sun deck right where the run ends.', 'https://www.palisadestahoe.com/dining-and-apres-options/kt-base-bar2'],
+      ['Rocker', 'The Village', 'Big whiskey list, hearty food, good music.', 'https://palisadestahoe.com/events-and-activities/dining-and-apres/rocker'],
+      ['Auld Dubliner', 'The Village', 'Irish pub for a pint and a bite.', 'https://aulddublinertahoe.com']]],
     dinner: ['Close to the house first, then worth the drive.', [
-      ['Gar Woods Grill & Pier', 'Carnelian Bay', 'Lakefront spot just up the road. Wet Woodies.'],
-      ['Moody’s Bistro', 'Truckee', 'Downtown Truckee dinner, live music some nights.'],
-      ['Bridgetender', 'Tahoe City', 'Casual burgers and beers on the river.'],
-      ['Spindleshanks', 'Tahoe Vista', 'Cozy American bistro on the lake.']]],
+      ['Gar Woods Grill & Pier', 'Carnelian Bay', 'Lakefront spot just up the road. Wet Woodies.', 'https://www.garwoods.com'],
+      ['Moody’s Bistro', 'Truckee', 'Downtown Truckee dinner, live music some nights.', 'https://www.moodysbistro.com'],
+      ['Bridgetender', 'Tahoe City', 'Casual burgers and beers on the river.', 'https://tahoebridgetender.com'],
+      ['Spindleshanks', 'Tahoe Vista', 'Cozy American bistro on the lake.', 'https://tahoe.com/listings/spindleshanks-american-bistro']]],
     breakfast: ['Fuel up on the way to the mountain.', [
-      ['Fire Sign Café', 'Tahoe City', 'Local favorite. Go early: the line builds.'],
+      ['Fire Sign Café', 'Tahoe City', 'Local favorite. Go early: the line builds.', 'https://firesigncafe.com'],
       ['Log Cabin Caffe', 'Kings Beach', 'Big breakfasts a few minutes east of the house.']]],
     night: ['For the nights we leave the hot tub.', [
-      ['Crystal Bay Club Casino', 'Crystal Bay, NV · ~13 min', 'Tables, a steakhouse and live shows over the state line.'],
-      ['Downtown Truckee', 'Truckee', 'Bar hop along Commercial Row.']]]
+      ['Crystal Bay Club Casino', 'Crystal Bay, NV · ~13 min', 'Tables, a steakhouse and live shows over the state line.', 'https://www.crystalbaycasino.com'],
+      ['Downtown Truckee', 'Truckee', 'Bar hop along Commercial Row.', 'https://www.truckee.com']]]
   }
 };
 /* ============ END OF EDIT SECTION ============ */
@@ -325,7 +374,7 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
-var S = { groceries: [], flights: [], likes: [], cars: [], events: [] };
+var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
 let mode = 'arr', eatTab = 'apres', pending = null;
@@ -337,9 +386,20 @@ function who() { return LS.get('name', ''); }
 function needName(then) { if (who()) return then(); pending = then; $('#nameModal').classList.add('on'); $('#whoIn').focus(); }
 $('#nameForm').onsubmit = e => { e.preventDefault(); const n = $('#whoIn').value.trim(); if (!n) return; LS.set('name', n); $('#nameModal').classList.remove('on'); const p = pending; pending = null; p && p(); };
 
+let picsAsked = false;
+async function fetchPics() {
+  if (picsAsked || demo) return; picsAsked = true;
+  const have = new Set((S.imgs || []).map(x => x.url));
+  const urls = Object.values(C.eat).flatMap(g => g[1]).filter(p => p[3] && !p[4] && !have.has(p[3])).map(p => p[3]);
+  if (!urls.length) return;
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'images', urls }) });
+    const j = await r.json(); if (j.ok) { S = j.state; render(); }
+  } catch (e) {}
+}
 async function load() {
   if (demo) return render();
-  try { const r = await fetch(API_URL); const j = await r.json(); if (j.ok) { S = j.state; render(); } } catch (e) { toast("Can't reach the shared list right now"); }
+  try { const r = await fetch(API_URL); const j = await r.json(); if (j.ok) { S = j.state; render(); fetchPics(); } } catch (e) { toast("Can't reach the shared list right now"); }
 }
 async function send(body, local) {
   if (demo) { local(); LS.set('demo', S); render(); return; }
@@ -354,8 +414,12 @@ async function send(body, local) {
 /* ---- static fills ---- */
 document.querySelectorAll('[data-c]').forEach(el => el.textContent = C[el.dataset.c]);
 $('#mapLink').href = 'https://maps.apple.com/?q=' + encodeURIComponent(C.address);
-$('#rooms').innerHTML = C.rooms.map(r => `<div class="room"><img src="img/${r[0]}.jpg" alt=""><div><b>${esc(r[1])}</b><div class="sub">${esc(r[2])}</div><div style="font-size:12px;color:var(--blue)">${esc(r[3])}</div></div></div>`).join('');
-$('#fCar').innerHTML = '<option value="">Not sure yet</option>' + C.cars.map(c => `<option value="${c.n}">${esc(carName(c))}</option>`).join('');
+const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const tbd = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="lb-tbd">[$1]</span>');
+$('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map(ph => { const [src, cap] = Array.isArray(ph) ? ph : [ph, '']; const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`; }).join('')}</div>${r.who ? `<div class="lb-who">${esc(r.who)}</div>` : ''}</section>`).join('');
+$('#lbJump').innerHTML = C.house.map(r => `<button data-j="${r.id}">${esc(r.title.replace(/^The /, ''))}</button>`).join('');
+$('#lbJump').querySelectorAll('button').forEach(b => b.onclick = () => document.getElementById('lb-' + b.dataset.j).scrollIntoView({ behavior: 'smooth' }));
+$('#lbNotes').innerHTML = C.houseNotes.map(n => `<li>${tbd(n)}</li>`).join('');
 (function countdown() {
   const d = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
   $('#count').textContent = d > 1 ? d + ' days' : d === 1 ? 'Tomorrow' : d === 0 ? 'Today!' : 'We’re here';
@@ -368,29 +432,27 @@ const ap = n => { const k = Object.keys(C.airports || {}).find(x => x.toLowerCas
 const aptTag = a => `<span class="apt${a === 'SFO' ? ' sfo' : ''}">${esc(a)}</span>`;
 let FA = 'RNO';
 const ini = n => esc(String(n).trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase());
+const ICO_LAND = '<svg class="pico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Lands"><path d="M2 22h20"/><path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z"/></svg>';
+const ICO_TAKE = '<svg class="pico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Takes off"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg>';
 function renderCrew() {
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
   const tk = mode === 'arr' ? 'arrTime' : 'depTime';
   const fl = S.flights.slice().sort((a, b) => String(a[tk] || '99').localeCompare(String(b[tk] || '99')));
   $('#cars').innerHTML = C.cars.map(c => {
-    const ppl = fl.filter(f => String(f.car) === c.n);
-    const times = ppl.map(p => p[tk]).filter(Boolean).sort();
-    const when = !times.length ? '' : mode === 'arr' ? 'Pick up after ' + t12(times[times.length - 1]) : 'Earliest flight ' + t12(times[0]);
     const ci = carInfo(c), full = ci.company && ci.driver;
-    return `<div class="row" style="padding:9px 0"><div class="car">${c.n}</div><div style="flex:1"><b style="font-size:14px">${ci.company ? esc(ci.company) + ' · ' : ''}${esc(c.type)}</b>${aptTag(c.at || 'RNO')}<div class="sub" style="font-size:12px">${ci.driver ? esc(ci.driver) + ' drives' : 'Driver TBD'} · ${ppl.length} rider${ppl.length === 1 ? '' : 's'}${c.note ? ' · ' + esc(c.note) : ''}</div>${when ? `<div style="font-size:12px;font-weight:600;color:var(--blue);margin-top:2px">${when}</div>` : ''}</div>${full ? `<button class="x" data-car="${c.n}" aria-label="Edit car ${c.n}" style="font-size:14px;color:var(--blue);min-width:44px">Edit</button>` : `<button class="addf" data-car="${c.n}">+ Add info</button>`}</div>`;
+    return `<div class="row" style="padding:9px 0"><div class="car">${c.n}</div><div style="flex:1"><b style="font-size:14px">${ci.company ? esc(ci.company) + ' · ' : ''}${esc(c.type)}</b>${aptTag(c.at || 'RNO')}<div class="sub" style="font-size:12px">${ci.driver ? esc(ci.driver) + ' drives' : 'Driver TBD'}${c.note ? ' · ' + esc(c.note) : ''}</div></div>${full ? `<button class="x" data-car="${c.n}" aria-label="Edit car ${c.n}" style="font-size:14px;color:var(--blue);min-width:44px">Edit</button>` : `<button class="addf" data-car="${c.n}">+ Add info</button>`}</div>`;
   }).join('');
   $('#cars').querySelectorAll('[data-car]').forEach(b => b.onclick = () => openCar(b.dataset.car));
   const known = n => fl.find(f => String(f.name).toLowerCase() === String(n).toLowerCase());
   const missing = C.crew.filter(n => !known(n));
-  const groups = C.cars.map(c => ({ label: carName(c) + ((c.at || 'RNO') !== 'RNO' ? ' · from ' + c.at : ''), ppl: fl.filter(f => String(f.car) === c.n) }))
-    .concat([{ label: 'Flights in, no car yet', ppl: fl.filter(f => !C.cars.some(c => c.n === String(f.car))) }]).filter(g => g.ppl.length);
+  const groups = fl.length ? [{ label: mode === 'arr' ? 'Arrivals' : 'Departures', ppl: fl }] : [];
   const person = p => {
     const A = esc(p.airport || ap(p.name));
     const route = mode === 'arr' ? `${esc(p.arrFrom || '?')} → ${A}${p.arrFlight ? ' · ' + esc(p.arrFlight) : ''}` : `${A} → ${esc(p.depTo || '?')}${p.depFlight ? ' · ' + esc(p.depFlight) : ''}`;
     const st = String(p[mode + 'Status'] || ''), sc = p[mode + 'Sched'], tm = p[tk];
     const moved = sc && tm && String(sc) !== String(tm);
     const badge = /cancel/i.test(st) ? '<span class="badge b-cx">Cancelled</span>' : /delay/i.test(st) || moved ? '<span class="badge b-late">' + (/delay/i.test(st) ? 'Delayed' : 'Changed') + '</span>' : /arrived|landed/i.test(st) ? '<span class="badge b-ok">Landed</span>' : /departed/i.test(st) ? '<span class="badge b-ok">Departed</span>' : '';
-    return `<button class="prow" data-edit="${esc(p.name)}" aria-label="Edit ${esc(p.name)}'s flights"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b>${aptTag(p.airport || ap(p.name))}${badge}<div class="sub" style="font-size:12px">${route}</div></div><div>${moved ? `<span class="was">${t12(sc)}</span>` : ''}<div class="time">${t12(tm)}</div></div></button>`;
+    return `<button class="prow" data-edit="${esc(p.name)}" aria-label="Edit ${esc(p.name)}'s flights"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b>${aptTag(p.airport || ap(p.name))}${badge}<div class="sub" style="font-size:12px">${route}</div></div><div>${moved ? `<span class="was">${t12(sc)}</span>` : ''}<div class="time">${tm ? (mode === 'arr' ? ICO_LAND : ICO_TAKE) : ''}${t12(tm)}</div></div></button>`;
   };
   const html = groups.map(g => `<div class="card"><div class="gh">${esc(g.label)}</div><div class="list">${g.ppl.map(person).join('')}</div></div>`);
   if (missing.length) html.push(`<div class="card"><div class="gh" style="background:#fff4ec">Still need flights<span style="color:#b34a14">${missing.length} of ${C.crew.length}</span></div><div class="list">${missing.map(n => `<div class="row" style="padding:10px 14px"><div class="av" style="background:#c9d6d9">${ini(n)}</div><b style="flex:1">${esc(n)}${aptTag(ap(n))}</b><button class="addf" data-edit="${esc(n)}">+ Add flights</button></div>`).join('')}</div></div>`);
@@ -403,13 +465,10 @@ document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode =
 function openFlight(name) {
   const me = S.flights.find(f => String(f.name).toLowerCase() === String(name).toLowerCase()) || {};
   $('#fName').value = me.name || name; $('#fArrFrom').value = me.arrFrom || ''; $('#fArrTime').value = me.arrTime || ''; $('#fArrFlight').value = me.arrFlight || '';
-  $('#fDepTo').value = me.depTo || ''; $('#fDepTime').value = me.depTime || ''; $('#fDepFlight').value = me.depFlight || ''; $('#fCar').value = me.car || '';
+  $('#fDepTo').value = me.depTo || ''; $('#fDepTime').value = me.depTime || ''; $('#fDepFlight').value = me.depFlight || '';
   FA = me.airport || ap(name);
   $('#lArr').textContent = 'Lands at ' + FA; $('#lDep').textContent = 'Takes off from ' + FA;
   $('#kArr').textContent = 'Arriving Sat 3/6' + (FA !== 'RNO' ? ' · into ' + FA : '');
-  const okCars = C.cars.filter(c => (c.at || 'RNO') === FA);
-  $('#fCar').innerHTML = '<option value="">Not sure yet</option>' + okCars.map(c => `<option value="${c.n}">${esc(carName(c))}</option>`).join('');
-  $('#fCar').value = me.car || (okCars.length === 1 ? okCars[0].n : '');
   LK = { arrSched: me.arrSched || '', arrStatus: me.arrStatus || '', depSched: me.depSched || '', depStatus: me.depStatus || '' };
   $('#arrMsg').textContent = ''; $('#depMsg').textContent = '';
   $('#flightTitle').textContent = (me.name ? 'Edit ' : 'Add ') + (me.name || name) + '’s flights';
@@ -463,7 +522,7 @@ $('#fCancel').onclick = () => $('#flightModal').classList.remove('on');
 $('#flightForm').onsubmit = e => {
   e.preventDefault();
   const f = { name: $('#fName').value.trim(), arrFrom: $('#fArrFrom').value.trim().toUpperCase(), arrTime: $('#fArrTime').value, arrFlight: $('#fArrFlight').value.trim(),
-    depTo: $('#fDepTo').value.trim().toUpperCase(), depTime: $('#fDepTime').value, depFlight: $('#fDepFlight').value.trim(), car: $('#fCar').value, airport: FA, ...LK };
+    depTo: $('#fDepTo').value.trim().toUpperCase(), depTime: $('#fDepTime').value, depFlight: $('#fDepFlight').value.trim(), car: '', airport: FA, ...LK };
   if (!f.name) return;
   $('#flightModal').classList.remove('on');
   send({ action: 'saveFlight', flight: f }, () => { S.flights = S.flights.filter(x => String(x.name).toLowerCase() !== f.name.toLowerCase()).concat([f]); });
@@ -477,8 +536,10 @@ function renderEat() {
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
   const [blurb, list] = C.eat[eatTab];
   $('#eatBlurb').textContent = blurb;
-  $('#places').innerHTML = list.map(([n, w, d]) => {
-    return `<div class="place"><div style="flex:1"><b style="font-size:16px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(w)}</div><div class="sub" style="margin-top:4px">${esc(d)}</div></div></div>`;
+  const pic = (u, own) => { if (/^https?:\/\//i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
+  $('#places').innerHTML = list.map(([n, w, d, u, own]) => {
+    const img = pic(u, own);
+    return `<div class="placec">${img ? `<img class="pimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="place"><div style="flex:1"><b style="font-size:16px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(w)}</div><div class="sub" style="margin-top:4px">${esc(d)}</div>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="display:inline-block;font-size:13px;font-weight:600;color:var(--blue);margin-top:6px">More ›</a>` : ''}</div></div></div>`;
   }).join('');
 }
 
@@ -489,7 +550,8 @@ function renderEvents() {
   $('#events').innerHTML = list.length ? list.map(e => {
     const d = Number(e.day) || 6;
     const link = /^https?:\/\//i.test(e.link || '') ? e.link : '';
-    return `<div class="ev"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px;display:block">${esc(e.title)}</b>${e.time ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(e.time)}</div>` : ''}${e.place ? `<div class="sub" style="font-size:12px">${esc(e.place)}</div>` : ''}${e.note ? `<div class="sub" style="margin-top:4px">${esc(e.note)}</div>` : ''}<div style="display:flex;gap:14px;align-items:center;margin-top:6px;white-space:nowrap">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:var(--blue)">Details ›</a>` : ''}<span class="sub" style="font-size:11px">Added by ${esc(e.by || '?')}</span><button class="x" data-evdel="${esc(e.id)}" style="font-size:12px;min-height:32px;margin-left:auto" aria-label="Remove ${esc(e.title)}">Remove</button></div></div></div>`;
+    const img = /^https?:\/\//i.test(e.img || '') ? e.img : '';
+    return `${img ? `<img class="evimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="ev"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px;display:block">${esc(e.title)}</b>${e.time ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(e.time)}</div>` : ''}${e.place ? `<div class="sub" style="font-size:12px">${esc(e.place)}</div>` : ''}${e.note ? `<div class="sub" style="margin-top:4px">${esc(e.note)}</div>` : ''}<div style="display:flex;gap:14px;align-items:center;margin-top:6px;white-space:nowrap">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:var(--blue)">Details ›</a>` : ''}<span class="sub" style="font-size:11px">Added by ${esc(e.by || '?')}</span><button class="x" data-evdel="${esc(e.id)}" style="font-size:12px;min-height:32px;margin-left:auto" aria-label="Remove ${esc(e.title)}">Remove</button></div></div></div>`;
   }).join('') : '<div class="sub" style="padding:14px">No events yet. Add the first one.</div>';
   $('#events').querySelectorAll('[data-evdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
@@ -505,7 +567,7 @@ $('#evAdd').onclick = () => needName(() => {
 $('#eCancel').onclick = () => $('#eventModal').classList.remove('on');
 $('#eventForm').onsubmit = ev => {
   ev.preventDefault();
-  const e = { title: $('#eTitle').value.trim(), day: $('#eDay').value, time: $('#eTime').value.trim(), place: $('#ePlace').value.trim(), link: $('#eLink').value.trim(), note: $('#eNote').value.trim(), by: who() };
+  const e = { title: $('#eTitle').value.trim(), day: $('#eDay').value, time: $('#eTime').value.trim(), place: $('#ePlace').value.trim(), link: $('#eLink').value.trim(), note: $('#eNote').value.trim(), img: $('#eImg').value.trim(), by: who() };
   if (!e.title) return;
   if (e.link && !/^https?:\/\//i.test(e.link)) e.link = 'https://' + e.link;
   $('#eventModal').classList.remove('on');
