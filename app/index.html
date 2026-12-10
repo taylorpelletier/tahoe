@@ -50,14 +50,14 @@ button{font:inherit;color:inherit}
 .tile b{display:block;margin-top:8px}
 .week>div{display:flex;gap:12px;padding:11px 14px}
 .week span:first-child{width:62px;flex:none;font-weight:600;color:var(--orange)}
-.lb-cover{position:relative;height:72vh;min-height:440px;max-height:640px;background:var(--navy)}
+.lb-cover{position:relative;aspect-ratio:3/2;background:var(--navy)}
 .lb-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .lb-cover .lb-cover2{position:absolute;inset:0;opacity:0;animation:lbx 12s ease-in-out infinite}
 @keyframes lbx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.lb-cover .lb-cover2{animation:none}}
-.lb-cover .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,40,54,.05) 35%,rgba(13,40,54,.96))}
-.lb-cover .t{position:absolute;left:22px;right:22px;bottom:22px;color:#fff}
-.lb-specs{font-size:13px;letter-spacing:.04em;color:#cfe3e8;margin-top:6px}
+.lb-cover .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,40,54,0) 45%,rgba(13,40,54,.9))}
+.lb-cover .t{position:absolute;left:20px;right:20px;bottom:16px;color:#fff}
+.lb-specs{font-size:12px;letter-spacing:.02em;color:#cfe3e8;margin-top:6px}
 .lb-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .lb-jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.lb-jump::-webkit-scrollbar{display:none}
 .lb-jump button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;min-height:36px}
@@ -169,7 +169,7 @@ nav a.on{color:var(--sun);font-weight:600}
 <!-- HOUSE -->
 <section class="view" id="v-house">
   <div class="lb-cover"><img src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-1320525f-full.jpg" alt="Sunset Blue" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/hero.jpg'"><img class="lb-cover2" src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-8c9c588b-full.jpg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><div class="fade"></div>
-    <div class="t"><div class="kick" style="color:#9fd3dd">Lakefront · Carnelian Bay · Our home for the week</div><div class="bebas" style="font-size:64px;line-height:.95;margin-top:4px">Sunset Blue</div><div class="lb-specs" data-c="houseSpecs"></div></div></div>
+    <div class="t"><div class="kick" style="color:#9fd3dd">Lakefront · Carnelian Bay</div><div class="bebas" style="font-size:52px;line-height:.95;margin-top:2px">Sunset Blue</div><div class="lb-specs" data-c="houseSpecs"></div></div></div>
   <div class="body" style="padding-top:18px">
     <div class="lb-facts">
       <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">CHECK IN</div><b style="font-size:14px">Sat 3/6 · <span data-c="checkIn"></span></b></div>
@@ -310,7 +310,7 @@ const C = {
   checkOut: 'Sat 3/13 · 10:00 AM',
   wifi: '[NETWORK]',
   address: '4762 N Lake Blvd, Carnelian Bay, CA 96140',
-  houseSpecs: '5 bedrooms · 8 beds · 4.5 baths · 3 levels · 100 ft of shoreline',
+  houseSpecs: '5 bedrooms · 8 beds · 4.5 baths',
   meetup: 'Lunch at [SPOT] at [TIME]. Lost? Text the group.',
   groupDinner: 'Wed 3/10 · [RESTAURANT] · table for 11',
   // House tab: one section per room. Photos: 'img/x.jpg' (in the app folder), a full https:// link, or '' for a placeholder.
