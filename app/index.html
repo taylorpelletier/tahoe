@@ -52,9 +52,6 @@ button{font:inherit;color:inherit}
 .week span:first-child{width:62px;flex:none;font-weight:600;color:var(--orange)}
 .lb-cover{position:relative;aspect-ratio:3/2;background:var(--navy)}
 .lb-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.lb-cover .lb-cover2{position:absolute;inset:0;opacity:0;animation:lbx 12s ease-in-out infinite}
-@keyframes lbx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.lb-cover .lb-cover2{animation:none}}
 .lb-cover .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,40,54,.85),rgba(13,40,54,0) 55%)}
 .lb-cover .t{position:absolute;left:20px;right:20px;top:16px;color:#fff;text-align:right}
 .lb-specs{font-size:12px;letter-spacing:.02em;color:#cfe3e8;margin-top:6px}
@@ -168,18 +165,17 @@ nav a.on{color:var(--sun);font-weight:600}
 
 <!-- HOUSE -->
 <section class="view" id="v-house">
-  <div class="lb-cover"><img src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-1320525f-full.jpg" alt="Sunset Blue" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/hero.jpg'"><img class="lb-cover2" src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-8c9c588b-full.jpg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><div class="fade"></div>
-    <div class="t"><div class="kick" style="color:#9fd3dd">Lakefront · Carnelian Bay</div><div class="bebas" style="font-size:52px;line-height:.95;margin-top:2px">Sunset Blue</div><div class="lb-specs" data-c="houseSpecs"></div></div></div>
-  <div class="body" style="padding-top:18px">
+  <div class="lb-cover"><img src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-1320525f-full.jpg" alt="Sunset Blue" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/hero.jpg'"></div>
+  <div class="body" style="padding-top:20px">
+    <div><div class="lb-kick">Lakefront · Carnelian Bay</div><div class="bebas" style="font-size:56px;line-height:.95;margin-top:4px;color:var(--ink)">Sunset Blue</div><div class="sub" style="margin-top:4px" data-c="houseSpecs"></div></div>
     <div class="lb-facts">
       <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">CHECK IN</div><b style="font-size:14px">Sat 3/6 · <span data-c="checkIn"></span></b></div>
       <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">CHECK OUT</div><b style="font-size:14px" data-c="checkOut"></b></div>
       <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">WI-FI</div><b style="font-size:14px" data-c="wifi"></b></div>
-      <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">TO PALISADES</div><b style="font-size:14px">~23 min drive</b></div>
+      <a class="card pad" id="mapLink" target="_blank" rel="noopener" style="padding:10px 12px;background:var(--ink);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:center"><div style="font-size:11px;color:#9fd3dd">GET THERE</div><b style="font-size:14px">Directions ↗</b></a>
     </div>
-    <a class="btn" id="mapLink" target="_blank" rel="noopener">Directions to the house ↗</a>
-    <div class="lb-jump" id="lbJump"></div>
   </div>
+  <div class="lb-p" style="margin-top:28px"><img src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-8c9c588b-full.jpg" alt="Sunset Blue from above" referrerpolicy="no-referrer" onerror="this.remove()"></div>
   <div id="lbRooms"></div>
   <div class="body" style="padding-bottom:24px"><div class="warn"><b>Good to know</b><ul class="lb-list" id="lbNotes" style="margin:10px 0 0"></ul></div></div>
 </section>
@@ -333,9 +329,7 @@ const C = {
       bullets: ['Three twin beds, one each', 'Jack-and-Jill bathroom'] },
     { id: 'laundry', kick: 'Utility', title: 'Laundry', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-9a1ef8af-full.jpg', 'Laundry']], bullets: [] },
     { id: 'decks', kick: 'Outside', title: 'The Decks', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-fd4fa6ed-full.jpg', 'Decks'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-4fb50d62-full.jpg', 'Decks'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-8b97492a-full.jpg', 'Decks']], bullets: [] },
-    { id: 'tub', kick: 'Outside', title: 'The Hot Tub', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-a601c690-full.jpg', 'Hot tub'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-0c667f92-full.jpg', 'Hot tub']], bullets: [] },
-    { id: 'lake', kick: 'Outside', title: 'The Lakefront', photos: [['', 'Shoreline']],
-      bullets: ['100 feet of our own shoreline', 'Kayaks and stand-up paddleboards', 'A private buoy', 'The steps down to the water are steep, so take it slow in snow'] }
+    { id: 'tub', kick: 'Outside', title: 'The Hot Tub', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-a601c690-full.jpg', 'Hot tub'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-0c667f92-full.jpg', 'Hot tub']], bullets: [] }
   ],
   houseNotes: [
     'Parking: 4 cars max and only one garage space in winter, so we carpool',
@@ -416,12 +410,10 @@ async function send(body, local) {
 
 /* ---- static fills ---- */
 document.querySelectorAll('[data-c]').forEach(el => el.textContent = C[el.dataset.c]);
-$('#mapLink').href = 'https://maps.apple.com/?q=' + encodeURIComponent(C.address);
+$('#mapLink').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(C.address);
 const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const tbd = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="lb-tbd">[$1]</span>');
-$('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map(ph => { const [src, cap, fb] = Array.isArray(ph) ? ph : [ph, '']; const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="${fb ? `this.onerror=function(){this.remove()};this.src='${esc(fb)}'` : 'this.remove()'}">` : ''}</div>`; }).join('')}</div>${r.who ? `<div class="lb-who">${esc(r.who)}</div>` : ''}</section>`).join('');
-$('#lbJump').innerHTML = C.house.map(r => `<button data-j="${r.id}">${esc(r.title.replace(/^The /, ''))}</button>`).join('');
-$('#lbJump').querySelectorAll('button').forEach(b => b.onclick = () => document.getElementById('lb-' + b.dataset.j).scrollIntoView({ behavior: 'smooth' }));
+$('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map(ph => { const [src, cap, fb] = Array.isArray(ph) ? ph : [ph, '']; const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="${fb ? `this.onerror=function(){this.remove()};this.src='${esc(fb)}'` : 'this.remove()'}">` : ''}</div>`; }).join('')}</div></section>`).join('');
 $('#lbNotes').innerHTML = C.houseNotes.map(n => `<li>${tbd(n)}</li>`).join('');
 (function countdown() {
   const d = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
