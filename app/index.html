@@ -52,6 +52,9 @@ button{font:inherit;color:inherit}
 .week span:first-child{width:62px;flex:none;font-weight:600;color:var(--orange)}
 .lb-cover{position:relative;height:72vh;min-height:440px;max-height:640px;background:var(--navy)}
 .lb-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-cover .lb-cover2{position:absolute;inset:0;opacity:0;animation:lbx 12s ease-in-out infinite}
+@keyframes lbx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lb-cover .lb-cover2{animation:none}}
 .lb-cover .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,40,54,.05) 35%,rgba(13,40,54,.96))}
 .lb-cover .t{position:absolute;left:22px;right:22px;bottom:22px;color:#fff}
 .lb-specs{font-size:13px;letter-spacing:.04em;color:#cfe3e8;margin-top:6px}
@@ -165,7 +168,7 @@ nav a.on{color:var(--sun);font-weight:600}
 
 <!-- HOUSE -->
 <section class="view" id="v-house">
-  <div class="lb-cover"><img src="img/hero.jpg" alt="Sunset Blue living room over the lake"><div class="fade"></div>
+  <div class="lb-cover"><img src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-1320525f-full.jpg" alt="Sunset Blue" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/hero.jpg'"><img class="lb-cover2" src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-8c9c588b-full.jpg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><div class="fade"></div>
     <div class="t"><div class="kick" style="color:#9fd3dd">Lakefront · Carnelian Bay · Our home for the week</div><div class="bebas" style="font-size:64px;line-height:.95;margin-top:4px">Sunset Blue</div><div class="lb-specs" data-c="houseSpecs"></div></div></div>
   <div class="body" style="padding-top:18px">
     <div class="lb-facts">
@@ -313,24 +316,24 @@ const C = {
   // House tab: one section per room. Photos: 'img/x.jpg' (in the app folder), a full https:// link, or '' for a placeholder.
   // A photo can carry a label: ['img/x.jpg', 'Label'].
   house: [
-    { id: 'great', kick: 'Common space · Main level', title: 'The Great Room', photos: [['img/hero.jpg', 'Living room'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-14de2cd7-full.jpg', 'Stone fireplace'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-40b6305b-full.jpg', 'Lake view']],
+    { id: 'great', kick: 'Common space · Main level', title: 'The Great Room', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-e2dba3c3-full.jpg', 'Great room'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-14de2cd7-full.jpg', 'Great room'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-b28fe877-full.jpg', 'Great room'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-d1180bb3-full.jpg', 'Great room']],
       bullets: ['Open floor plan with a wall of big windows on the lake', 'Stone fireplace and wood-beam ceilings', 'TVs and a sound system'] },
-    { id: 'kitchen', kick: 'Common space', title: 'Kitchen & Dining', photos: [['img/kitchen.jpg', 'Kitchen'], ['', 'Dining table']],
-      bullets: ['Big kitchen built for cooking for a group', 'Coffee maker', 'Dining table seats [#]', 'Grill out on the deck'] },
-    { id: 'game', kick: 'Common space', title: 'Game Room', photos: [['', 'Game room'], ['', 'Arcade']],
-      bullets: ['Arcade games', '[What else is in here?]'] },
-    { id: 'br1', kick: 'Bedroom 1 · Floor 2', title: 'The Primary Suite', who: 'One couple', photos: [['img/br1.jpg', 'King bed'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-bedroom-1-primary-suite-king-floor-2-4f2f5f8b-full.jpg', 'Primary suite']],
+    { id: 'kitchen', kick: 'Common space', title: 'The Kitchen', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-92875153-full.jpg', 'Kitchen'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-90fe0f28-full.jpg', 'Kitchen'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-8faf8f5c-full.jpg', 'Kitchen']], bullets: [] },
+    { id: 'dining', kick: 'Common space', title: 'The Dining Room', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-99a54fc4-full.jpg', 'Dining room'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-dea0918c-full.jpg', 'Dining room']], bullets: [] },
+    { id: 'game', kick: 'Common space', title: 'Game Room', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-35e5449d-full.jpg', 'Game room'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-b59b6685-full.jpg', 'Game room'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-f93510bc-full.jpg', 'Game room']], bullets: [] },
+    { id: 'br1', kick: 'Bedroom 1 · Floor 2', title: 'The Primary Suite', who: 'One couple', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-bedroom-1-primary-suite-king-floor-2-3e83535c-full.jpg', 'Primary suite', 'img/br1.jpg'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-a93e1330-full.jpg', 'Primary suite']],
       bullets: ['King bed', 'Its own fireplace', 'Private en-suite bath with a four-head shower', 'Lake view'] },
-    { id: 'br2', kick: 'Bedroom 2 · Floor 2', title: 'The California King', who: 'One couple', photos: [['img/br2.jpg', 'California king'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-bedroom-2-california-king-floor-6a31444d-full.jpg', 'Bedroom 2']],
+    { id: 'br2', kick: 'Bedroom 2 · Floor 2', title: 'The California King', who: 'One couple', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-bedroom-2-california-king-floor-b6aa5127-full.jpg', 'California king', 'img/br2.jpg']],
       bullets: ['California king bed', 'Lake view', 'Bathroom: [en-suite or shared?]'] },
-    { id: 'br3', kick: 'Bedroom 3 · Floor 2', title: 'The Two Queens', who: 'One couple', photos: [['img/br3.jpg', 'Two queens']],
+    { id: 'br3', kick: 'Bedroom 3 · Floor 2', title: 'The Two Queens', who: 'One couple', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-queens-floor-2-b5113fa0-full.jpg', 'Two queens', 'img/br3.jpg']],
       bullets: ['Two queen beds; the second one stays open', 'Bathroom: [en-suite or shared?]'] },
-    { id: 'br4', kick: 'Bedroom 4 · Floor 1', title: 'The Double', who: 'One couple', photos: [['img/br4.jpg', 'Double bed']],
+    { id: 'br4', kick: 'Bedroom 4 · Floor 1', title: 'The Double', who: 'One couple', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-2e39ec44-full.jpg', 'Double bed', 'img/br4.jpg'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-5671b3d0-full.jpg', 'Double bed']],
       bullets: ['Built-in double bed', 'Bathroom: [en-suite or shared?]'] },
-    { id: 'br5', kick: 'Bedroom 5 · Floor 1', title: 'The Bunk Room', who: 'Ben, Brennan, Dan', photos: [['img/br5.jpg', 'Three twins']],
+    { id: 'br5', kick: 'Bedroom 5 · Floor 1', title: 'The Bunk Room', who: 'Ben, Brennan, Dan', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-4cb3d917-full.jpg', 'Three twins', 'img/br5.jpg']],
       bullets: ['Three twin beds, one each', 'Jack-and-Jill bathroom'] },
-    { id: 'tub', kick: 'Outside', title: 'Hot Tub & Decks', photos: [['img/tub.jpg', 'Hot tub'], ['', 'Decks']],
-      bullets: ['Hot tub looking right out over the lake', 'Six decks across the three levels', 'Grill', 'Hot tub hours: [HOURS]. No smoking on the decks.'] },
+    { id: 'laundry', kick: 'Utility', title: 'Laundry', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-9a1ef8af-full.jpg', 'Laundry']], bullets: [] },
+    { id: 'decks', kick: 'Outside', title: 'The Decks', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-fd4fa6ed-full.jpg', 'Decks'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-4fb50d62-full.jpg', 'Decks'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-8b97492a-full.jpg', 'Decks']], bullets: [] },
+    { id: 'tub', kick: 'Outside', title: 'The Hot Tub', photos: [['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-a601c690-full.jpg', 'Hot tub'], ['https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-0c667f92-full.jpg', 'Hot tub']], bullets: [] },
     { id: 'lake', kick: 'Outside', title: 'The Lakefront', photos: [['', 'Shoreline']],
       bullets: ['100 feet of our own shoreline', 'Kayaks and stand-up paddleboards', 'A private buoy', 'The steps down to the water are steep, so take it slow in snow'] }
   ],
@@ -416,7 +419,7 @@ document.querySelectorAll('[data-c]').forEach(el => el.textContent = C[el.datase
 $('#mapLink').href = 'https://maps.apple.com/?q=' + encodeURIComponent(C.address);
 const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const tbd = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="lb-tbd">[$1]</span>');
-$('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map(ph => { const [src, cap] = Array.isArray(ph) ? ph : [ph, '']; const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`; }).join('')}</div>${r.who ? `<div class="lb-who">${esc(r.who)}</div>` : ''}</section>`).join('');
+$('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map(ph => { const [src, cap, fb] = Array.isArray(ph) ? ph : [ph, '']; const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="${fb ? `this.onerror=function(){this.remove()};this.src='${esc(fb)}'` : 'this.remove()'}">` : ''}</div>`; }).join('')}</div>${r.who ? `<div class="lb-who">${esc(r.who)}</div>` : ''}</section>`).join('');
 $('#lbJump').innerHTML = C.house.map(r => `<button data-j="${r.id}">${esc(r.title.replace(/^The /, ''))}</button>`).join('');
 $('#lbJump').querySelectorAll('button').forEach(b => b.onclick = () => document.getElementById('lb-' + b.dataset.j).scrollIntoView({ behavior: 'smooth' }));
 $('#lbNotes').innerHTML = C.houseNotes.map(n => `<li>${tbd(n)}</li>`).join('');
