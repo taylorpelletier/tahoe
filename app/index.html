@@ -128,6 +128,7 @@ nav .in{display:flex;justify-content:space-around;width:100%;max-width:520px}
 nav a{flex:1;color:#cfe1e6;font-size:11px;text-align:center;padding:10px 2px 12px;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav a svg{width:22px;height:22px}
 nav a.on{color:var(--sun);font-weight:600}
+.wbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:36px;margin-top:6px;border:0;border-radius:9px;background:var(--orange);color:#fff;font-size:13px;font-weight:600;cursor:pointer}.wedit{border:0;background:none;padding:0;color:var(--blue);font-size:11px;font-weight:600;cursor:pointer;min-height:24px}
 .modal{position:fixed;inset:0;background:rgba(13,40,54,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .modal.on{display:flex}
 .sheet{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
@@ -182,7 +183,7 @@ nav a.on{color:var(--sun);font-weight:600}
     <div class="lb-facts">
       <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">CHECK IN</div><b style="font-size:14px">Sat 3/6 · <span data-c="checkIn"></span></b></div>
       <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">CHECK OUT</div><b style="font-size:14px" data-c="checkOut"></b></div>
-      <div class="card pad" style="padding:10px 12px"><div class="sub" style="font-size:11px">WI-FI</div><b style="font-size:14px" data-c="wifi"></b></div>
+      <div class="card pad" id="wifiCard" style="padding:10px 12px"></div>
       <a class="card pad" id="mapLink" target="_blank" rel="noopener" style="padding:10px 12px;background:var(--ink);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:center"><div style="font-size:11px;color:#9fd3dd">GET THERE</div><b style="font-size:14px">Directions ↗</b></a>
     </div>
   </div>
@@ -302,6 +303,12 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="cCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
 
+<div class="modal" id="wifiModal"><form class="sheet" id="wifiForm">
+  <h2 class="h2">House Wi-Fi</h2><div class="sub">Everyone sees what you save here.</div>
+  <label for="wNet">Network name</label><input id="wNet" placeholder="e.g. SunsetBlue-Guest" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <label for="wPw">Password</label><input id="wPw" placeholder="Leave blank if there isn't one" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="wCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+</form></div>
 <div class="modal" id="nameModal"><form class="sheet" id="nameForm">
   <h2 class="h2">Who's this?</h2><div class="sub">Your name goes next to things you add. You only need to do this once.</div>
   <label for="whoIn">First name</label><input id="whoIn" required maxlength="30">
@@ -396,7 +403,7 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
-var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [] };
+var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
 let mode = 'arr', eatTab = 'ov', eatVibe = 'all', pending = null;
@@ -658,7 +665,33 @@ async function loadSnow() {
   } catch (e) { if (last == null) $('#snowSub').textContent = 'snow report unavailable'; }
 }
 loadSnow();
-function render() { renderCrew(); renderEvents(); renderEat(); renderList(); }
+/* ---- wi-fi ---- */
+const wifiNow = () => { const w = S.wifi; if (w && (w.network || w.password)) return w; const d = String(C.wifi || ''); return d && !/^\[.*\]$/.test(d) ? { network: d, password: '' } : null; };
+function renderWifi() {
+  const w = wifiNow(), el = $('#wifiCard');
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="sub" style="font-size:11px">WI-FI</span>${w ? '<button type="button" class="wedit" id="wEdit">Edit</button>' : ''}</div>`;
+  el.innerHTML = w
+    ? head + `<b style="font-size:14px;display:block;overflow-wrap:anywhere">${esc(w.network || 'House Wi-Fi')}</b>${w.password ? '<button type="button" class="wbtn" id="wCopy">Copy password</button>' : '<div class="sub">No password</div>'}`
+    : head + '<button type="button" class="wbtn" id="wAdd" style="margin-top:4px">+ Add Wi-Fi</button>';
+  const open = () => { $('#wNet').value = (w && w.network) || ''; $('#wPw').value = (w && w.password) || ''; $('#wifiModal').classList.add('on'); };
+  if ($('#wEdit')) $('#wEdit').onclick = open;
+  if ($('#wAdd')) $('#wAdd').onclick = open;
+  if ($('#wCopy')) $('#wCopy').onclick = () => copyText(w.password).then(() => toast('Password copied')).catch(() => toast('Password: ' + w.password));
+}
+function copyText(t) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  return new Promise((ok, no) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } a.remove(); });
+}
+$('#wCancel').onclick = () => $('#wifiModal').classList.remove('on');
+$('#wifiForm').onsubmit = e => {
+  e.preventDefault();
+  const network = $('#wNet').value.trim(), password = $('#wPw').value.trim();
+  $('#wifiModal').classList.remove('on');
+  send({ action: 'saveWifi', network, password }, () => { S.wifi = { network, password }; });
+  toast('Wi-Fi saved');
+};
+
+function render() { renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); }
 function route() {
   const v = (location.hash || '#home').slice(1);
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
