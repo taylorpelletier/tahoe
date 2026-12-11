@@ -105,7 +105,7 @@ button{font:inherit;color:inherit}
 .days .res{background:var(--orange);border-color:var(--orange);color:#fff}.days .res b{color:#fff}
 .days .off{background:#eef2f3;border-color:#eef2f3}
 .place{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
-.placec+.placec{border-top:1px solid var(--line)}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
+.placec+.placec{border-top:1px solid var(--line)}.pwrap{position:relative}.pwrap .vtag{position:absolute;top:10px;left:10px}.vtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 9px;border-radius:99px;background:var(--navy)}.v-dive{background:#c0392b}.v-casual{background:#d68910}.v-cocktails{background:#7d3c98}.v-nice{background:#1e8449}.v-fancy{background:#13303f}.vchips{display:flex;gap:6px;flex-wrap:wrap}.vchip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}.vchip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}.etips{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}.etips li{margin:2px 0}.ebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--blue)}.ebtn.main{background:var(--blue);border-color:var(--blue);color:#fff}.ebtn.off{color:var(--muted);border-style:dashed}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
 .heart{min-width:56px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;flex:none}
 .ev .heart{align-self:flex-start}
 .ev{display:flex;gap:12px;padding:14px;border-top:1px solid var(--line)}.ev:first-child,.evimg+.ev{border-top:0}
@@ -224,10 +224,11 @@ nav a.on{color:var(--sun);font-weight:600}
 
 <!-- EAT -->
 <section class="view" id="v-eat">
-  <div class="head"><div class="kick">The Village · Tahoe City · Truckee</div><h1>Eat &amp; Drink</h1><div class="pills" id="eatTabs"></div></div>
+  <div class="head"><div class="kick">Olympic Valley · Truckee · Stateline</div><h1>Eat &amp; Drink</h1><div class="pills" id="eatTabs"></div></div>
   <div class="body">
     <div style="background:var(--orange);color:#fff;border-radius:14px;padding:12px 14px"><div class="kick" style="color:#fff;font-size:11px">Group dinner</div><div style="font-weight:600;font-size:16px" data-c="groupDinner"></div></div>
     <div class="sub" id="eatBlurb"></div>
+    <div class="vchips" id="eatVibes"></div>
     <div class="card list" id="places" style="overflow:hidden;padding:0"></div>
   </div>
 </section>
@@ -357,25 +358,37 @@ const C = {
     { n: '2', type: 'Full-size SUV', at: 'RNO' },
     { n: '3', type: 'Midsize SUV', at: 'SFO', driver: 'Brad', note: 'Driving up from San Francisco · ~3.5 hr' }
   ],
-  // Eat & Drink: [name, area, description, web page (its preview photo is used), optional photo link]
+  // Eat & Drink. areas: [key, tab label, blurb]. vibes: dive, casual, cocktails, nice, fancy.
+  // spots: [name, area key, vibe, kind, address, website ('' if none), photo link ('' = use the website's preview photo), description, [tips]]
   eat: {
-    apres: ['Right at the base, for right after last chair.', [
-      ['Le Chamois', 'The Village', 'The "Chammy." Pitchers and pizza by the lift.', 'https://tahoe.com/listings/restaurants/le-chamois-and-loft-bar'],
-      ['The Slot Bar', 'The Village', 'Tiny dive covered in old skis. Shot-ski territory.', 'https://roadsandkingdoms.com/2016/taking-shots-with-the-ski-bros-in-tahoe/'],
-      ['KT Base Bar', 'KT-22 base', 'Sun deck right where the run ends.', 'https://www.palisadestahoe.com/dining-and-apres-options/kt-base-bar2'],
-      ['Rocker', 'The Village', 'Big whiskey list, hearty food, good music.', 'https://palisadestahoe.com/events-and-activities/dining-and-apres/rocker'],
-      ['Auld Dubliner', 'The Village', 'Irish pub for a pint and a bite.', 'https://aulddublinertahoe.com']]],
-    dinner: ['Close to the house first, then worth the drive.', [
-      ['Gar Woods Grill & Pier', 'Carnelian Bay', 'Lakefront spot just up the road. Wet Woodies.', 'https://www.garwoods.com'],
-      ['Moody’s Bistro', 'Truckee', 'Downtown Truckee dinner, live music some nights.', 'https://www.moodysbistro.com'],
-      ['Bridgetender', 'Tahoe City', 'Casual burgers and beers on the river.', 'https://tahoebridgetender.com'],
-      ['Spindleshanks', 'Tahoe Vista', 'Cozy American bistro on the lake.', 'https://tahoe.com/listings/spindleshanks-american-bistro']]],
-    breakfast: ['Fuel up on the way to the mountain.', [
-      ['Fire Sign Café', 'Tahoe City', 'Local favorite. Go early: the line builds.', 'https://firesigncafe.com'],
-      ['Log Cabin Caffe', 'Kings Beach', 'Big breakfasts a few minutes east of the house.']]],
-    night: ['For the nights we leave the hot tub.', [
-      ['Crystal Bay Club Casino', 'Crystal Bay, NV · ~13 min', 'Tables, a steakhouse and live shows over the state line.', 'https://www.crystalbaycasino.com'],
-      ['Downtown Truckee', 'Truckee', 'Bar hop along Commercial Row.', 'https://www.truckee.com']]]
+    areas: [
+      ['ov', 'Olympic Valley', 'At the base of Palisades and on the drive home.'],
+      ['tr', 'Truckee', 'Historic downtown, about 25 minutes from the house.'],
+      ['nh', 'Near house', 'Tahoe City and Kings Beach, 5–15 minutes away.'],
+      ['sl', 'Stateline', 'Casinos, Heavenly Village and the lake. About an hour+, so plan one big night.']],
+    spots: [
+      ['Le Chamois & Loft Bar', 'ov', 'dive', 'Après bar + pizza', '1960 Olympic Valley Rd, Olympic Valley', 'https://www.squawchamois.com', '', 'The "Chammy" is the Palisades après institution, open since 1969 between the tram and the funitel. No-frills pizza, pitchers, locals and dogs.', ['Steps from the base, the obvious first stop after last chair', 'Packed at peak après. Grab a spot on the deck', 'Ask about the shot-ski']],
+      ['The Slot Bar', 'ov', 'dive', 'Tiny village dive', 'The Village at Palisades Tahoe', '', '', 'A small locals’ bar in the Village with cheap beer (reviewers mention $3 PBRs). A warm-up before dinner, not a dinner spot.', ['No food, so plan dinner elsewhere', 'Bar seats go early', 'Small, so the group may need to split up']],
+      ['Auld Dubliner', 'ov', 'casual', 'Irish pub', '1850 Village South Rd #41, Olympic Valley', 'https://www.aulddublinertahoe.com', '', '"The Dub" was built in Dublin, down to the floorboards, and pours Guinness in 20-oz Imperial pints alongside Guinness stew and wings.', ['Live music on busy weekends plus weekly karaoke', 'Breakfast before you hit the slopes', 'Runs from après until last call']],
+      ['Fireside Pizza Co.', 'ov', 'casual', 'Pizza & pasta', '1985 Olympic Valley Rd #25, Olympic Valley', 'https://www.firesidepizza.com', '', 'The Village’s go-to for pizza, pasta and salads, and an easy way to feed a big hungry group. Fans recommend the pear-gorgonzola pizza.', ['Long waits on busy weekends. Track the waitlist on your phone', 'Gluten-free crust available']],
+      ['Terrace Restaurant & Bar', 'ov', 'casual', 'High Camp, 8,200 ft', 'Top of the Aerial Tram, Palisades', 'https://www.palisadestahoe.com/events-and-activities/dining-and-apres/terrace-bar-restaurant', 'https://www.palisadestahoe.com/-/media/palisades-tahoe/further-information-pages-2025/terrace.png?w=480&rev=6da4653cac4c49cfb4306d3254987633&hash=462D4ED79114842D0A806828BA7F5D73', 'A sit-down restaurant and bar with panoramic views over the lake. Great for a midday break or a scenic drink before taking the tram down.', ['Ikon Pass holders save 10–15% at High Camp after 11:30am', 'Look for the Sunset Happy Hour']],
+      ['PlumpJack Cafe', 'ov', 'fancy', 'Upscale American', '1920 Olympic Valley Rd, Olympic Valley', 'https://www.plumpjackcafe.com', 'https://images.squarespace-cdn.com/content/v1/60f7312ba0055043aec1f9f1/6901407c-ba7b-4bbd-a95c-c610441fdfad/028.jpg?format=1500w', 'Widely considered the best dinner in Olympic Valley, with a serious wine list, right at the base. Plan on $50+ per person.', ['Book well ahead on OpenTable', 'Recently listed as closed Tue–Wed, so confirm hours', 'Has a bar if you can’t get a table']],
+      ['River Ranch Lodge', 'ov', 'nice', 'Riverside lodge', '2285 River Rd, Tahoe City', 'https://www.riverranchlodge.com', 'https://www.riverranchlodge.com/photos/front-entrance-deep-snow-blue-sky.jpg', 'A historic lodge on the Truckee River, right on the drive home from Palisades. Cozy bar and dining room. The calamari and bison short ribs are standouts.', ['On the way back to the house', 'Free parking, reservations on OpenTable']],
+      ['Tourist Club (T-Club)', 'tr', 'dive', 'Classic saloon', '10110 Donner Pass Rd, Truckee', '', '', 'A downtown Truckee dive saloon pouring for nearly 80 years. Cheap, cold beer and late-night live music for locals and visitors alike.', ['The rowdy late-night pick', 'Pair it with the Pastime Club a few doors down']],
+      ['Pastime Club', 'tr', 'dive', 'Local dive', '10096 Donner Pass Rd, Truckee', '', '', 'A no-pretense locals’ bar: beer, highballs and shots, no fancy cocktails. Pool table, shuffleboard and generous pours.', ['Steps from the T-Club', 'Strictly a bar, so eat first']],
+      ['Alibi Ale Works', 'tr', 'casual', 'Brewery taproom', '10069 Bridge St, Truckee', 'https://www.alibialeworks.com', 'https://alibialeworks.com/wp-content/uploads/2022/11/FullSizeRender-scaled.jpeg', 'Alibi’s downtown taproom is in a 100+ year-old former bank, with 16–18 rotating house beers and Truckee’s largest outdoor beer garden.', ['Roomy and group-friendly', 'Live music and events', 'Dogs OK in the beer garden only']],
+      ['Bar of America', 'tr', 'casual', 'Historic bar & grill', '10040 Donner Pass Rd, Truckee', 'https://www.barofamerica.com', '', 'A red-brick former bank on Truckee’s main corner, a bar since 1974. Fish tacos, ahi poke nachos, bison burgers, and trains rumbling past.', ['Dining room hosts parties up to 40, great for a group dinner', 'Live music Thursdays and most weekends']],
+      ['Moody’s Bistro Bar & Beats', 'tr', 'nice', 'Supper-club bistro', '10007 Bridge St, Truckee', 'https://www.moodysbistro.com', '', 'A supper-club-style bistro in the 1873 Truckee Hotel with booths, cocktails and seasonal mountain food. The corn dogs and lamb shank get raves.', ['Known for live jazz and soul, so check socials for March', 'Reservations via Tock']],
+      ['Cottonwood', 'tr', 'fancy', 'Hilltop ski lodge', '10142 Rue Hilltop, Truckee', 'https://www.cottonwoodrestaurant.com', 'https://images.squarespace-cdn.com/content/v1/61a8440e5e8da211e70eff38/20d65e36-6503-4017-94f2-65393bbb1262/Cottonwood+Spring+2025+-+Generikal+Design-4.jpg?format=1500w', 'A 1928 ski lodge built from salvaged railroad ties, perched above town with big views and walls full of vintage skis and toboggans.', ['Ask for a window table', 'Happy hour in the bar', 'Reservations encouraged']],
+      ['Restaurant Trokay', 'tr', 'fancy', 'Tasting menu', '10046 Donner Pass Rd, Truckee', 'https://www.restauranttrokay.com', '', 'Truckee’s top special-occasion dinner. The chef-owners came from Daniel and Murray’s Cheese in NYC and serve prix-fixe and tasting menus.', ['Open Fri–Mon only, 5:30–8pm', 'Book on Tock early for a big group', '7-seat bar with à la carte']],
+      ['Pete ’n Peters', 'nh', 'dive', 'Tahoe City dive', '395 N Lake Blvd, Tahoe City', '', '', 'Tahoe City’s last true dive turned 50 in 2026. U-shaped bar, pool, darts, shuffleboard and cheap Coors Banquet.', ['On the drive between Palisades and the house', 'Cheap tacos, heavy pours']],
+      ['The Grid Bar & Grill', 'nh', 'dive', 'Kings Beach locals’ bar', '8545 N Lake Blvd, Kings Beach', '', '', 'A rough-around-the-edges locals’ bar just past Carnelian Bay. Super-cheap happy hours, good burgers and fish tacos, and live music, karaoke or trivia.', ['Minutes from the house, easy on a no-drive night', 'Sports on TV and a patio']],
+      ['Lucky Beaver Bar & Burger', 'sl', 'dive', 'Burgers & strong drinks', '31 US-50, Stateline NV', '', '', 'A divey bar on the casino strip with strong drinks, lots of TVs for sports and burgers locals rank among Tahoe’s best.', ['Get the garlic-parmesan tots', 'Walk-in friendly']],
+      ['Stateline Brewery', 'sl', 'casual', 'Brewpub + whiskey lounge', '4118 Lake Tahoe Blvd, South Lake Tahoe', 'https://www.statelinebrewery.com', 'https://static.spotapps.co/website_images/ab_websites/135079_website_v1/social_share.jpg', 'A big, family- and dog-friendly brewpub between the casinos and the Heavenly gondola, with 10+ house beers and 350+ whiskeys.', ['Prime rib on Fridays and Saturdays', 'Walk-in friendly, good for groups']],
+      ['Community Speakeasy', 'sl', 'cocktails', 'Hidden bar', 'Inside Social House, 1001 Heavenly Village Way', 'https://socialhousetahoe.com', '', 'South Lake’s first speakeasy, hidden behind a faux walk-in-cooler door at the back of Social House. Serious craft cocktails and good zero-proof options.', ['Opens nightly at 5pm. Ask staff to get in', 'Tiny (~20 people), so expect a wait']],
+      ['Wolf by Vanderpump', 'sl', 'nice', 'Cabin-chic lounge', 'Caesars Republic Lake Tahoe (formerly Harveys)', 'https://www.caesars.com/caesars-republic-lake-tahoe/restaurants/wolf-by-vanderpump', 'https://assets.caesars.com/transform/3e6dfcea-72ea-467e-a9f5-a4f19eee1cea/csa-wolf-drinks-1920x1080?&format=webp&quality=60', 'Lisa Vanderpump’s "cabin chic" restaurant and lounge, with marble wolf statues and what’s billed as Tahoe’s longest bar, a 47-ft marble top.', ['Opens 4pm nightly', 'Next door to Hell’s Kitchen, so drinks here then dinner there']],
+      ['Gordon Ramsay Hell’s Kitchen', 'sl', 'fancy', 'Celebrity steakhouse', 'Caesars Republic Lake Tahoe (formerly Harveys)', 'https://www.caesars.com/caesars-republic-lake-tahoe', '', 'The TV show brought to life. Go for the beef Wellington, lobster risotto and sticky toffee pudding. $50+ per person.', ['Reserve early on OpenTable', 'The 5-course chef’s menu must be ordered by the whole table']],
+      ['The Edge at Edgewood', 'sl', 'fancy', 'Lakefront fine dining', '100 Lake Pkwy, Stateline NV', 'https://edgewoodtahoe.com/the-edge-restaurant-lounge/', 'https://edgewoodtahoe.com/wp-content/uploads/2025/07/TheEdge5_v1.jpg', 'One of Tahoe’s few true waterfront restaurants, with floor-to-ceiling windows on the lake. The most romantic dinner on this list.', ['Max 6 per table. Private room for up to 10 (fee)', 'Book for sunset', 'Live music Thursdays']]]
   }
 };
 /* ============ END OF EDIT SECTION ============ */
@@ -386,7 +399,7 @@ const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' +
 var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
-let mode = 'arr', eatTab = 'apres', pending = null;
+let mode = 'arr', eatTab = 'ov', eatVibe = 'all', pending = null;
 const demo = !API_URL;
 if (demo) { $('#demo').hidden = false; S = LS.get('demo', S); }
 
@@ -399,7 +412,7 @@ let picsAsked = false;
 async function fetchPics() {
   if (picsAsked || demo) return; picsAsked = true;
   const have = new Set((S.imgs || []).map(x => x.url));
-  const urls = Object.values(C.eat).flatMap(g => g[1]).filter(p => p[3] && !p[4] && !have.has(p[3])).map(p => p[3]);
+  const urls = C.eat.spots.filter(p => p[5] && !p[6] && !have.has(p[5])).map(p => p[5]);
   if (!urls.length) return;
   try {
     const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'images', urls }) });
@@ -555,17 +568,28 @@ $('#flightForm').onsubmit = e => {
 };
 
 /* ---- eat ---- */
-const tabs = [['apres', 'Après'], ['dinner', 'Dinner'], ['breakfast', 'Breakfast'], ['night', 'Night out']];
+const VIBES = [['all', 'All'], ['dive', 'Dive'], ['casual', 'Casual'], ['cocktails', 'Cocktails'], ['nice', 'Nice dinner'], ['fancy', 'Fancy']];
+const VNAME = Object.fromEntries(VIBES);
 function renderEat() {
-  $('#eatTabs').innerHTML = tabs.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${l}</button>`).join('');
+  const areas = C.eat.areas;
+  if (!areas.some(a => a[0] === eatTab)) eatTab = areas[0][0];
+  $('#eatTabs').innerHTML = areas.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${esc(l)}</button>`).join('');
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
-  const [blurb, list] = C.eat[eatTab];
-  $('#eatBlurb').textContent = blurb;
+  const inArea = C.eat.spots.filter(p => p[1] === eatTab);
+  const have = new Set(inArea.map(p => p[2]));
+  $('#eatVibes').innerHTML = VIBES.filter(([k]) => k === 'all' || have.has(k)).map(([k, l]) => `<button class="vchip${k === eatVibe ? ' on' : ''}" data-v="${k}">${l}</button>`).join('');
+  $('#eatVibes').querySelectorAll('button').forEach(b => b.onclick = () => { eatVibe = b.dataset.v; renderEat(); });
+  if (eatVibe !== 'all' && !have.has(eatVibe)) eatVibe = 'all';
+  $('#eatBlurb').textContent = (areas.find(a => a[0] === eatTab) || [])[2] || '';
   const pic = (u, own) => { if (/^https?:\/\//i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
-  $('#places').innerHTML = list.map(([n, w, d, u, own]) => {
-    const img = pic(u, own);
-    return `<div class="placec">${img ? `<img class="pimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="place"><div style="flex:1"><b style="font-size:16px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(w)}</div><div class="sub" style="margin-top:4px">${esc(d)}</div>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="display:inline-block;font-size:13px;font-weight:600;color:var(--blue);margin-top:6px">More ›</a>` : ''}</div></div></div>`;
-  }).join('');
+  const list = inArea.filter(p => eatVibe === 'all' || p[2] === eatVibe);
+  const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
+  $('#places').innerHTML = list.map(([n, a, v, kind, addr, site, own, d, tips]) => {
+    const img = pic(site, own);
+    const q = encodeURIComponent(n + ' ' + addr);
+    const tag = `<span class="vtag v-${v}">${VNAME[v] || v}</span>`;
+    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(kind)} · ${esc(addr)}</div><div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/search?tbm=isch&q=' + q, 'Photos')}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Map')}</div></div></div></div>`;
+  }).join('') || '<div class="place sub">Nothing in that vibe here. Try another.</div>';
 }
 
 /* ---- activities ---- */
