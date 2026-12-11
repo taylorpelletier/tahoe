@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 .hero{position:relative;height:288px;background:var(--navy)}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:38% 30%;display:block}
 .hero .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,40,54,.92),rgba(13,40,54,.55) 38%,rgba(13,40,54,.08) 72%)}
-.hero .t{position:absolute;left:20px;right:20px;top:calc(22px + env(safe-area-inset-top));color:#fff}
+.hero .t{position:absolute;left:20px;right:20px;top:calc(62px + env(safe-area-inset-top));color:#fff;text-align:center}
 .stat{flex:1;padding:12px 14px}
 .stat .n{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;margin-top:4px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -147,8 +147,8 @@ nav a.on{color:var(--sun);font-weight:600}
 <section class="view" id="v-home">
   <div class="hero"><img src="img/cover.jpg" alt="Lake Tahoe at sunset"><div class="fade"></div>
     <div class="t"><div class="kick">Squaw Valley 2027 · Lake Tahoe</div>
-      <div class="bebas" style="font-size:52px;line-height:.9;margin-top:8px">Company About Business</div>
-      <div style="font-weight:300;font-size:20px;letter-spacing:.32em;color:var(--sun);margin-top:4px">ANNUAL RETREAT</div></div></div>
+      <div class="bebas" style="font-size:min(calc((min(100vw, 520px) - 40px) * .118), 56px);line-height:1;margin-top:2px;white-space:nowrap">Company About Business</div>
+      <div style="font-weight:300;font-size:20px;line-height:1.1;letter-spacing:.32em;margin-right:-.32em;color:var(--sun)">ANNUAL RETREAT</div></div></div>
   <div class="body">
     <div class="row" style="gap:10px;align-items:stretch">
       <div class="card stat"><div class="kick" style="color:var(--muted);font-size:11px">Countdown</div><div class="n" style="color:var(--orange)" id="count">—</div><div class="sub" id="countSub">until we land in Reno</div></div>
