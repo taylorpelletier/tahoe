@@ -207,6 +207,7 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="head"><div class="kick">Olympic Valley · ~23 min from the house</div><h1>Palisades Tahoe</h1>
     <a href="https://www.palisadestahoe.com/mountain-information/snow-and-weather-report" target="_blank" rel="noopener" class="pill" style="display:inline-flex;align-items:center;margin-top:12px">Today's snow report ↗</a></div>
   <div class="body">
+    <div class="warn" id="ikonCard"></div>
     <div><h2 class="h2">Parking this week</h2>
       <div class="sub" style="margin-bottom:8px">Reservations have been required on weekends and holidays before 1 p.m. Weekdays are first come, first served. Confirm the 2026-27 dates closer to the trip.</div>
       <div class="days"><div class="res">SUN<b>7</b>Reserve</div><div>MON<b>8</b>Open</div><div>TUE<b>9</b>Open</div><div>WED<b>10</b>Open</div><div>THU<b>11</b>Open</div><div>FRI<b>12</b>Open</div><div class="off">SAT<b>13</b>Home</div></div>
@@ -219,7 +220,6 @@ nav a.on{color:var(--sun);font-weight:600}
         <div class="pad"><b>Aerial Tram to High Camp</b><div class="sub">Lake views and an on-mountain drink.</div></div>
         <div class="pad"><b>Base-to-Base Gondola</b><div class="sub">Links to the Alpine Meadows side.</div></div>
       </div></div>
-    <div class="warn"><b>Meet-up spot</b><div style="font-size:14px;margin-top:2px" data-c="meetup"></div></div>
   </div>
 </section>
 
@@ -308,6 +308,12 @@ nav a.on{color:var(--sun);font-weight:600}
   <label for="wNet">Network name</label><input id="wNet" placeholder="e.g. SunsetBlue-Guest" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false">
   <label for="wPw">Password</label><input id="wPw" placeholder="Leave blank if there isn't one" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="wCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+</form></div>
+<div class="modal" id="ikonModal"><form class="sheet" id="ikonForm">
+  <h2 class="h2">Today’s Ikon group</h2><div class="sub">Make a group in the Ikon app, tap Share or Invite, copy the link and paste it here. Everyone sees it, and it clears at midnight.</div>
+  <label for="iLink">Invite link</label><input id="iLink" type="text" inputmode="url" placeholder="https://…" maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="iCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+  <button type="button" class="wedit" id="iClear" style="display:block;margin:14px auto 0;color:#b34a14">Remove today’s link</button>
 </form></div>
 <div class="modal" id="nameModal"><form class="sheet" id="nameForm">
   <h2 class="h2">Who's this?</h2><div class="sub">Your name goes next to things you add. You only need to do this once.</div>
@@ -403,7 +409,7 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
-var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null };
+var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
 let mode = 'arr', eatTab = 'ov', eatVibe = 'all', pending = null;
@@ -691,7 +697,33 @@ $('#wifiForm').onsubmit = e => {
   toast('Wi-Fi saved');
 };
 
-function render() { renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); }
+/* ---- ikon group (one link per day, clears at midnight Tahoe time) ---- */
+const tahoeDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const ikonNow = () => { const k = S.ikon; return k && k.link && k.day === tahoeDay() ? k : null; };
+function renderIkon() {
+  const k = ikonNow(), el = $('#ikonCard');
+  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>Today’s Ikon group</b>${k ? '<button type="button" class="wedit" id="iEdit">Edit</button>' : ''}</div>`
+    + (k
+      ? `<div class="sub" style="margin-top:2px">${k.by ? 'Added by ' + esc(k.by) + ' · clears at midnight' : 'Clears at midnight'}</div><a class="wbtn" href="${esc(k.link)}" target="_blank" rel="noopener" style="min-height:44px;margin-top:10px;text-decoration:none">Join the group ↗</a>`
+      : `<div class="sub" style="margin-top:2px">No group yet today. Start one in the Ikon app and paste the invite link so everyone can find each other on the mountain.</div><button type="button" class="wbtn" id="iAdd" style="min-height:44px;margin-top:10px">+ Add today’s link</button>`);
+  const open = () => { $('#iLink').value = k ? k.link : ''; $('#iClear').hidden = !k; $('#ikonModal').classList.add('on'); };
+  if ($('#iEdit')) $('#iEdit').onclick = open;
+  if ($('#iAdd')) $('#iAdd').onclick = open;
+}
+const saveIkon = link => { const day = tahoeDay(), by = who(); send({ action: 'saveIkon', link, by }, () => { S.ikon = link ? { link, by, day } : null; }); };
+$('#iCancel').onclick = () => $('#ikonModal').classList.remove('on');
+$('#iClear').onclick = () => { $('#ikonModal').classList.remove('on'); saveIkon(''); toast('Link removed'); };
+$('#ikonForm').onsubmit = e => {
+  e.preventDefault();
+  let link = $('#iLink').value.trim();
+  const m = link.match(/https?:\/\/\S+/i); if (m) link = m[0]; else if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+  if (!link) return;
+  $('#ikonModal').classList.remove('on'); saveIkon(link); toast('Ikon link saved for today');
+};
+let ikonDay = tahoeDay();
+setInterval(() => { const d = tahoeDay(); if (d !== ikonDay) { ikonDay = d; renderIkon(); } }, 60000);
+
+function render() { renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); }
 function route() {
   const v = (location.hash || '#home').slice(1);
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
