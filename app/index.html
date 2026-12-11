@@ -105,7 +105,7 @@ button{font:inherit;color:inherit}
 .days .res{background:var(--orange);border-color:var(--orange);color:#fff}.days .res b{color:#fff}
 .days .off{background:#eef2f3;border-color:#eef2f3}
 .place{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
-.placec+.placec{border-top:1px solid var(--line)}.pwrap{position:relative}.pwrap .vtag{position:absolute;top:10px;left:10px}.pwrap.noimg{padding:12px 14px 0}.pwrap.noimg .vtag{position:static}.vtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 9px;border-radius:99px;background:var(--navy)}.v-dive{background:var(--navy)}.v-casual{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}.v-cocktails{background:var(--teal);color:var(--navy)}.v-nice{background:var(--teal);color:var(--navy)}.v-fancy{background:var(--orange)}.etips{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}.etips li{margin:2px 0}.ebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--blue)}.ebtn.main{background:var(--blue);border-color:var(--blue);color:#fff}.ebtn.off{color:var(--muted);border-style:dashed}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
+.placec+.placec{border-top:1px solid var(--line)}.pwrap{position:relative}.pwrap .vtag{position:absolute;top:10px;left:10px}.pwrap.noimg{padding:12px 14px 0}.pwrap.noimg .vtag{position:static}.vtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 9px;border-radius:99px;background:var(--navy)}.v-dive{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}.v-casual{background:var(--navy)}.v-cocktails{background:var(--teal);color:var(--navy)}.v-nice{background:var(--teal);color:var(--navy)}.v-fancy{background:var(--orange)}.etips{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}.etips li{margin:2px 0}.ebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--blue)}.ebtn.main{background:var(--blue);border-color:var(--blue);color:#fff}.ebtn.off{color:var(--muted);border-style:dashed}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
 .heart{min-width:56px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;flex:none}
 .ev .heart{align-self:flex-start}
 .ev{display:flex;gap:12px;padding:14px;border-top:1px solid var(--line)}.ev:first-child,.evimg+.ev{border-top:0}
@@ -590,7 +590,8 @@ function renderEat() {
   const inArea = C.eat.spots.filter(p => p[1] === eatTab);
   $('#eatBlurb').textContent = (areas.find(a => a[0] === eatTab) || [])[2] || '';
   const pic = (u, own) => { if (/^https?:\/\//i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
-  const list = inArea;
+  const RANK = { dive: 0, casual: 1, cocktails: 2, nice: 2, fancy: 3 };
+  const list = inArea.map((p, i) => [p, i]).sort((a, b) => ((RANK[a[0][2]] ?? 9) - (RANK[b[0][2]] ?? 9)) || a[1] - b[1]).map(x => x[0]);
   const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
   $('#places').innerHTML = list.map(([n, a, v, kind, addr, site, own, d, tips]) => {
     const img = pic(site, own);
