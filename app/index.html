@@ -105,7 +105,7 @@ button{font:inherit;color:inherit}
 .days .res{background:var(--orange);border-color:var(--orange);color:#fff}.days .res b{color:#fff}
 .days .off{background:#eef2f3;border-color:#eef2f3}
 .place{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
-.placec+.placec{border-top:1px solid var(--line)}.pwrap{position:relative}.pwrap .vtag{position:absolute;top:10px;left:10px}.vtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 9px;border-radius:99px;background:var(--navy)}.v-dive{background:#c0392b}.v-casual{background:#d68910}.v-cocktails{background:#7d3c98}.v-nice{background:#1e8449}.v-fancy{background:#13303f}.vchips{display:flex;gap:6px;flex-wrap:wrap}.vchip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}.vchip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}.etips{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}.etips li{margin:2px 0}.ebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--blue)}.ebtn.main{background:var(--blue);border-color:var(--blue);color:#fff}.ebtn.off{color:var(--muted);border-style:dashed}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
+.placec+.placec{border-top:1px solid var(--line)}.pwrap{position:relative}.pwrap .vtag{position:absolute;top:10px;left:10px}.vtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 9px;border-radius:99px;background:var(--navy)}.v-dive{background:#c0392b}.v-casual{background:#d68910}.v-cocktails{background:#7d3c98}.v-nice{background:#1e8449}.v-fancy{background:#13303f}.etips{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}.etips li{margin:2px 0}.ebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--blue)}.ebtn.main{background:var(--blue);border-color:var(--blue);color:#fff}.ebtn.off{color:var(--muted);border-style:dashed}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
 .heart{min-width:56px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;flex:none}
 .ev .heart{align-self:flex-start}
 .ev{display:flex;gap:12px;padding:14px;border-top:1px solid var(--line)}.ev:first-child,.evimg+.ev{border-top:0}
@@ -229,7 +229,6 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="body">
     <div style="background:var(--orange);color:#fff;border-radius:14px;padding:12px 14px"><div class="kick" style="color:#fff;font-size:11px">Group dinner</div><div style="font-weight:600;font-size:16px" data-c="groupDinner"></div></div>
     <div class="sub" id="eatBlurb"></div>
-    <div class="vchips" id="eatVibes"></div>
     <div class="card list" id="places" style="overflow:hidden;padding:0"></div>
   </div>
 </section>
@@ -412,7 +411,7 @@ const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' +
 var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
-let mode = 'arr', eatTab = 'ov', eatVibe = 'all', pending = null;
+let mode = 'arr', eatTab = 'ov', pending = null;
 const demo = !API_URL;
 if (demo) { $('#demo').hidden = false; S = LS.get('demo', S); }
 
@@ -589,20 +588,16 @@ function renderEat() {
   $('#eatTabs').innerHTML = areas.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${esc(l)}</button>`).join('');
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
   const inArea = C.eat.spots.filter(p => p[1] === eatTab);
-  const have = new Set(inArea.map(p => p[2]));
-  $('#eatVibes').innerHTML = VIBES.filter(([k]) => k === 'all' || have.has(k)).map(([k, l]) => `<button class="vchip${k === eatVibe ? ' on' : ''}" data-v="${k}">${l}</button>`).join('');
-  $('#eatVibes').querySelectorAll('button').forEach(b => b.onclick = () => { eatVibe = b.dataset.v; renderEat(); });
-  if (eatVibe !== 'all' && !have.has(eatVibe)) eatVibe = 'all';
   $('#eatBlurb').textContent = (areas.find(a => a[0] === eatTab) || [])[2] || '';
   const pic = (u, own) => { if (/^https?:\/\//i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
-  const list = inArea.filter(p => eatVibe === 'all' || p[2] === eatVibe);
+  const list = inArea;
   const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
   $('#places').innerHTML = list.map(([n, a, v, kind, addr, site, own, d, tips]) => {
     const img = pic(site, own);
     const q = encodeURIComponent(n + ' ' + addr);
     const tag = `<span class="vtag v-${v}">${VNAME[v] || v}</span>`;
     return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(kind)} · ${esc(addr)}</div><div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/search?tbm=isch&q=' + q, 'Photos')}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Map')}</div></div></div></div>`;
-  }).join('') || '<div class="place sub">Nothing in that vibe here. Try another.</div>';
+  }).join('');
 }
 
 /* ---- activities ---- */
