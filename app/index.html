@@ -50,7 +50,8 @@ button{font:inherit;color:inherit}
 .tile b{display:block;margin-top:8px}
 .week>div{display:flex;gap:12px;padding:11px 14px}
 .week span:first-child{width:62px;flex:none;font-weight:600;color:var(--orange)}
-.lb-cover{position:relative;aspect-ratio:3/2;background:var(--navy)}
+.lb-cover{position:relative;aspect-ratio:15/7;background:var(--navy)}
+.lb-cover img{object-position:center 66.7%}
 .lb-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .lb-cover .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,40,54,.85),rgba(13,40,54,0) 55%)}
 .lb-cover .t{position:absolute;left:20px;right:20px;top:16px;color:#fff;text-align:right}
@@ -63,7 +64,17 @@ button{font:inherit;color:inherit}
 .lb-kick{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
 @font-face{font-family:'DM Serif Display';font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-400.woff2) format('woff2')}
 .lb-title{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:36px;line-height:1.05;margin:4px 0 0;color:var(--ink)}
-.lb-ph{display:flex;flex-direction:column;gap:4px}
+.lb-ph{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.lb-ph .lb-p{aspect-ratio:4/3;font-size:10px}.lb-ph .lb-p.full{grid-column:span 2;aspect-ratio:3/2;font-size:12px}
+.lb-p img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:5000;background:#060f14;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lbx[hidden]{display:none}
+.lbx img{max-width:100%;max-height:80vh;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.lbx-cap{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;color:#cfe3e8;font-size:13px;letter-spacing:.04em}
+.lbx-cap b{display:block;color:#fff;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:20px;letter-spacing:0;margin-bottom:2px}
+.lbx button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:44px;height:44px;border-radius:999px;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lbx .x{top:calc(14px + env(safe-area-inset-top));right:14px;font-size:22px}
+.lbx .pv{left:10px;top:50%;transform:translateY(-50%)}.lbx .nx{right:10px;top:50%;transform:translateY(-50%)}
 .lb-p{position:relative;aspect-ratio:3/2;background:linear-gradient(135deg,#e6edef,#d7e2e5);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#7c959c;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 .lb-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .lb-p svg{width:28px;height:28px}
@@ -175,7 +186,6 @@ nav a.on{color:var(--sun);font-weight:600}
       <a class="card pad" id="mapLink" target="_blank" rel="noopener" style="padding:10px 12px;background:var(--ink);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:center"><div style="font-size:11px;color:#9fd3dd">GET THERE</div><b style="font-size:14px">Directions ↗</b></a>
     </div>
   </div>
-  <div class="lb-p" style="margin-top:28px"><img src="https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-8c9c588b-full.jpg" alt="Sunset Blue from above" referrerpolicy="no-referrer" onerror="this.remove()"></div>
   <div id="lbRooms"></div>
   <div class="body" style="padding-bottom:24px"><div class="warn"><b>Good to know</b><ul class="lb-list" id="lbNotes" style="margin:10px 0 0"></ul></div></div>
 </section>
@@ -226,9 +236,9 @@ nav a.on{color:var(--sun);font-weight:600}
 <section class="view" id="v-events">
   <div class="head"><div class="kick">Around the lake · Mar 6–13</div><h1>Activities</h1></div>
   <div class="body">
-    <button class="btn or" id="evAdd" style="width:100%">+ Add an event</button>
     <div class="sub">Concerts, races and shows people have spotted for our week.</div>
     <div class="card" id="events" style="padding:0;overflow:hidden"></div>
+    <button class="btn or" id="evAdd" style="width:100%">+ Add an event</button>
   </div>
 </section>
 
@@ -270,6 +280,8 @@ nav a.on{color:var(--sun);font-weight:600}
   <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime" id="lDep">Takes off from RNO</label><input id="fDepTime" type="time"></div></div>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="fCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
+
+<div class="lbx" id="lbx" hidden role="dialog" aria-label="Photo viewer"><img id="lbxImg" alt=""><div class="lbx-cap" id="lbxCap"></div><button class="x" id="lbxX" aria-label="Close">✕</button><button class="pv" id="lbxP" aria-label="Previous photo">‹</button><button class="nx" id="lbxN" aria-label="Next photo">›</button></div>
 
 <div class="modal" id="eventModal"><form class="sheet" id="eventForm">
   <h2 class="h2">Add an event</h2><div class="sub">Everyone will see it on the Activities tab.</div>
@@ -413,7 +425,25 @@ document.querySelectorAll('[data-c]').forEach(el => el.textContent = C[el.datase
 $('#mapLink').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(C.address);
 const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const tbd = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="lb-tbd">[$1]</span>');
-$('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map(ph => { const [src, cap, fb] = Array.isArray(ph) ? ph : [ph, '']; const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="${fb ? `this.onerror=function(){this.remove()};this.src='${esc(fb)}'` : 'this.remove()'}">` : ''}</div>`; }).join('')}</div></section>`).join('');
+$('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map((ph, k, all) => { const [src, cap, fb] = Array.isArray(ph) ? ph : [ph, '']; const full = k === 0 || (k === all.length - 1 && (all.length - 1) % 2 === 1); const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p${full ? ' full' : ''}" data-room="${esc(r.title)}">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="${fb ? `this.onerror=function(){this.remove()};this.src='${esc(fb)}'` : 'this.remove()'}">` : ''}</div>`; }).join('')}</div></section>`).join('');
+// Photo viewer: tap any House photo to see it full size, swipe or use the arrows to move through them
+let LBX = [], LBI = 0;
+function lbxShow() { const p = LBX[LBI]; $('#lbxImg').src = p.src; $('#lbxCap').innerHTML = `<b>${esc(p.room)}</b>${LBI + 1} / ${LBX.length}`; }
+function lbxGo(d) { if (!LBX.length) return; LBI = (LBI + d + LBX.length) % LBX.length; lbxShow(); }
+function lbxClose() { $('#lbx').hidden = true; document.body.style.overflow = ''; }
+$('#v-house').addEventListener('click', e => {
+  const im = e.target.closest('.lb-p img, .lb-cover img'); if (!im) return;
+  const all = [...$('#v-house').querySelectorAll('.lb-cover img, .lb-p img')].filter(x => x.complete && x.naturalWidth);
+  LBX = all.map(x => ({ src: x.currentSrc || x.src, room: x.closest('.lb-p') ? x.closest('.lb-p').dataset.room : 'Sunset Blue' }));
+  LBI = Math.max(0, all.indexOf(im)); if (!LBX.length) return;
+  lbxShow(); $('#lbx').hidden = false; document.body.style.overflow = 'hidden';
+});
+$('#lbxX').onclick = lbxClose; $('#lbxP').onclick = e => { e.stopPropagation(); lbxGo(-1); }; $('#lbxN').onclick = e => { e.stopPropagation(); lbxGo(1); };
+$('#lbx').addEventListener('click', e => { if (e.target.id === 'lbx') lbxClose(); });
+document.addEventListener('keydown', e => { if ($('#lbx').hidden) return; if (e.key === 'Escape') lbxClose(); if (e.key === 'ArrowLeft') lbxGo(-1); if (e.key === 'ArrowRight') lbxGo(1); });
+let lbxX0 = null;
+$('#lbx').addEventListener('touchstart', e => { lbxX0 = e.touches[0].clientX; }, { passive: true });
+$('#lbx').addEventListener('touchend', e => { if (lbxX0 == null) return; const dx = e.changedTouches[0].clientX - lbxX0; lbxX0 = null; if (Math.abs(dx) > 40) lbxGo(dx < 0 ? 1 : -1); });
 $('#lbNotes').innerHTML = C.houseNotes.map(n => `<li>${tbd(n)}</li>`).join('');
 (function countdown() {
   const d = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
