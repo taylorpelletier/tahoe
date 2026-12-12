@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
 .warn b{color:#b34a14}
 .btn{display:block;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;text-align:center;padding:12px}
 .btn.or{background:var(--orange)}
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}#eatTabs{flex-wrap:nowrap;gap:4px;margin-inline:-10px;overflow-x:auto;scrollbar-width:none}#eatTabs::-webkit-scrollbar{display:none}#eatTabs .pill{flex:1 0 auto;padding:0 7px;font-size:12px}
 .pill{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:13px;cursor:pointer}
 .pill.on{background:var(--sun);border-color:var(--sun);color:#1b0d05;font-weight:600}
 .hero{position:relative;height:288px;background:var(--navy)}
@@ -225,7 +225,7 @@ nav a.on{color:var(--sun);font-weight:600}
 
 <!-- EAT -->
 <section class="view" id="v-eat">
-  <div class="head"><div class="kick">Olympic Valley · Truckee · Stateline</div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Eat &amp; Drink</h1><button type="button" class="pill" id="resPill" style="flex:none">Reservations</button></div><div class="pills" id="eatTabs"></div></div>
+  <div class="head"><div class="kick">Olympic Valley · Truckee · Stateline</div><h1>Eat &amp; Drink</h1><div class="pills" id="eatTabs"></div></div>
   <div class="body">
     <div class="sub" id="eatBlurb"></div>
     <button type="button" class="wbtn" id="resAdd" hidden style="min-height:44px;margin:0">+ Add a reservation</button>
@@ -382,9 +382,9 @@ const C = {
   // spots: [name, area key, vibe, kind, address, website ('' if none), photo link ('' = use the website's preview photo), description, [tips], optional photo crop: '0%' = show the top, '100%' = show the bottom]
   eat: {
     areas: [
-      ['ov', 'Olympic Valley', 'At the base of Palisades and on the drive home.'],
+      ['ov', 'Squaw', 'At the base of Palisades and on the drive home.'],
       ['tr', 'Truckee', 'Historic downtown, about 25 minutes from the house.'],
-      ['nh', 'Near house', 'Tahoe City and Kings Beach, 5–15 minutes away.'],
+      ['nh', 'House', 'Tahoe City and Kings Beach, 5–15 minutes away.'],
       ['sl', 'Stateline', 'Casinos, Heavenly Village and the lake. About an hour+, so plan one big night.']],
     spots: [
       ['Le Chamois & Loft Bar', 'ov', 'dive', 'Après bar + pizza', '1960 Olympic Valley Rd, Olympic Valley', 'https://www.squawchamois.com', 'https://static.wixstatic.com/media/090713_dede22bf505b4346b78e2b5e3c7228e6~mv2.png/v1/fill/w_1200,h_900,al_c,q_90,enc_auto/090713_dede22bf505b4346b78e2b5e3c7228e6~mv2.png', 'The "Chammy" is the Palisades après institution, open since 1969 between the tram and the funitel. No-frills pizza, pitchers, locals and dogs.', ['Steps from the base, the obvious first stop after last chair', 'Packed at peak après. Grab a spot on the deck', 'Ask about the shot-ski'], '85%'],
@@ -597,9 +597,7 @@ const VNAME = Object.fromEntries(VIBES);
 function renderEat() {
   const areas = C.eat.areas.concat([['res', 'Reservations', 'Tables the group has booked. Tap + to add one.']]);
   if (!areas.some(a => a[0] === eatTab)) eatTab = areas[0][0];
-  $('#eatTabs').innerHTML = C.eat.areas.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${esc(l)}</button>`).join('');
-  $('#resPill').classList.toggle('on', eatTab === 'res');
-  $('#resPill').onclick = () => { eatTab = 'res'; renderEat(); };
+  $('#eatTabs').innerHTML = areas.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${esc(l)}</button>`).join('');
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
   $('#eatBlurb').textContent = (areas.find(a => a[0] === eatTab) || [])[2] || '';
   $('#resAdd').hidden = eatTab !== 'res';
