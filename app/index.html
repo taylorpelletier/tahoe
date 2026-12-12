@@ -105,7 +105,7 @@ button{font:inherit;color:inherit}
 .days .res{background:var(--orange);border-color:var(--orange);color:#fff}.days .res b{color:#fff}
 .days .off{background:#eef2f3;border-color:#eef2f3}
 .place{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
-.placec+.placec{border-top:1px solid var(--line)}.pwrap{position:relative}.pwrap .vtag{position:absolute;top:10px;left:10px}.pwrap.noimg{padding:12px 14px 0}.pwrap.noimg .vtag{position:static}.vtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 9px;border-radius:99px;background:var(--navy)}.v-dive{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}.v-casual{background:var(--navy)}.v-cocktails{background:var(--teal);color:var(--navy)}.v-nice{background:var(--teal);color:var(--navy)}.v-fancy{background:var(--orange)}.etips{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}.etips li{margin:2px 0}.ebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--blue)}.ebtn.main{background:var(--blue);border-color:var(--blue);color:#fff}.ebtn.off{color:var(--muted);border-style:dashed}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
+.placec+.placec{border-top:1px solid var(--line)}.pwrap{position:relative}.pwrap .vtag{position:absolute;top:10px;left:10px}.pwrap.noimg{padding:12px 14px 0}.pwrap.noimg .vtag{position:static}.vtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 9px;border-radius:99px;background:var(--navy)}.v-dive{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}.v-casual{background:var(--navy)}.v-cocktails{background:var(--teal);color:var(--navy)}.v-nice{background:var(--teal);color:var(--navy)}.v-fancy{background:var(--orange)}.resv{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fdeee5;color:#9a3d10;font-size:13px;font-weight:600}.resv+.resv{margin-top:4px}.etips{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}.etips li{margin:2px 0}.ebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--blue)}.ebtn.main{background:var(--blue);border-color:var(--blue);color:#fff}.ebtn.off{color:var(--muted);border-style:dashed}.pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#e8eef0}
 .heart{min-width:56px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;flex:none}
 .ev .heart{align-self:flex-start}
 .ev{display:flex;gap:12px;padding:14px;border-top:1px solid var(--line)}.ev:first-child,.evimg+.ev{border-top:0}
@@ -227,8 +227,8 @@ nav a.on{color:var(--sun);font-weight:600}
 <section class="view" id="v-eat">
   <div class="head"><div class="kick">Olympic Valley · Truckee · Stateline</div><h1>Eat &amp; Drink</h1><div class="pills" id="eatTabs"></div></div>
   <div class="body">
-    <div style="background:var(--orange);color:#fff;border-radius:14px;padding:12px 14px"><div class="kick" style="color:#fff;font-size:11px">Group dinner</div><div style="font-weight:600;font-size:16px" data-c="groupDinner"></div></div>
     <div class="sub" id="eatBlurb"></div>
+    <button type="button" class="wbtn" id="resAdd" hidden style="min-height:44px;margin:0">+ Add a reservation</button>
     <div class="card list" id="places" style="overflow:hidden;padding:0"></div>
   </div>
 </section>
@@ -284,6 +284,15 @@ nav a.on{color:var(--sun);font-weight:600}
 
 <div class="lbx" id="lbx" hidden role="dialog" aria-label="Photo viewer"><img id="lbxImg" alt=""><div class="lbx-cap" id="lbxCap"></div><button class="x" id="lbxX" aria-label="Close">✕</button><button class="pv" id="lbxP" aria-label="Previous photo">‹</button><button class="nx" id="lbxN" aria-label="Next photo">›</button></div>
 
+<div class="modal" id="resModal"><form class="sheet" id="resForm">
+  <h2 class="h2">Add a reservation</h2><div class="sub">Everyone sees it under Reservations and on that spot’s card.</div>
+  <label for="rPlace">Where</label><select id="rPlace"></select>
+  <div id="rOtherWrap" hidden><label for="rOther">Place name</label><input id="rOther" placeholder="e.g. Gar Woods" maxlength="60"></div>
+  <div class="two"><div><label for="rDay">Day</label><select id="rDay"></select></div><div><label for="rTime">Time</label><input id="rTime" placeholder="7:30 PM" maxlength="20" required></div></div>
+  <div class="two"><div><label for="rParty">How many</label><input id="rParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="rUnder">Under the name</label><input id="rUnder" placeholder="e.g. Taylor" maxlength="30"></div></div>
+  <label for="rNote">Note (optional)</label><input id="rNote" placeholder="Confirmation #, deposit, who’s coming…" maxlength="200">
+  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="rCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
+</form></div>
 <div class="modal" id="eventModal"><form class="sheet" id="eventForm">
   <h2 class="h2">Add an event</h2><div class="sub">Everyone will see it on the Activities tab.</div>
   <label for="eTitle">What</label><input id="eTitle" placeholder="e.g. Grateful Shred" maxlength="60" required>
@@ -333,7 +342,6 @@ const C = {
   address: '4762 N Lake Blvd, Carnelian Bay, CA 96140',
   houseSpecs: '5 bedrooms · 8 beds · 4.5 baths',
   meetup: 'Lunch at [SPOT] at [TIME]. Lost? Text the group.',
-  groupDinner: 'Wed 3/10 · [RESTAURANT] · table for 11',
   // House tab: one section per room. Photos: 'img/x.jpg' (in the app folder), a full https:// link, or '' for a placeholder.
   // A photo can carry a label: ['img/x.jpg', 'Label'].
   house: [
@@ -376,7 +384,7 @@ const C = {
     areas: [
       ['ov', 'Olympic Valley', 'At the base of Palisades and on the drive home.'],
       ['tr', 'Truckee', 'Historic downtown, about 25 minutes from the house.'],
-      ['nh', 'Near house', 'Tahoe City and Kings Beach, 5–15 minutes away.'],
+      ['nh', 'House', 'Tahoe City and Kings Beach, 5–15 minutes away.'],
       ['sl', 'Stateline', 'Casinos, Heavenly Village and the lake. About an hour+, so plan one big night.']],
     spots: [
       ['Le Chamois & Loft Bar', 'ov', 'dive', 'Après bar + pizza', '1960 Olympic Valley Rd, Olympic Valley', 'https://www.squawchamois.com', 'https://static.wixstatic.com/media/090713_dede22bf505b4346b78e2b5e3c7228e6~mv2.png/v1/fill/w_1200,h_900,al_c,q_90,enc_auto/090713_dede22bf505b4346b78e2b5e3c7228e6~mv2.png', 'The "Chammy" is the Palisades après institution, open since 1969 between the tram and the funitel. No-frills pizza, pitchers, locals and dogs.', ['Steps from the base, the obvious first stop after last chair', 'Packed at peak après. Grab a spot on the deck', 'Ask about the shot-ski'], '85%'],
@@ -412,7 +420,7 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
-var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null };
+var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
 let mode = 'arr', eatTab = 'ov', pending = null;
@@ -587,23 +595,62 @@ $('#flightForm').onsubmit = e => {
 const VIBES = [['all', 'All'], ['dive', 'Dive'], ['casual', 'Casual'], ['cocktails', 'Cocktails'], ['nice', 'Nice dinner'], ['fancy', 'Fancy']];
 const VNAME = Object.fromEntries(VIBES);
 function renderEat() {
-  const areas = C.eat.areas;
+  const areas = C.eat.areas.concat([['res', 'Reservations', 'Tables the group has booked. Tap + to add one.']]);
   if (!areas.some(a => a[0] === eatTab)) eatTab = areas[0][0];
   $('#eatTabs').innerHTML = areas.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${esc(l)}</button>`).join('');
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
-  const inArea = C.eat.spots.filter(p => p[1] === eatTab);
   $('#eatBlurb').textContent = (areas.find(a => a[0] === eatTab) || [])[2] || '';
-  const pic = (u, own) => { if (/^https?:\/\//i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
+  $('#resAdd').hidden = eatTab !== 'res';
+  const R = (S.reservations || []).slice().sort((a, b) => (+a.day - +b.day) || mins(a.time) - mins(b.time));
+  const resLine = r => `${DOW(+r.day)} 3/${+r.day}${r.time ? ' · ' + esc(r.time) : ''}${+r.party ? ' · ' + (+r.party) + (+r.party === 1 ? ' person' : ' people') : ''}`;
+  if (eatTab === 'res') {
+    $('#places').innerHTML = R.length ? R.map(r => {
+      const d = +r.day, spot = C.eat.spots.find(p => p[0] === r.place);
+      return `<div class="ev"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.place)}</b><div style="font-size:13px;font-weight:600;color:var(--blue)">${esc(r.time || '')}${+r.party ? ' · ' + (+r.party) + ' people' : ''}</div>${r.under ? `<div class="sub" style="font-size:13px">Under ${esc(r.under)}</div>` : ''}${r.note ? `<div style="font-size:13px;margin-top:4px">${esc(r.note)}</div>` : ''}<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;align-items:center">${spot ? `<button type="button" class="wedit" data-goto="${esc(spot[1])}">See the spot</button>` : ''}${r.by ? `<span class="sub" style="font-size:11px">Added by ${esc(r.by)}</span>` : ''}<button type="button" class="wedit" style="color:var(--muted)" data-resdel="${esc(r.id)}">Remove</button></div></div></div>`;
+    }).join('') : '<div class="sub" style="padding:14px">No reservations yet. Add the first one.</div>';
+    $('#places').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { eatTab = b.dataset.goto; renderEat(); window.scrollTo(0, 0); });
+    $('#places').querySelectorAll('[data-resdel]').forEach(b => b.onclick = () => {
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
+      const id = b.dataset.resdel;
+      send({ action: 'deleteRes', id }, () => { S.reservations = (S.reservations || []).filter(x => x.id !== id); });
+    });
+    return;
+  }
   const RANK = { dive: 0, casual: 1, cocktails: 2, nice: 2, fancy: 3 };
+  const inArea = C.eat.spots.filter(p => p[1] === eatTab);
   const list = inArea.map((p, i) => [p, i]).sort((a, b) => ((RANK[a[0][2]] ?? 9) - (RANK[b[0][2]] ?? 9)) || a[1] - b[1]).map(x => x[0]);
+  const pic = (u, own) => { if (/^https?:\/\//i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
   const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
   $('#places').innerHTML = list.map(([n, a, v, kind, addr, site, own, d, tips, crop]) => {
     const img = pic(site, own);
     const q = encodeURIComponent(n + ' ' + addr);
     const tag = `<span class="vtag v-${v}">${VNAME[v] || v}</span>`;
-    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(kind)} · ${esc(addr)}</div><div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/search?tbm=isch&q=' + q, 'Photos')}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Map')}</div></div></div></div>`;
+    const mine = R.filter(r => r.place === n).map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('');
+    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(kind)} · ${esc(addr)}</div>${mine}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/search?tbm=isch&q=' + q, 'Photos')}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Map')}</div></div></div></div>`;
   }).join('');
 }
+// "7:30 PM" -> minutes after midnight, for sorting (unknown times go last)
+function mins(t) { const m = String(t || '').match(/(\d{1,2})(?::(\d{2}))?\s*([ap])?/i); if (!m) return 9999; let h = +m[1] % 12; const ap = (m[3] || '').toLowerCase(); if (ap === 'p' || (!ap && h >= 1 && h <= 10)) h += 12; return h * 60 + (+m[2] || 0); }
+$('#resAdd').onclick = () => needName(() => {
+  $('#resForm').reset();
+  const groups = C.eat.areas.map(([k, l]) => `<optgroup label="${esc(l)}">${C.eat.spots.filter(p => p[1] === k).map(p => `<option>${esc(p[0])}</option>`).join('')}</optgroup>`).join('');
+  $('#rPlace').innerHTML = groups + '<option value="__other">Somewhere else…</option>';
+  $('#rOtherWrap').hidden = true;
+  $('#rDay').innerHTML = [6, 7, 8, 9, 10, 11, 12, 13].map(d => `<option value="${d}">${DOW(d)} 3/${d}</option>`).join('');
+  $('#rUnder').value = who();
+  $('#resModal').classList.add('on');
+});
+$('#rPlace').onchange = () => { $('#rOtherWrap').hidden = $('#rPlace').value !== '__other'; };
+$('#rCancel').onclick = () => $('#resModal').classList.remove('on');
+$('#resForm').onsubmit = ev => {
+  ev.preventDefault();
+  const other = $('#rPlace').value === '__other';
+  const r = { place: other ? $('#rOther').value.trim() : $('#rPlace').value, day: $('#rDay').value, time: $('#rTime').value.trim(), party: $('#rParty').value.trim(), under: $('#rUnder').value.trim(), note: $('#rNote').value.trim(), by: who() };
+  if (!r.place) { $('#rOther').focus(); return; }
+  $('#resModal').classList.remove('on');
+  send(Object.assign({ action: 'addRes' }, r), () => { S.reservations = (S.reservations || []).concat([Object.assign({ id: 'tmp' + Date.now() }, r)]); });
+  toast('Reservation added');
+};
 
 /* ---- activities ---- */
 const DOW = d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(2027, 2, d).getDay()];
