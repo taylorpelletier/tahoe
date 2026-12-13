@@ -175,6 +175,14 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .time{color:#fff} .time .pico{color:var(--sun)}
 .place b{font-family:"Bebas Neue",sans-serif;font-size:28px !important;font-weight:400;line-height:1;letter-spacing:.01em;display:inline-block;margin-bottom:6px;color:#fff;border-radius:10px;padding:7px 12px 4px;background:#2a4a5c}
 #sugBtn,#evAdd{background:#2a4a5c;border-color:#3b6175 !important;color:#fff !important} #sugBtn .plus,#evAdd .plus{color:var(--sun);font-weight:700}
+/* header: seamless band, underline tabs, slate header buttons */
+.head{background:#13232e;border-bottom:1px solid #27465a}
+.pills{gap:18px;margin-top:10px}
+.pills .pill,#eatTabs .pill{flex:0 0 auto;background:none;border:0;border-radius:0;padding:0;min-height:34px;color:#9db4bf;font-size:14px;font-weight:400}
+.pills .pill.on,#eatTabs .pill.on{background:none;color:#fff;font-weight:600;box-shadow:inset 0 -2.5px var(--sun)}
+#eatTabs{margin-inline:0;gap:12px;justify-content:space-between}
+#v-mountain .head a.pill{background:#2a4a5c;border-color:#3b6175 !important;color:#fff !important}
+.bar{background:#22404f;height:6px}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -232,7 +240,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- CREW -->
 <section class="view" id="v-crew">
-  <div class="head"><div class="kick">Reno (RNO) + San Fran (SFO) · 11 travelers</div><h1>Flights &amp; Cars</h1>
+  <div class="head"><div class="kick">Reno (RNO) + San Fran (SFO) · <span style="color:var(--sun)">11 travelers</span></div><h1>Flights &amp; Cars</h1>
     <div class="pills"><button class="pill on" data-mode="arr">Arrivals · Sat 3/6</button><button class="pill" data-mode="dep">Departures · Sat 3/13</button></div></div>
   <div class="body">
     <div class="card pad"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">Rental cars</h2><span class="sub">RNO + SFO</span></div>
@@ -243,7 +251,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- MOUNTAIN -->
 <section class="view" id="v-mountain">
-  <div class="head"><div class="kick">Olympic Valley · ~23 min from the house</div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 style="white-space:nowrap;font-size:min(44px,10.8vw)">Palisades Tahoe</h1><a href="https://www.palisadestahoe.com/mountain-information/snow-and-weather-report" target="_blank" rel="noopener" class="pill" style="flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 11px;font-size:13px;font-weight:600;color:var(--teal);border-color:var(--teal)">Snow report ↗</a></div></div>
+  <div class="head"><div class="kick">Olympic Valley · <span style="color:var(--sun)">~23 min from the house</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 style="white-space:nowrap;font-size:min(44px,10.8vw)">Palisades Tahoe</h1><a href="https://www.palisadestahoe.com/mountain-information/snow-and-weather-report" target="_blank" rel="noopener" class="pill" style="flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 11px;font-size:13px;font-weight:600;color:var(--teal);border-color:var(--teal)">Snow report <span style="color:var(--teal);margin-left:4px">↗</span></a></div></div>
   <div class="body">
     <div class="row snowrow" style="gap:8px;align-items:stretch">
       <div class="card stat"><div class="kick">Season</div><div class="n" id="snowSeason">—</div><div class="sub">to date</div></div>
@@ -268,7 +276,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- EAT -->
 <section class="view" id="v-eat">
-  <div class="head"><div class="kick">Libations &amp; Reservations</div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Eat &amp; Drink</h1><button type="button" class="pill" id="sugBtn" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Suggest a spot</button></div><div class="pills" id="eatTabs"></div></div>
+  <div class="head"><div class="kick">Libations &amp; <span style="color:var(--sun)">Reservations</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Eat &amp; Drink</h1><button type="button" class="pill" id="sugBtn" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Suggest a spot</button></div><div class="pills" id="eatTabs"></div></div>
   <div class="body">
     <div class="sub" id="eatBlurb"></div>
     <button type="button" class="wbtn" id="resAdd" hidden style="min-height:44px;margin:0">+ Add a reservation</button>
@@ -278,7 +286,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- ACTIVITIES -->
 <section class="view" id="v-events">
-  <div class="head"><div class="kick">Around the lake · Mar 6–13</div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Activities</h1><button type="button" class="pill" id="evAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add an event</button></div></div>
+  <div class="head"><div class="kick">Around the lake · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Activities</h1><button type="button" class="pill" id="evAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add an event</button></div></div>
   <div class="body">
     <div class="sub">Concerts, races and shows people have spotted for our week.</div>
     <div class="card" id="events" style="padding:0;overflow:hidden"></div>
@@ -287,7 +295,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- LIST -->
 <section class="view" id="v-list">
-  <div class="head"><div class="kick">Shared with all 11</div><h1>Grocery List</h1><div style="font-size:13px;color:#cfe1e6;margin-top:4px" id="gSum"></div><div class="bar"><div id="gBar" style="width:0"></div></div></div>
+  <div class="head"><div class="kick">Shared with all <span style="color:var(--sun)">11</span></div><h1>Grocery List</h1><div style="font-size:13px;color:#cfe1e6;margin-top:4px" id="gSum"></div><div class="bar"><div id="gBar" style="width:0"></div></div></div>
   <div class="body">
     <form class="add" id="gForm"><label for="gIn" style="position:absolute;left:-9999px">Add an item</label><input id="gIn" placeholder="Add something… (e.g. coffee)" maxlength="80" autocomplete="off"><button type="submit">Add</button></form>
     <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">To buy</h2><span class="sub">Tap to check off</span></div>
