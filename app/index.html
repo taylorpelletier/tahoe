@@ -46,6 +46,7 @@ button{font:inherit;color:inherit}
 .hero .fade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,40,54,.55),rgba(13,40,54,.25) 45%,rgba(13,40,54,0) 65%)}
 .hero .t{position:absolute;left:20px;width:70%;top:calc(22px + env(safe-area-inset-top));color:#fff;text-align:left}
 .stat{flex:1;padding:12px 14px;text-align:center}
+.snowrow .stat{padding:10px 6px}.snowrow .kick{color:var(--muted);font-size:10.5px;white-space:nowrap}.snowrow .n{color:var(--blue);font-size:34px}.snowrow .sub{font-size:12px}
 .stat .n{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;margin-top:4px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{display:block;padding:14px;color:var(--ink)}
@@ -241,9 +242,13 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- MOUNTAIN -->
 <section class="view" id="v-mountain">
-  <div class="head"><div class="kick">Olympic Valley · ~23 min from the house</div><h1>Palisades Tahoe</h1>
-    <a href="https://www.palisadestahoe.com/mountain-information/snow-and-weather-report" target="_blank" rel="noopener" class="pill" style="display:inline-flex;align-items:center;margin-top:12px">Today's snow report ↗</a></div>
+  <div class="head"><div class="kick">Olympic Valley · ~23 min from the house</div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 style="white-space:nowrap;font-size:min(44px,10.8vw)">Palisades Tahoe</h1><a href="https://www.palisadestahoe.com/mountain-information/snow-and-weather-report" target="_blank" rel="noopener" class="pill" style="flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 11px;font-size:13px;font-weight:600;color:var(--teal);border-color:var(--teal)">Snow report ↗</a></div></div>
   <div class="body">
+    <div class="row snowrow" style="gap:8px;align-items:stretch">
+      <div class="card stat"><div class="kick">Season</div><div class="n" id="snowSeason">—</div><div class="sub">to date</div></div>
+      <div class="card stat"><div class="kick">Past 48 hrs</div><div class="n" id="snowPast">—</div><div class="sub">new snow</div></div>
+      <div class="card stat"><div class="kick">Next 48 hrs</div><div class="n" id="snowNext">—</div><div class="sub">forecast</div></div>
+    </div>
     <div class="warn" id="ikonCard"></div>
     <div><h2 class="h2">Parking this week</h2>
       <div class="sub" style="margin-bottom:8px">Reservations have been required on weekends and holidays before 1 p.m. Weekdays are first come, first served. Confirm the 2026-27 dates closer to the trip.</div>
@@ -789,7 +794,7 @@ $('#gForm').onsubmit = e => {
 async function loadSnow() {
   const now = new Date(), y = now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1;
   const today = now.toISOString().slice(0, 10), key = 'snow.' + today;
-  const show = v => { $('#snow').textContent = Math.round(v) + '″'; $('#snowSub').textContent = 'at Palisades this season'; };
+  const show = v => { $('#snow').textContent = $('#snowSeason').textContent = Math.round(v) + '″'; $('#snowSub').textContent = 'at Palisades this season'; };
   const hit = LS.get(key, null); if (hit != null) return show(hit);
   const last = LS.get('snowLast', null); if (last != null) show(last);
   try {
@@ -801,6 +806,23 @@ async function loadSnow() {
   } catch (e) { if (last == null) $('#snowSub').textContent = 'snow report unavailable'; }
 }
 loadSnow();
+// Snow in the past 48 hrs and forecast for the next 48 hrs (Open-Meteo, refreshed at most hourly)
+async function loadSnow48() {
+  const fmt = v => (v > 0 && v < 1 ? '<1' : Math.round(v)) + '″';
+  const show = o => { $('#snowPast').textContent = fmt(o.past); $('#snowNext').textContent = fmt(o.next); };
+  const c = LS.get('snow48', null); if (c) show(c);
+  if (c && Date.now() - c.at < 36e5) return;
+  try {
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=39.197&longitude=-120.235&elevation=2400'
+      + '&hourly=snowfall&past_days=2&forecast_days=3&precipitation_unit=inch&timeformat=unixtime';
+    const j = await (await fetch(u)).json();
+    const t = j.hourly.time, sf = j.hourly.snowfall, now = Date.now() / 1000;
+    let past = 0, next = 0;
+    t.forEach((x, i) => { const v = sf[i] || 0; if (x < now && x >= now - 172800) past += v; else if (x >= now && x < now + 172800) next += v; });
+    const o = { past, next, at: Date.now() }; LS.set('snow48', o); show(o);
+  } catch (e) {}
+}
+loadSnow48();
 /* ---- wi-fi ---- */
 const wifiNow = () => { const w = S.wifi; if (w && (w.network || w.password)) return w; const d = String(C.wifi || ''); return d && !/^\[.*\]$/.test(d) ? { network: d, password: '' } : null; };
 function renderWifi() {
