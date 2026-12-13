@@ -152,7 +152,7 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 input,select,textarea{background:#13232e !important;border-color:#33566b !important;color:#fff !important}
 .warn{background:#3a2618;border-color:#6b3d22} .warn b{color:var(--sun)}
 .gh{background:#22404f} .apt{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor} .apt.sfo{background:transparent;color:var(--sun)}
-.evd{background:var(--teal);color:#0d2836} /* teal outline alt: .evd{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px var(--teal)} .evd small{color:var(--teal)} */
+.evd{background:#0b1820;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)} .place .evd{flex:none} /* solid teal alt: .evd{background:var(--teal);color:#0d2836} · teal outline alt: .evd{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px var(--teal)} .evd small{color:var(--teal)} */
 .b-late,.demo{background:#3a2618;color:var(--sun)} .b-ok{background:#173a2b;color:#7fd1a5}
 .days .off{background:#16292f;border-color:#16292f}
 .evimg{background:#1b3140}
@@ -188,6 +188,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 /* slate pill alt: .head h1{display:inline-block;background:#2a4a5c;border-radius:12px;padding:8px 14px 4px;margin:8px 0 0} */
 .place b{box-shadow:inset 3px 0 0 var(--sun);border-radius:4px 10px 10px 4px}
 .ekind{color:var(--sun)}
+.resv{background:#4a2c1e;color:#f6a877}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -762,7 +763,10 @@ function renderEvents() {
     const d = Number(e.day) || 6;
     const link = /^https?:\/\//i.test(e.link || '') ? e.link : '';
     const img = /^https?:\/\//i.test(e.img || '') ? e.img : '';
-    return `${img ? `<img class="evimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="ev"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px;display:block">${esc(e.title)}</b>${e.time ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(e.time)}</div>` : ''}${e.place ? `<div class="sub" style="font-size:12px">${esc(e.place)}</div>` : ''}${e.note ? `<div class="sub" style="margin-top:4px">${esc(e.note)}</div>` : ''}<div style="display:flex;gap:14px;align-items:center;margin-top:6px;white-space:nowrap">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:var(--blue)">Details ›</a>` : ''}<span class="sub" style="font-size:11px">Added by ${esc(e.by || '?')}</span><button class="x" data-evdel="${esc(e.id)}" style="font-size:12px;min-height:32px;margin-left:auto" aria-label="Remove ${esc(e.title)}">Remove</button></div></div></div>`;
+    const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
+    const line = e.time && e.place ? `<span class="ekind">${esc(e.time)}</span> · ${esc(e.place)}` : e.time ? `<span class="ekind">${esc(e.time)}</span>` : esc(e.place || '');
+    const btns = (link ? btn(link, 'Details', true) : '') + (e.place ? btn('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place), 'Directions') : '');
+    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}<div class="place"><div style="display:flex;gap:12px;flex:1"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(e.title)}</b>${line ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${line}</div>` : ''}${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div style="display:flex;align-items:center;margin-top:8px"><span class="sub" style="font-size:11px">Added by ${esc(e.by || '?')}</span><button class="x" data-evdel="${esc(e.id)}" style="font-size:12px;min-height:32px;margin-left:auto" aria-label="Remove ${esc(e.title)}">Remove</button></div></div></div></div></div>`;
   }).join('') : '<div class="sub" style="padding:14px">No events yet. Add the first one.</div>';
   $('#events').querySelectorAll('[data-evdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
