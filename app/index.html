@@ -186,6 +186,8 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .head h1{background:linear-gradient(90deg,#2a4a5c,rgba(42,74,92,0));margin:8px -20px 0;padding:8px 20px 4px;flex:1 1 auto}
 .head div>h1+*{position:relative;margin-left:-40px}
 /* slate pill alt: .head h1{display:inline-block;background:#2a4a5c;border-radius:12px;padding:8px 14px 4px;margin:8px 0 0} */
+.place b{box-shadow:inset 3px 0 0 var(--sun);border-radius:4px 10px 10px 4px}
+.ekind{color:var(--sun)}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -691,7 +693,7 @@ function renderEat() {
     const q = encodeURIComponent(n + ' ' + addr);
     const tag = `<span class="vtag v-${v}">${VNAME[v] || v}</span>`;
     const mine = R.filter(r => r.place === n).map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('');
-    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${esc(kind)} · ${esc(addr)}</div>${mine}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}</div></div></div></div>`;
+    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)"><span class="ekind">${esc(kind)}</span> · ${esc(addr)}</div>${mine}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}</div></div></div></div>`;
   }).join('') + renderSugs(eatTab, R, resLine, pic, btn, RANK);
   $('#places').querySelectorAll('[data-sugdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
