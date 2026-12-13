@@ -679,11 +679,11 @@ $('#flightForm').onsubmit = e => {
 const VIBES = [['all', 'All'], ['dive', 'Dive'], ['casual', 'Casual'], ['cocktails', 'Cocktails'], ['nice', 'Nice dinner'], ['fancy', 'Fancy']];
 const VNAME = Object.fromEntries(VIBES);
 function renderEat() {
-  const areas = C.eat.areas.concat([['res', 'Reservations', 'Tables the group has booked. Tap + to add one.']]);
+  const areas = C.eat.areas.concat([['res', 'Reservations', '']]);
   if (!areas.some(a => a[0] === eatTab)) eatTab = areas[0][0];
   $('#eatTabs').innerHTML = areas.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${esc(l)}</button>`).join('');
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
-  $('#eatBlurb').textContent = (areas.find(a => a[0] === eatTab) || [])[2] || '';
+  $('#eatBlurb').textContent = (areas.find(a => a[0] === eatTab) || [])[2] || ''; $('#eatBlurb').hidden = !$('#eatBlurb').textContent;
   $('#resAdd').hidden = eatTab !== 'res';
   const R = (S.reservations || []).slice().sort((a, b) => (+a.day - +b.day) || mins(a.time) - mins(b.time));
   const resLine = r => `${DOW(+r.day)} 3/${+r.day}${r.time ? ' · ' + esc(r.time) : ''}${+r.party ? ' · ' + (+r.party) + (+r.party === 1 ? ' person' : ' people') : ''}`;
