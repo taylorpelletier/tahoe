@@ -190,6 +190,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .ekind{color:var(--sun)}
 .resv{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1.5px #f6a877}
 .resv::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#fff;font-size:11px;margin-right:8px;vertical-align:1px}
+.gh{font-family:"Bebas Neue",sans-serif;font-size:24px;font-weight:400;letter-spacing:.02em;padding:12px 14px 8px} .gh span{font-family:"Work Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:0}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -250,8 +251,8 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <div class="head"><div class="kick">Reno (RNO) + San Fran (SFO) · <span style="color:var(--sun)">11 travelers</span></div><h1>Flights &amp; Cars</h1>
     <div class="pills"><button class="pill on" data-mode="arr">Arrivals · Sat 3/6</button><button class="pill" data-mode="dep">Departures · Sat 3/13</button></div></div>
   <div class="body">
-    <div class="card pad"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h2">Rental cars</h2><span class="sub">RNO + SFO</span></div>
-      <div class="list" id="cars" style="margin-top:4px"></div></div>
+    <div class="card" style="padding:0;overflow:hidden"><div class="gh">Rental cars<span id="carCount"></span></div>
+      <div class="list" id="cars" style="padding:2px 14px 8px"></div></div>
     <div id="groups" style="display:flex;flex-direction:column;gap:10px"></div>
   </div>
 </section>
@@ -574,6 +575,7 @@ function renderCrew() {
     return `<div class="row" style="padding:9px 0"><div class="car">${c.n}</div><div style="flex:1"><b style="font-size:14px">${ci.company ? esc(ci.company) + ' · ' : ''}${esc(c.type)}</b>${aptTag(c.at || 'RNO')}<div class="sub" style="font-size:12px">${ci.driver ? esc(ci.driver) + ' drives' : 'Driver TBD'}${c.note ? ' · ' + esc(c.note) : ''}</div></div>${full ? `<button class="x" data-car="${c.n}" aria-label="Edit car ${c.n}" style="font-size:14px;color:var(--blue);min-width:44px">Edit</button>` : `<button class="addf" data-car="${c.n}">+ Add info</button>`}</div>`;
   }).join('');
   $('#cars').querySelectorAll('[data-car]').forEach(b => b.onclick = () => openCar(b.dataset.car));
+  $('#carCount').textContent = C.cars.filter(c => { const i = carInfo(c); return i.company && i.driver; }).length + ' of ' + C.cars.length + ' booked';
   const known = n => fl.find(f => String(f.name).toLowerCase() === String(n).toLowerCase());
   const missing = C.crew.filter(n => !known(n));
   const groups = fl.length ? [{ label: mode === 'arr' ? 'Arrivals' : 'Departures', ppl: fl }] : [];
