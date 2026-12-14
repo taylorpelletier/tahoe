@@ -224,6 +224,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .pass{position:relative;isolation:isolate}
 .pass::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/cover-ski.jpg) no-repeat 62% 50%/cover;opacity:.45;filter:grayscale(.3)}
 .pass::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(27,49,64,.85) 0%,rgba(27,49,64,.35) 50%,rgba(27,49,64,.3) 62%,rgba(27,49,64,.72) 100%)}
+.ebtn.book{background:#4a2c1e;color:#ffc39c;border-color:transparent;box-shadow:inset 0 0 0 1.5px #f6a877;gap:5px} .ebtn.book small{font-size:10px;font-weight:600;opacity:.7}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -462,6 +463,19 @@ const C = {
   ],
   // Eat & Drink. areas: [key, tab label, blurb]. vibes: dive, casual, cocktails, nice, fancy.
   // spots: [name, area key, vibe, kind, address, website ('' if none), photo link ('' = use the website's preview photo), description, [tips], optional photo crop: '0%' = show the top, '100%' = show the bottom]
+  // Reservations: restaurant name → [service, link]. 'tel:' links show as "Call to book".
+  book: {
+    'PlumpJack Cafe': ['OpenTable', 'https://www.opentable.com/r/plumpjack-cafe-olympic-valley'],
+    'River Ranch Lodge': ['OpenTable', 'https://www.opentable.com/river-ranch-lodge-and-restaurant'],
+    'Bar of America': ['OpenTable', 'https://www.opentable.com/bar-of-america'],
+    'Moody’s Bistro Bar & Beats': ['Tock', 'https://www.exploretock.com/moodysbistro'],
+    'Cottonwood': ['Phone', 'tel:+15305875711'],
+    'Restaurant Trokay': ['Tock', 'https://www.exploretock.com/trokay'],
+    'Soule Domain': ['Phone', 'tel:+15305467529'],
+    'Smoke Door': ['OpenTable', 'https://www.opentable.com/r/smoke-door-lake-tahoe-saryo-kings-beach'],
+    'Riva Grill on the Lake': ['OpenTable', 'https://www.opentable.com/riva-grill'],
+    'Wolf by Vanderpump': ['OpenTable', 'https://www.opentable.com/r/wolf-by-vanderpump-caesars-republic-lake-tahoe-stateline']
+  },
   eat: {
     areas: [
       ['ov', 'Squaw', 'At the base of Palisades and on the drive home.'],
@@ -706,12 +720,13 @@ function renderEat() {
   const list = inArea.map((p, i) => [p, i]).sort((a, b) => ((RANK[a[0][2]] ?? 9) - (RANK[b[0][2]] ?? 9)) || a[1] - b[1]).map(x => x[0]);
   const pic = (u, own) => { if (/^(https?:\/\/|img\/)/i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
   const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
+  const bookBtn = n => { const b = (C.book || {})[n]; if (!b) return ''; const tel = /^tel:/.test(b[1]); return `<a class="ebtn book" href="${esc(b[1])}"${tel ? '' : ' target="_blank" rel="noopener"'}>${tel ? 'Call to book' : 'Reserve'}<small>${tel ? '' : esc(b[0])}</small></a>`; };
   $('#places').innerHTML = list.map(([n, a, v, kind, addr, site, own, d, tips, crop]) => {
     const img = pic(site, own);
     const q = encodeURIComponent(n + ' ' + addr);
     const tag = `<span class="vtag v-${v}">${VNAME[v] || v}</span>`;
     const mine = R.filter(r => r.place === n).map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('');
-    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)"><span class="ekind">${esc(kind)}</span> · ${esc(addr)}</div>${mine}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}</div></div></div></div>`;
+    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)"><span class="ekind">${esc(kind)}</span> · ${esc(addr)}</div>${mine}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}${bookBtn(n)}</div></div></div></div>`;
   }).join('') + renderSugs(eatTab, R, resLine, pic, btn, RANK);
   $('#places').querySelectorAll('[data-sugdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
