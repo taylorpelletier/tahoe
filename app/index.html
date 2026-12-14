@@ -913,6 +913,7 @@ setInterval(() => { const d = tahoeDay(); if (d !== ikonDay) { ikonDay = d; rend
 
 
 /* ---- home: phase-based (planning phase for now) ---- */
+const CAR_ICO = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><path d="M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 12h14"/></svg>';
 function renderHome() {
   const days = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
   const has = n => S.flights.some(f => String(f.name).toLowerCase() === String(n).toLowerCase());
@@ -935,7 +936,7 @@ function renderHome() {
   const items = [
     missing.length ? { open: 1, ic: '✈', t: missing.length + (missing.length === 1 ? ' still needs flights' : ' still need flights'), s: list(missing, 5), go: '#crew', cta: 'Add' }
                    : { ic: '✓', t: 'Everyone’s flights are in', s: C.crew.length + ' of ' + C.crew.length, go: '#crew', cta: 'See' },
-    carsBooked < C.cars.length ? { open: 1, ic: '◆', t: carsBooked + ' of ' + C.cars.length + ' cars booked', s: 'Rental cars at RNO + SFO', go: '#crew', cta: 'Book' }
+    carsBooked < C.cars.length ? { open: 1, ic: CAR_ICO, t: carsBooked + ' of ' + C.cars.length + ' cars booked', s: 'Rental cars at RNO + SFO', go: '#crew', cta: 'Book' }
                                : { ic: '✓', t: 'All ' + C.cars.length + ' cars booked', s: 'RNO + SFO', go: '#crew', cta: 'See' },
     park ? { ic: '✓', t: 'Sunday parking reserved', s: [park.time, park.note].filter(Boolean).map(String).join(' · ') || 'Sun 3/7', go: '#eat', cta: 'See' }
          : { open: 1, ic: 'P', t: 'Sunday parking', s: 'Required for Sun 3/7', go: '#mountain', cta: 'Reserve' },
