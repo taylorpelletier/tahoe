@@ -205,6 +205,21 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 #v-list .got .nm{text-decoration:line-through;color:var(--muted)}
 #v-list .item .sub{background:#22404f;color:#9fd6df;border-radius:999px;padding:3px 9px;font-weight:600;font-size:11px !important}
 #resAdd{background:#2a4a5c;border:1px solid #3b6175;color:#fff;border-radius:999px;font-size:14px} #resAdd .plus{color:var(--sun);font-weight:700}
+
+/* home: boarding pass + to-do */
+.pass{display:block;border-radius:18px;background:#1b3140;border:1px solid #2f5266;overflow:hidden;color:#fff}
+.pass-r{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 6px}
+.pass-c{font-size:44px;line-height:.9} .pass-s{font-size:11px;color:#9db4bf} .pass-pl{flex:1;text-align:center;color:var(--teal);font-size:20px}
+.pass-g{display:grid;grid-template-columns:repeat(3,1fr);padding:8px 16px 14px;gap:8px;font-size:13px}
+.pass-l{font-size:9.5px;letter-spacing:.14em;color:#9db4bf;text-transform:uppercase;margin-bottom:2px} .pass-n{font-size:26px;line-height:.9;color:var(--sun)}
+.pass-stub{border-top:2px dashed #2f5266;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seats{display:flex;gap:3px} .seat{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;background:#22404f;color:#9fc3cf;box-shadow:inset 0 0 0 1.5px #3b6175} .seat.on{background:#6cb6d1;color:#0d2836;box-shadow:none}
+.hsec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
+.todo .row{padding:11px 14px;gap:12px;align-items:center;color:inherit}
+.todo .ti{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:#16343a;color:var(--teal);font-weight:700;font-size:13px}
+.todo .open .ti{background:#3a2618;color:var(--sun)}
+.todo .tt{font-weight:600;font-size:14px} .todo .ts{font-size:12px;color:#9db4bf}
+.todo .tc{flex:none;font-size:12px;font-weight:600;color:var(--teal)} .todo .open .tc{color:var(--sun)}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -214,26 +229,10 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="hero"><img src="img/cover-ski.jpg" alt="Three skiers on a steep slope under a granite ridge"><div class="fade"></div>
-    <div class="t"><div class="kick" style="color:var(--sun);font-size:11px;white-space:nowrap">Squaw Valley 2027 · Lake Tahoe</div>
-      <div class="bebas" style="font-size:44px;line-height:.9;margin-top:8px;text-shadow:0 1px 12px rgba(13,40,54,.35)">Company About <br>Business</div>
-      <div style="font-weight:400;font-size:14px;line-height:1.1;letter-spacing:.21em;margin-top:9px;white-space:nowrap;color:var(--sun)">ANNUAL RETREAT</div></div></div>
+  <div class="head"><div class="kick">Squaw Valley 2027 · <span style="color:var(--sun)" id="hPhase">Lake Tahoe</span></div><h1>Company About Business</h1><div style="font-size:12px;letter-spacing:.28em;color:var(--muted);margin-top:6px">ANNUAL RETREAT</div></div>
   <div class="body">
-    <a href="#house" class="row" style="background:var(--navy);color:#fff;border-radius:16px;padding:16px;gap:14px">
-      <img src="img/hero.jpg" alt="" style="width:84px;height:84px;border-radius:12px;object-fit:cover">
-      <div><div class="kick" style="font-size:11px">Home base</div><div class="bebas" style="font-size:28px;line-height:1">Sunset Blue</div>
-        <div style="font-size:13px;color:#cfe1e6">4762 N Lake Blvd, Carnelian Bay</div>
-        <div style="font-size:13px;color:var(--sun);font-weight:600;margin-top:4px">Check in Sat 3/6 · <span data-c="checkIn"></span></div></div></a>
-    <div class="tiles">
-      <a href="#crew" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-5-5-2 1 3 6-5 2-2-2-1 1z"/></svg><b>Flights &amp; Cars</b><span class="sub">Who lands when</span></a>
-      <a href="#mountain" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg><b>Ski</b><span class="sub">Parking, lifts, shuttles</span></a>
-      <a href="#eat" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg><b>Eat &amp; Drink</b><span class="sub">Dinners, après, nights out</span></a>
-      <a href="#events" class="card tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e0703a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3.1-5.4 3.1 1.2-6L3.3 9.3l6.1-.7z"/></svg><b>Events</b><span class="sub">Concerts, races, shows</span></a>
-    </div>
-    <div class="row" style="gap:10px;align-items:stretch">
-      <div class="card stat"><div class="kick" style="color:var(--muted);font-size:11px">Countdown</div><div class="n" style="color:var(--orange)" id="count">—</div><div class="sub" id="countSub">until we land at RNO/SFO</div></div>
-      <div class="card stat"><div class="kick" style="color:var(--muted);font-size:11px">Season snow</div><div class="n" style="color:var(--blue)" id="snow">—</div><div class="sub" id="snowSub">at Palisades this season</div></div>
-    </div>
+    <div id="homeHero"></div>
+    <div id="homeTodo"></div>
     <div><h2 class="h2">The week</h2>
       <div class="card week list" style="margin-top:6px">
         <div><span>Sat 6</span><span>Fly into Reno, groceries, check in</span></div>
@@ -565,11 +564,7 @@ let lbxX0 = null;
 $('#lbx').addEventListener('touchstart', e => { lbxX0 = e.touches[0].clientX; }, { passive: true });
 $('#lbx').addEventListener('touchend', e => { if (lbxX0 == null) return; const dx = e.changedTouches[0].clientX - lbxX0; lbxX0 = null; if (Math.abs(dx) > 40) lbxGo(dx < 0 ? 1 : -1); });
 $('#lbNotes').innerHTML = C.houseNotes.map(n => `<li>${tbd(n)}</li>`).join('');
-(function countdown() {
-  const d = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
-  $('#count').textContent = d > 1 ? d + ' days' : d === 1 ? 'Tomorrow' : d === 0 ? 'Today!' : 'We’re here';
-  if (d <= 0) $('#countSub').textContent = 'Enjoy the snow';
-})();
+
 
 /* ---- flights ---- */
 const t12 = t => { if (!t) return '—'; const [h, m] = String(t).split(':').map(Number); if (isNaN(h)) return esc(t); return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? 'a' : 'p'); };
@@ -831,7 +826,7 @@ $('#gForm').onsubmit = e => {
 async function loadSnow() {
   const now = new Date(), y = now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1;
   const today = now.toISOString().slice(0, 10), key = 'snow.' + today;
-  const show = v => { $('#snow').textContent = $('#snowSeason').textContent = Math.round(v) + '″'; $('#snowSub').textContent = 'at Palisades this season'; };
+  const show = v => { $('#snowSeason').textContent = Math.round(v) + '″'; };
   const hit = LS.get(key, null); if (hit != null) return show(hit);
   const last = LS.get('snowLast', null); if (last != null) show(last);
   try {
@@ -840,7 +835,7 @@ async function loadSnow() {
     const j = await (await fetch(u)).json();
     const tot = (j.daily && j.daily.snowfall_sum || []).reduce((a, v) => a + (v || 0), 0);
     LS.set(key, tot); LS.set('snowLast', tot); show(tot);
-  } catch (e) { if (last == null) $('#snowSub').textContent = 'snow report unavailable'; }
+  } catch (e) {}
 }
 loadSnow();
 // Snow in the past 48 hrs and forecast for the next 48 hrs (Open-Meteo, refreshed at most hourly)
@@ -912,7 +907,44 @@ $('#ikonForm').onsubmit = e => {
 let ikonDay = tahoeDay();
 setInterval(() => { const d = tahoeDay(); if (d !== ikonDay) { ikonDay = d; renderIkon(); } }, 60000);
 
-function render() { renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); }
+
+/* ---- home: phase-based (planning phase for now) ---- */
+function renderHome() {
+  const days = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
+  const has = n => S.flights.some(f => String(f.name).toLowerCase() === String(n).toLowerCase());
+  const inN = C.crew.filter(has).length;
+  const from = [...new Set(S.flights.map(f => String(f.arrFrom || '').toUpperCase().trim()).filter(Boolean))];
+  const origin = 'BOS', others = from.filter(x => x !== origin);
+  const dests = [...new Set(['RNO'].concat(Object.values(C.airports || {})))];
+  const seats = C.crew.map(n => `<div class="seat${has(n) ? ' on' : ''}" title="${esc(n)}">${ini(n).slice(0, 1)}</div>`).join('');
+  const when = days > 1 ? days + ' days' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Now';
+  $('#hPhase').textContent = days > 7 ? 'Lake Tahoe' : days > 0 ? 'Final week' : 'Lake Tahoe';
+  $('#homeHero').innerHTML = `<a href="#crew" class="pass"><div class="pass-r"><div><div class="bebas pass-c">${origin}</div><div class="pass-s">${others.length ? '+ ' + others.map(esc).join(' · ') : '&nbsp;'}</div></div><div class="pass-pl">✈ ─ ─ ─</div><div style="text-align:right"><div class="bebas pass-c">${dests[0]}</div><div class="pass-s">${dests.length > 1 ? '+ ' + dests.slice(1).join(' · ') : '&nbsp;'}</div></div></div>
+    <div class="pass-g"><div><div class="pass-l">Dates</div><b>Mar 6–13</b></div><div><div class="pass-l">Gate</div><b>Sunset Blue</b></div><div style="text-align:right"><div class="pass-l">${days > 0 ? 'Boarding in' : 'Boarding'}</div><div class="bebas pass-n">${when}</div></div></div>
+    <div class="pass-stub"><div class="seats">${seats}</div><div class="pass-s" style="white-space:nowrap">${inN}/${C.crew.length} checked in</div></div></a>`;
+  const missing = C.crew.filter(n => !has(n));
+  const carsBooked = C.cars.filter(c => { const i = carInfo(c); return i.company && i.driver; }).length;
+  const res = S.reservations || [];
+  const park = res.find(r => /park/i.test(r.place || ''));
+  const dinners = res.filter(r => !/park/i.test(r.place || ''));
+  const list = (a, n) => a.length <= n ? a.join(', ') : a.slice(0, n).join(', ') + ' +' + (a.length - n);
+  const items = [
+    missing.length ? { open: 1, ic: '✈', t: missing.length + (missing.length === 1 ? ' still needs flights' : ' still need flights'), s: list(missing, 5), go: '#crew', cta: 'Add' }
+                   : { ic: '✓', t: 'Everyone’s flights are in', s: C.crew.length + ' of ' + C.crew.length, go: '#crew', cta: 'See' },
+    carsBooked < C.cars.length ? { open: 1, ic: '◆', t: carsBooked + ' of ' + C.cars.length + ' cars booked', s: 'Rental cars at RNO + SFO', go: '#crew', cta: 'Book' }
+                               : { ic: '✓', t: 'All ' + C.cars.length + ' cars booked', s: 'RNO + SFO', go: '#crew', cta: 'See' },
+    park ? { ic: '✓', t: 'Sunday parking reserved', s: [park.time, park.note].filter(Boolean).map(String).join(' · ') || 'Sun 3/7', go: '#eat', cta: 'See' }
+         : { open: 1, ic: 'P', t: 'Sunday parking', s: 'Required for Sun 3/7', go: '#mountain', cta: 'Reserve' },
+    dinners.length ? { ic: '✓', t: dinners.length + (dinners.length === 1 ? ' dinner booked' : ' dinners booked'), s: list(dinners.map(r => String(r.place || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill)\b).*$/i, '')), 3), go: '#eat', cta: 'See', res: 1 }
+                   : { open: 1, ic: '+', t: 'No dinners booked yet', s: 'Big group, book early', go: '#eat', cta: 'Book', res: 1 }
+  ];
+  const nOpen = items.filter(i => i.open).length;
+  $('#homeTodo').innerHTML = `<div class="hsec"><div class="bebas" style="font-size:24px">To-do</div><div class="sub" style="font-size:12px">${nOpen ? `<span style="color:var(--sun)">${nOpen} open</span> · ` : ''}${items.length - nOpen} done</div></div>
+    <div class="card list todo">${items.map(i => `<a href="${i.go}" class="row${i.open ? ' open' : ''}"${i.res ? ' data-res' : ''}><div class="ti">${i.ic}</div><div style="flex:1;min-width:0"><div class="tt">${esc(i.t)}</div><div class="ts">${esc(i.s)}</div></div><span class="tc">${i.cta} ›</span></a>`).join('')}</div>`;
+  $('#homeTodo').querySelectorAll('[data-res]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
+}
+
+function render() { renderHome(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); }
 function route() {
   const v = (location.hash || '#home').slice(1);
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
