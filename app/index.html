@@ -922,7 +922,7 @@ function renderHome() {
   const seats = C.crew.map(n => `<div class="seat${has(n) ? ' on' : ''}" title="${esc(n)}">${ini(n).slice(0, 1)}</div>`).join('');
   const when = days > 1 ? days + ' days' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Now';
   $('#hPhase').textContent = days > 7 ? 'Lake Tahoe' : days > 0 ? 'Final week' : 'Lake Tahoe';
-  $('#homeHero').innerHTML = `<a href="#crew" class="pass"><div class="pass-r"><div><div class="bebas pass-c">${origin}</div><div class="pass-s">${others.length ? '+ ' + others.map(esc).join(' · ') : '&nbsp;'}</div></div><div class="pass-pl">✈ ─ ─ ─</div><div style="text-align:right"><div class="bebas pass-c">${dests[0]}</div><div class="pass-s">${dests.length > 1 ? '+ ' + dests.slice(1).join(' · ') : '&nbsp;'}</div></div></div>
+  $('#homeHero').innerHTML = `<a href="#crew" class="pass"><div class="pass-r"><div><div class="bebas pass-c">${origin}</div><div class="pass-s">JFK · ORD</div></div><div class="pass-pl">✈ ─ ─ ─</div><div style="text-align:right"><div class="bebas pass-c">${dests[0]}</div><div class="pass-s">${dests.length > 1 ? '+ ' + dests.slice(1).join(' · ') : '&nbsp;'}</div></div></div>
     <div class="pass-g"><div><div class="pass-l">Dates</div><b>Mar 6–13</b></div><div><div class="pass-l">Gate</div><b>Sunset Blue</b></div><div style="text-align:right"><div class="pass-l">${days > 0 ? 'Boarding in' : 'Boarding'}</div><div class="bebas pass-n">${when}</div></div></div>
     <div class="pass-stub"><div class="seats">${seats}</div><div class="pass-s" style="white-space:nowrap">${inN}/${C.crew.length} checked in</div></div></a>`;
   const missing = C.crew.filter(n => !has(n));
