@@ -1141,14 +1141,14 @@ function renderHome() {
   const dinners = res.filter(r => !/park/i.test(r.place || ''));
   const list = (a, n) => a.length <= n ? a.join(', ') : a.slice(0, n).join(', ') + ' +' + (a.length - n);
   const items = [
-    missing.length ? { open: 1, ic: '✈', t: missing.length + (missing.length === 1 ? ' still needs flights' : ' still need flights'), s: list(missing, 5), go: '#crew', cta: 'Add' }
+    missing.length ? { open: 1, ic: '✈', t: 'Add Flight Info', s: list(missing, 5), go: '#crew', cta: 'Add' }
                    : { ic: '✓', t: 'Everyone’s flights are in', s: C.crew.length + ' of ' + C.crew.length, go: '#crew', cta: 'See' },
-    carsBooked < C.cars.length ? { open: 1, ic: CAR_ICO, t: carsBooked + ' of ' + C.cars.length + ' cars booked', s: 'Rental cars at RNO + SFO', go: '#crew', cta: 'Book' }
+    carsBooked < C.cars.length ? { open: 1, ic: CAR_ICO, t: 'Add Rental Cars', s: carsBooked + ' of ' + C.cars.length + ' Booked', go: '#crew', cta: 'Book' }
                                : { ic: '✓', t: 'All ' + C.cars.length + ' cars booked', s: 'RNO + SFO', go: '#crew', cta: 'See' },
     park ? { ic: '✓', t: 'Sunday parking reserved', s: [park.time, park.note].filter(Boolean).map(String).join(' · ') || 'Sun 3/7', go: '#eat', cta: 'See' }
-         : { open: 1, ic: 'P', t: 'Sunday parking', s: 'Required for Sun 3/7', go: '#mountain', cta: 'Reserve' },
+         : { open: 1, ic: 'P', t: 'Reserve Parking', s: 'Required for Sun 3/7', go: '#mountain', cta: 'Reserve' },
     dinners.length ? { ic: '✓', t: dinners.length + (dinners.length === 1 ? ' dinner booked' : ' dinners booked'), s: list(dinners.map(r => String(r.place || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill)\b).*$/i, '')), 3), go: '#eat', cta: 'See', res: 1 }
-                   : { open: 1, ic: '+', t: 'No dinners booked yet', s: 'Big group, book early', go: '#eat', cta: 'Book', res: 1 }
+                   : { open: 1, ic: '+', t: 'Book Dinner Reservations', s: 'Book some placeholders', go: '#eat', cta: 'Book', res: 1 }
   ];
   const nOpen = items.filter(i => i.open).length;
   $('#homeTodo').innerHTML = `<div class="hsec"><div class="bebas" style="font-size:24px">To-do</div><div class="sub" style="font-size:12px">${nOpen ? `<span style="color:var(--sun)">${nOpen} open</span> · ` : ''}${items.length - nOpen} done</div></div>
