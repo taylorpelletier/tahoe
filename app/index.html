@@ -281,6 +281,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .evth{position:relative;display:block;line-height:0}
 .evb{position:absolute;left:5px;bottom:5px;font-size:9.5px;font-weight:700;letter-spacing:.06em;line-height:1;padding:4px 6px;border-radius:6px;background:rgba(11,24,32,.8);color:#fff;box-shadow:inset 0 0 0 1px #6cb6d1}
 .ckv{color:#9fd6df}.ckt{color:#f6a877}
+.cn.tf{margin-bottom:2px}.ck.sub2{margin-bottom:6px}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -817,10 +818,10 @@ function bindRows(root) {
 const picOf = (u, own) => { if (/^(https?:\/\/|img\/)/i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
 const CLOCK_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="a" d="M12 7.5V12l3 2"/></svg>';
 const HOME_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path class="a" d="M10 19.5v-5h4v5"/></svg>';
-function crow(k, img, crop, kick, name, chips, body, thumb) {
+function crow(k, img, crop, kick, name, chips, body, thumb, titleFirst) {
   const o = eatOpen.has(k);
   const th = thumb ? thumb : img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
-  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" data-n="${name}" role="button" tabindex="0"><span class="cthw">${th}${thumb ? '' : '<svg class="czoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg>'}</span><div class="cm"><div class="ck">${kick}</div><div class="cn">${name}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
+  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" data-n="${name}" role="button" tabindex="0"><span class="cthw">${th}${thumb ? '' : '<svg class="czoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg>'}</span><div class="cm">${titleFirst ? `<div class="cn tf">${name}</div><div class="ck sub2">${kick}</div>` : `<div class="ck">${kick}</div><div class="cn">${name}</div>`}${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
 }
 function renderEat() {
   const areas = C.moments.concat([['res', 'Booked', '']]);
@@ -964,7 +965,7 @@ function renderEvents() {
     const body = `${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div class="who2">Added by ${esc(e.by || '?')} · <button type="button" class="wedit" style="color:var(--muted);font-size:11px;text-decoration:underline" data-evdel="${esc(e.id)}">Remove</button></div>`;
     const pm = String(e.place || '').trim().match(/^(.*?)\s*(?:·|,|\||—|–|\s-\s)\s*(.+)$/), venue = pm ? pm[1] : String(e.place || '').trim(), town = pm ? pm[2] : '';
     const kick = venue ? `<span class="ckv">${esc(venue)}</span>` + (town ? ` <span class="ckt">· ${esc(town)}</span>` : '') : 'Event';
-    return crow('ev:' + e.id, '', '', kick, esc(e.title), chips, body, thumb.replace('<span class="evth">', `<span class="evth" data-tile="${esc(tile)}">`));
+    return crow('ev:' + e.id, '', '', kick, esc(e.title), chips, body, thumb.replace('<span class="evth">', `<span class="evth" data-tile="${esc(tile)}">`), true);
   }).join('') + '</div>' : `<div class="sub" style="padding:16px">${evDay ? 'Nothing added for ' + DOW(evDay) + ' 3/' + evDay + ' yet.' : 'Nothing on the calendar yet.'} Spotted a concert, race or show? Add it, or check <button type="button" class="wedit" data-goany style="font-size:inherit;text-decoration:underline">Anytime</button> for ideas.</div>`;
   bindRows($('#events'));
   $('#events').querySelectorAll('[data-goany]').forEach(b => b.onclick = () => { evTab = 'any'; renderEvents(); });
