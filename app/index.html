@@ -367,7 +367,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- ACTIVITIES -->
 <section class="view" id="v-events">
-  <div class="head"><div class="kick">Around the lake · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Activities</h1><button type="button" class="pill" id="evAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add an event</button></div><div class="pills" id="evTabs" style="margin-top:10px"></div></div>
+  <div class="head"><div class="kick">Around the lake · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Things to Do</h1><button type="button" class="pill" id="evAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add an event</button></div><div class="pills" id="evTabs" style="margin-top:10px"></div></div>
   <div class="body">
     <div class="sub" id="evBlurb"></div>
     <div class="dstrip" id="evDays"></div>
@@ -393,7 +393,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <a href="#house" data-v="house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9h18v11"/><path d="M3 14h18"/><path d="M7 9V6h4v3"/></svg>House</a>
   <a href="#mountain" data-v="mountain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Ski</a>
   <a href="#eat" data-v="eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg>Eat</a>
-  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3.1-5.4 3.1 1.2-6L3.3 9.3l6.1-.7z"/></svg>Activities</a>
+  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3.1-5.4 3.1 1.2-6L3.3 9.3l6.1-.7z"/></svg>Do</a>
   <a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Shop</a>
 </div></nav>
 
@@ -433,7 +433,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="rCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
 </form></div>
 <div class="modal" id="eventModal"><form class="sheet" id="eventForm">
-  <h2 class="h2">Add an event</h2><div class="sub">Everyone will see it on the Activities tab.</div>
+  <h2 class="h2">Add an event</h2><div class="sub">Everyone will see it on the Do tab.</div>
   <label for="eTitle">What</label><input id="eTitle" placeholder="e.g. Grateful Shred" maxlength="60" required>
   <div class="two"><div><label for="eDay">Day</label><select id="eDay"></select></div><div><label for="eTime">Time</label><input id="eTime" placeholder="8:00 PM" maxlength="30"></div></div>
   <label for="ePlace">Where</label><input id="ePlace" placeholder="e.g. Crystal Bay Casino" maxlength="80">
