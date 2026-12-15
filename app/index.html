@@ -262,6 +262,22 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .chi .a{stroke:#f6a877}
 .chi .w{fill:rgba(108,182,209,.4);stroke:none}
 .chi.sk path{stroke:none}.chi.sk .b{fill:#5a9fb8}.chi.sk .f{fill:#9fd6df;stroke:#16343a;stroke-width:1;paint-order:stroke}
+.dstrip{display:flex;gap:5px;margin:0 -2px 12px}
+.dstrip[hidden]{display:none}
+.dd{flex:1;min-width:0;border:0;font:inherit;cursor:pointer;border-radius:11px;padding:6px 0 5px;text-align:center;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;color:#cfe1e6;font-weight:700;line-height:1.1}
+.dd small{display:block;font-size:9.5px;letter-spacing:.08em;color:#7f9aa8;font-weight:600}
+.dd span{font-size:16px}
+.dd i{display:block;width:5px;height:5px;border-radius:50%;margin:4px auto 0}
+.dd.has i{background:#f6a877}
+.dd.on{background:#16343a;box-shadow:inset 0 0 0 1.5px #6cb6d1;color:#fff}
+.dd.on small{color:#9fd6df}
+.dd.all span{font-size:11px;display:block;padding:3px 0 2px}
+.cc .evd{width:56px;align-self:center;padding:8px 0}
+.cc .evd span{font-size:22px}
+#v-events .ebtn.main{background:#2a4a5c;border-color:#3b6175;color:var(--teal)}
+.evimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-top:4px}
+.who2{font-size:11px;color:#7f9aa8;margin-top:8px}
+#evTabs{gap:22px}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -349,9 +365,10 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- ACTIVITIES -->
 <section class="view" id="v-events">
-  <div class="head"><div class="kick">Around the lake · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Activities</h1><button type="button" class="pill" id="evAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add an event</button></div></div>
+  <div class="head"><div class="kick">Around the lake · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Activities</h1><button type="button" class="pill" id="evAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add an event</button></div><div class="pills" id="evTabs" style="margin-top:10px"></div></div>
   <div class="body">
-    <div class="sub">Concerts, races and shows people have spotted for our week.</div>
+    <div class="sub" id="evBlurb"></div>
+    <div class="dstrip" id="evDays"></div>
     <div class="card" id="events" style="padding:0;overflow:hidden"></div>
   </div>
 </section>
@@ -374,7 +391,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <a href="#house" data-v="house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9h18v11"/><path d="M3 14h18"/><path d="M7 9V6h4v3"/></svg>House</a>
   <a href="#mountain" data-v="mountain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Ski</a>
   <a href="#eat" data-v="eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg>Eat</a>
-  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3.1-5.4 3.1 1.2-6L3.3 9.3l6.1-.7z"/></svg>Events</a>
+  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3.1-5.4 3.1 1.2-6L3.3 9.3l6.1-.7z"/></svg>Activities</a>
   <a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Shop</a>
 </div></nav>
 
@@ -501,6 +518,18 @@ const C = {
   // Eat & Drink. areas: [key, tab label, blurb]. vibes: dive, casual, cocktails, nice, fancy.
   // spots: [name, area key, vibe, kind, address, website ('' if none), photo link ('' = use the website's preview photo), description, [tips], optional photo crop: '0%' = show the top, '100%' = show the bottom]
   // Reservations: restaurant name → [service, link]. 'tel:' links show as "Call to book".
+  // Activities > Anytime: [section title, detail, items: [name, kicker, address, website, own photo, description, tips, drive, price, third chip ('' none), book link]]
+  anytime: [
+    ['Off-ski day', 'when legs need a break', [
+      ['Tahoe City Winter Sports Park', 'Sledding · skating · snowshoe', '251 N Lake Blvd, Tahoe City', 'https://tcpud.org/tahoe-city-winter-sports-park', '', 'One stop for a day off the mountain: a sled hill, an ice rink, and snowshoe and cross-country trails on the Tahoe City golf course, with a lodge, bar and café in the middle.', ['Book 1.5-hour sessions online; add rentals when you book', 'Rink opens 2 pm on weekdays, 10 am on weekends', 'Café Zenon in the lodge for drinks between sessions'], '15 min', '$', 'Book a session', ''],
+      ['Northstar Village Ice Rink', 'Free outdoor skating', 'The Village at Northstar, Truckee', 'https://www.northstarcalifornia.com/travel-guide/activities-north-lake-tahoe.aspx', '', 'A 9,000 sq ft rink in the middle of the Northstar village, ringed with fire pits and seating. Skating is free; rentals come with a helmet.', ['Free to skate, about $20 to rent skates', 'Weather permitting, open roughly noon to 9 pm', 'Easy add-on to an après drink in the village'], '20 min', 'Free', 'Walk-up', ''],
+      ['Tahoe XC', 'Cross-country ski · snowshoe', '925 Country Club Dr, Tahoe City', 'https://www.tahoexc.org', '', 'A nonprofit Nordic center with 50+ km of groomed cross-country and snowshoe trails in the woods above Tahoe City.', ['Day tickets sold in person, from about $48', 'Rentals on site', 'Mellow beginner loops near the lodge'], '15 min', '$$', 'Rentals', ''],
+      ['Lake Tahoe Snowmobile Tours', 'Guided snowmobiling', 'Brockway Summit, Hwy 267', 'https://tahoe.com/lt-snowmobile-tours', '', 'Guided rides on 100+ miles of national forest trails up to Mt. Watson (8,200 ft), with stops for lake views. Running North Shore tours since the 1980s, for beginners up.', ['Reservations strongly advised for a group our size', 'Tours leave twice a day', 'Just up the hill from Kings Beach'], '10 min', '$$$$', '', 'tel:+15305464280']]],
+    ['Night out', 'close to the house', [
+      ['Crystal Bay Casino', 'Casino + live music', '14 NV-28, Crystal Bay NV', 'https://www.crystalbaycasino.com', '', 'Old-school casino just over the state line with two music rooms: the Crown Room for touring acts and the smaller Red Room. Tables, slots and a steakhouse too.', ['Check the Crown Room calendar for our week', 'Popular shows sell out, so buy ahead', '21+ on the gaming floor'], '5 min', 'Free entry', '21+', '']]],
+    ['At the house', 'zero driving', [
+      ['Hot tub', 'Sunset Blue', '4762 N Lake Blvd, Carnelian Bay', '', 'img/tub.jpg', 'The hot tub at the house, for the end of a ski day.', [], 'Home', 'Free', '', ''],
+      ['Game room', 'Sunset Blue', '4762 N Lake Blvd, Carnelian Bay', '', 'https://media01.findrentals.com/rentals/1711/143194/carnelian-bay-home-sunset-blue-lakefront-35e5449d-full.jpg', 'The game room downstairs, for nights in.', [], 'Home', 'Free', '', '']]]],
   // Eat tabs by moment: [key, tab name, blurb, sections: [title, detail, spot names, true = show "At the base" instead of drive time]]
   moments: [
     ['apres', 'Après', 'After last chair, at the base or on the drive home.', [
@@ -618,7 +647,7 @@ let picsAsked = false;
 async function fetchPics() {
   if (picsAsked || demo) return; picsAsked = true;
   const have = new Set((S.imgs || []).map(x => x.url));
-  const urls = C.eat.spots.filter(p => p[5] && !p[6] && !have.has(p[5])).map(p => p[5]).concat((S.suggestions || []).map(x => x.site).filter(u => /^https?:\/\//i.test(u || '') && !have.has(u)));
+  const urls = C.eat.spots.filter(p => p[5] && !p[6] && !have.has(p[5])).map(p => p[5]).concat(C.anytime.flatMap(x => x[2]).filter(x => x[3] && !x[4] && !have.has(x[3])).map(x => x[3])).concat((S.suggestions || []).map(x => x.site).filter(u => /^https?:\/\//i.test(u || '') && !have.has(u)));
   if (!urls.length) return;
   try {
     const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'images', urls }) });
@@ -775,10 +804,16 @@ const VIBES = [['all', 'All'], ['dive', 'Dive'], ['casual', 'Casual'], ['cocktai
 const VNAME = Object.fromEntries(VIBES);
 const SKI_ICO = '<svg class="chi sk" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 14)"><path class="b" transform="rotate(30)" d="M-1.6,-10.6Q-1.7,-13 0,-13.3Q1.7,-13 1.6,-10.6L1.3,8.4Q1.3,9 0.7,9L-0.7,9Q-1.3,9 -1.3,8.4Z"/><path class="f" transform="rotate(-30)" d="M-1.6,-10.6Q-1.7,-13 0,-13.3Q1.7,-13 1.6,-10.6L1.3,8.4Q1.3,9 0.7,9L-0.7,9Q-1.3,9 -1.3,8.4Z"/></g></svg>';
 const DRIVE_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path class="w" d="M7 12.2l1.5-3.1h6.1l2.7 3.1z"/><path d="M4.8 16.8H3.2v-3.6l2.3-5.4h9.7l3.8 4.4 2.3.7v3.9h-1.5M9.2 16.8h5.6"/><circle class="a" cx="7" cy="17" r="2"/><circle class="a" cx="17" cy="17" r="2"/></svg>';
-function crow(k, img, crop, kick, name, chips, body) {
+function bindRows(root) {
+  root.querySelectorAll('.cc').forEach(r => r.onclick = e => { const im = e.target.closest('img.cth'); if (im && r.classList.contains('open') && im.naturalWidth) { LBX = [{ src: im.currentSrc || im.src, room: r.dataset.n }]; LBI = 0; lbxShow(); $('#lbx').hidden = false; document.body.style.overflow = 'hidden'; return; } const k = r.dataset.k, o = !eatOpen.has(k); o ? eatOpen.add(k) : eatOpen.delete(k); r.classList.toggle('open', o); r.nextElementSibling.hidden = !o; });
+}
+const picOf = (u, own) => { if (/^(https?:\/\/|img\/)/i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
+const CLOCK_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="a" d="M12 7.5V12l3 2"/></svg>';
+const HOME_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path class="a" d="M10 19.5v-5h4v5"/></svg>';
+function crow(k, img, crop, kick, name, chips, body, thumb) {
   const o = eatOpen.has(k);
-  const th = img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
-  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" data-n="${name}" role="button" tabindex="0"><span class="cthw">${th}<svg class="czoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg></span><div class="cm"><div class="ck">${kick}</div><div class="cn">${name}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
+  const th = thumb ? thumb : img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
+  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" data-n="${name}" role="button" tabindex="0"><span class="cthw">${th}${thumb ? '' : '<svg class="czoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg>'}</span><div class="cm"><div class="ck">${kick}</div><div class="cn">${name}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
 }
 function renderEat() {
   const areas = C.moments.concat([['res', 'Booked', '']]);
@@ -821,7 +856,7 @@ function renderEat() {
     return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
   };
   $('#places').innerHTML = '<div class="clist">' + secs.map(([t, sub, names, base]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + names.map(n => C.eat.spots.find(p => p[0] === n)).filter(Boolean).map(p => row(base, p)).join('')).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
-  $('#places').querySelectorAll('.cc').forEach(r => r.onclick = e => { const im = e.target.closest('img.cth'); if (im && r.classList.contains('open') && im.naturalWidth) { LBX = [{ src: im.currentSrc || im.src, room: r.dataset.n }]; LBI = 0; lbxShow(); $('#lbx').hidden = false; document.body.style.overflow = 'hidden'; return; } const k = r.dataset.k, o = !eatOpen.has(k); o ? eatOpen.add(k) : eatOpen.delete(k); r.classList.toggle('open', o); r.nextElementSibling.hidden = !o; });
+  bindRows($('#places'));
   $('#places').querySelectorAll('[data-sugdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
     const id = b.dataset.sugdel;
@@ -885,18 +920,44 @@ $('#resForm').onsubmit = ev => {
 
 /* ---- activities ---- */
 const DOW = d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(2027, 2, d).getDay()];
+let evTab = 'week', evDay = 0;
 function renderEvents() {
-  const list = (S.events || []).slice().sort((a, b) => Number(a.day) - Number(b.day) || String(a.updated || '').localeCompare(String(b.updated || '')));
-  $('#events').innerHTML = list.length ? list.map(e => {
+  $('#evTabs').innerHTML = [['week', 'This week'], ['any', 'Anytime']].map(([k, l]) => `<button class="pill${k === evTab ? ' on' : ''}" data-t="${k}">${l}</button>`).join('');
+  $('#evTabs').querySelectorAll('button').forEach(b => b.onclick = () => { evTab = b.dataset.t; renderEvents(); });
+  const all = (S.events || []).slice().sort((a, b) => Number(a.day) - Number(b.day) || mins(a.time) - mins(b.time));
+  $('#evDays').hidden = evTab !== 'week';
+  if (evTab === 'any') {
+    $('#evBlurb').textContent = 'Good any day of the trip. Tap one for details.';
+    $('#events').innerHTML = '<div class="clist">' + C.anytime.map(([t, sub, items]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + items.map(([n, kick, addr, site, own, d, tips, drive, price, third, book]) => {
+      const home = drive === 'Home';
+      const chips = `<span class="ch t">${home ? HOME_ICO + 'At the house' : DRIVE_ICO + esc(drive)}</span>` + (price ? `<span class="ch">${esc(price)}</span>` : '') + (book ? '<span class="ch r">Book ahead</span>' : third ? `<span class="ch">${esc(third)}</span>` : '');
+      const btns = home ? `<button type="button" class="ebtn" data-house style="flex:1;justify-content:center">See the house</button>` : (site ? `<a class="ebtn main" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : '') + `<a class="ebtn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(n + ' ' + addr)}" target="_blank" rel="noopener">Directions</a>` + (book ? `<a class="ebtn book" href="${esc(book)}">Call to book<small></small></a>` : '');
+      const body = `${home ? '' : `<div class="cxa">${esc(addr)}</div>`}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${tips.length ? `<ul class="etips">${tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${btns}</div>`;
+      return crow('any:' + n, picOf(site, own), '', esc(kick), esc(n), chips, body);
+    }).join('')).join('') + '</div>';
+    bindRows($('#events'));
+    $('#events').querySelectorAll('[data-house]').forEach(b => b.onclick = e => { e.stopPropagation(); location.hash = '#house'; });
+    return;
+  }
+  $('#evBlurb').textContent = 'Concerts, races and shows happening while we’re there.';
+  const days = [6, 7, 8, 9, 10, 11, 12];
+  $('#evDays').innerHTML = `<button type="button" class="dd all${evDay ? '' : ' on'}" data-d="0"><small>ALL</small><span>WEEK</span><i></i></button>` + days.map(d => `<button type="button" class="dd${evDay === d ? ' on' : ''}${all.some(e => +e.day === d) ? ' has' : ''}" data-d="${d}"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><i></i></button>`).join('');
+  $('#evDays').querySelectorAll('.dd').forEach(b => b.onclick = () => { evDay = +b.dataset.d; renderEvents(); });
+  const list = evDay ? all.filter(e => +e.day === evDay) : all;
+  $('#events').innerHTML = list.length ? '<div class="clist">' + list.map(e => {
     const d = Number(e.day) || 6;
     const link = /^https?:\/\//i.test(e.link || '') ? e.link : '';
     const img = /^https?:\/\//i.test(e.img || '') ? e.img : '';
-    const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
-    const line = e.time && e.place ? `<span class="ekind">${esc(e.time)}</span> · ${esc(e.place)}` : e.time ? `<span class="ekind">${esc(e.time)}</span>` : esc(e.place || '');
-    const btns = (link ? btn(link, 'Details', true) : '') + (e.place ? btn('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place), 'Directions') : '');
-    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg evp" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}<div class="place"><div style="display:flex;gap:12px;flex:1"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(e.title)}</b>${line ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${line}</div>` : ''}${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div style="display:flex;align-items:center;margin-top:8px"><span class="sub" style="font-size:11px">Added by ${esc(e.by || '?')}</span><button class="x" data-evdel="${esc(e.id)}" style="font-size:12px;min-height:32px;margin-left:auto" aria-label="Remove ${esc(e.title)}">Remove</button></div></div></div></div></div>`;
-  }).join('') : '<div class="sub" style="padding:14px">No events yet. Add the first one.</div>';
-  $('#events').querySelectorAll('[data-evdel]').forEach(b => b.onclick = () => {
+    const tile = `<div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div>`;
+    const chips = (e.time ? `<span class="ch t">${CLOCK_ICO}${esc(e.time)}</span>` : '') ;
+    const btns = (link ? `<a class="ebtn main" href="${esc(link)}" target="_blank" rel="noopener">Details</a>` : '') + (e.place ? `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">Directions</a>` : '');
+    const body = `${img ? `<img class="evimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div class="who2">Added by ${esc(e.by || '?')} · <button type="button" class="wedit" style="color:var(--muted);font-size:11px;text-decoration:underline" data-evdel="${esc(e.id)}">Remove</button></div>`;
+    return crow('ev:' + e.id, '', '', esc(e.place || 'Event'), esc(e.title), chips, body, tile);
+  }).join('') + '</div>' : `<div class="sub" style="padding:16px">${evDay ? 'Nothing added for ' + DOW(evDay) + ' 3/' + evDay + ' yet.' : 'Nothing on the calendar yet.'} Spotted a concert, race or show? Add it, or check <button type="button" class="wedit" data-goany style="font-size:inherit;text-decoration:underline">Anytime</button> for ideas.</div>`;
+  bindRows($('#events'));
+  $('#events').querySelectorAll('[data-goany]').forEach(b => b.onclick = () => { evTab = 'any'; renderEvents(); });
+  $('#events').querySelectorAll('[data-evdel]').forEach(b => b.onclick = ev => {
+    ev.stopPropagation();
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
     const id = b.dataset.evdel;
     send({ action: 'deleteEvent', id }, () => { S.events = S.events.filter(x => x.id !== id); });
@@ -915,6 +976,7 @@ $('#eventForm').onsubmit = ev => {
   if (e.link && !/^https?:\/\//i.test(e.link)) e.link = 'https://' + e.link;
   $('#eventModal').classList.remove('on');
   send(Object.assign({ action: 'addEvent' }, e), () => { S.events = (S.events || []).concat([Object.assign({ id: 'tmp' + Date.now(), updated: new Date().toISOString() }, e)]); });
+  evTab = 'week'; evDay = 0;
   toast('Event added');
 };
 
