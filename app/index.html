@@ -227,6 +227,25 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .ebtn.book{background:#4a2c1e;color:#ffc39c;border-color:transparent;box-shadow:inset 0 0 0 1.5px #f6a877;gap:5px} .ebtn.book small{font-size:10px;font-weight:600;opacity:.7} .ebtns:has(.book){flex-wrap:nowrap} .ebtns:has(.book) .ebtn{flex:1 1 0;justify-content:center;padding:0 6px;white-space:nowrap;min-width:0} .ebtn.book{flex-direction:column;gap:0;line-height:1.15}
 #v-home .head{position:relative;overflow:hidden;isolation:isolate} .htopo{position:absolute;right:-40px;top:0;width:300px;height:100%;fill:none;stroke:#6cb6d1;stroke-width:1;opacity:.16;z-index:-1;pointer-events:none}
 #v-eat .ebtn.main{background:#2a4a5c;border-color:#3b6175;color:var(--teal)}
+#places .clist{margin:0 -4px}
+.cc{display:flex;gap:12px;align-items:center;padding:12px;cursor:pointer;border-top:1px solid #27465a;-webkit-tap-highlight-color:transparent}
+.clist>.cc:first-child{border-top:0}
+.cc.open{background:#203a4b}
+.cth{width:74px;height:74px;border-radius:12px;object-fit:cover;flex:none;background:#27465a}
+.cth.none{background:#27465a url(img/icon.png) center/34px no-repeat;opacity:.6}
+.cm{min-width:0;flex:1}
+.ck{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#f6a877}
+.cn{font-size:17px;font-weight:600;color:#fff;margin:1px 0 6px;line-height:1.2}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.ch{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:99px;background:#2a4a5c;color:#cfe3ea;white-space:nowrap}
+.ch.t{background:#16343a;color:#9fd6df;box-shadow:inset 0 0 0 1px #1f4a50}
+.ch.r{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1px #f6a877}
+.cv{width:18px;height:18px;flex:none;fill:none;stroke:#5d8193;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.cc.open .cv{transform:rotate(90deg)}
+.cx{padding:0 12px 14px;background:#203a4b}
+.cx[hidden]{display:none}
+.cxa{font-size:12px;font-weight:600;color:var(--blue)}
+.clist .resv{margin-top:8px}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -466,6 +485,39 @@ const C = {
   // Eat & Drink. areas: [key, tab label, blurb]. vibes: dive, casual, cocktails, nice, fancy.
   // spots: [name, area key, vibe, kind, address, website ('' if none), photo link ('' = use the website's preview photo), description, [tips], optional photo crop: '0%' = show the top, '100%' = show the bottom]
   // Reservations: restaurant name → [service, link]. 'tel:' links show as "Call to book".
+  // Eat-card chips: name → [drive from the house, price, how to get in ('' = uses the Reserve chip)]
+  chips: {
+    'Le Chamois & Loft Bar': ['25 min', '$', 'Walk-in'],
+    'The Slot Bar': ['25 min', '$', 'Small bar'],
+    'Auld Dubliner': ['25 min', '$$', 'Walk-in'],
+    'KT Base Bar': ['25 min', '$$', 'Walk-in'],
+    'Rocker': ['25 min', '$$', 'Walk-in'],
+    'Tremigo': ['25 min', '$$', 'Walk-in'],
+    'Tram Car Bar': ['25 min', '$$', 'Walk-in'],
+    'Fireside Pizza Co.': ['25 min', '$$', 'Walk-in'],
+    'Terrace Restaurant & Bar': ['25 min + tram', '$$', 'Walk-in'],
+    'PlumpJack Cafe': ['25 min', '$$$$', ''],
+    'River Ranch Lodge': ['20 min', '$$$', ''],
+    'Tourist Club (T-Club)': ['25 min', '$', 'Walk-in'],
+    'Pastime Club': ['25 min', '$', 'Walk-in'],
+    'Alibi Ale Works': ['25 min', '$', 'Walk-in'],
+    'Bar of America': ['25 min', '$$$', ''],
+    'Moody’s Bistro Bar & Beats': ['25 min', '$$$', ''],
+    'Cottonwood': ['25 min', '$$$', ''],
+    'Restaurant Trokay': ['25 min', '$$$$', ''],
+    'Pete ’n Peters': ['12 min', '$', 'Walk-in'],
+    'Bridgetender Tavern & Grill': ['15 min', '$', 'Walk-in'],
+    'Tahoe National Brewing': ['10 min', '$$', 'Walk-in'],
+    'Soule Domain': ['6 min', '$$$', ''],
+    'Smoke Door': ['6 min', '$$$$', ''],
+    'Lucky Beaver Bar & Burger': ['1 hr+', '$$', 'Walk-in'],
+    'Stateline Brewery': ['1 hr+', '$$', 'Walk-in'],
+    'Himmel Haus': ['1 hr+', '$$', 'Walk-in'],
+    'Riva Grill on the Lake': ['1 hr+', '$$$', ''],
+    'Sonney’s BBQ Shack': ['1 hr+', '$$', 'Walk-in'],
+    'Community Speakeasy': ['1 hr+', '$$$', 'Walk-in'],
+    'Wolf by Vanderpump': ['1 hr+', '$$$', '']
+  },
   book: {
     'PlumpJack Cafe': ['OpenTable', 'https://www.opentable.com/r/plumpjack-cafe-olympic-valley'],
     'River Ranch Lodge': ['OpenTable', 'https://www.opentable.com/river-ranch-lodge-and-restaurant'],
@@ -525,7 +577,7 @@ const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' +
 var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [], suggestions: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
-let mode = 'arr', eatTab = 'ov', pending = null;
+let mode = 'arr', eatTab = 'ov', pending = null, eatOpen = new Set();
 const demo = !API_URL;
 if (demo) { $('#demo').hidden = false; S = LS.get('demo', S); }
 
@@ -693,6 +745,11 @@ $('#flightForm').onsubmit = e => {
 /* ---- eat ---- */
 const VIBES = [['all', 'All'], ['dive', 'Dive'], ['casual', 'Casual'], ['cocktails', 'Cocktails'], ['nice', 'Nice dinner'], ['fancy', 'Fancy']];
 const VNAME = Object.fromEntries(VIBES);
+function crow(k, img, crop, kick, name, chips, body) {
+  const o = eatOpen.has(k);
+  const th = img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
+  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" role="button" tabindex="0">${th}<div class="cm"><div class="ck">${kick}</div><div class="cn">${name}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
+}
 function renderEat() {
   const areas = C.eat.areas.concat([['res', 'Reservations', '']]);
   if (!areas.some(a => a[0] === eatTab)) eatTab = areas[0][0];
@@ -723,13 +780,18 @@ function renderEat() {
   const pic = (u, own) => { if (/^(https?:\/\/|img\/)/i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
   const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
   const bookBtn = n => { const b = (C.book || {})[n]; if (!b) return ''; const tel = /^tel:/.test(b[1]); return `<a class="ebtn book" href="${esc(b[1])}"${tel ? '' : ' target="_blank" rel="noopener"'}>${tel ? 'Call to book' : 'Reserve'}<small>${tel ? '' : esc(b[0])}</small></a>`; };
-  $('#places').innerHTML = list.map(([n, a, v, kind, addr, site, own, d, tips, crop]) => {
+  $('#places').innerHTML = '<div class="clist">' + list.map(([n, a, v, kind, addr, site, own, d, tips, crop]) => {
     const img = pic(site, own);
     const q = encodeURIComponent(n + ' ' + addr);
-    const tag = `<span class="vtag v-${v}">${VNAME[v] || v}</span>`;
-    const mine = R.filter(r => r.place === n).map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('');
-    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(n)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)"><span class="ekind">${esc(kind)}</span> · ${esc(addr)}</div>${mine}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}${bookBtn(n)}</div></div></div></div>`;
-  }).join('') + renderSugs(eatTab, R, resLine, pic, btn, RANK);
+    const ch = (C.chips || {})[n] || [];
+    const mine = R.filter(r => r.place === n);
+    const bk = (C.book || {})[n];
+    const third = mine.length ? `<span class="ch r">✓ ${DOW(+mine[0].day)} 3/${+mine[0].day}</span>` : bk ? `<span class="ch r">${/^tel:/.test(bk[1]) ? 'Call to book' : 'Reserve'}</span>` : ch[2] ? `<span class="ch">${esc(ch[2])}</span>` : '';
+    const chips = (ch[0] ? `<span class="ch t">🚗 ${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
+    const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}${bookBtn(n)}</div>`;
+    return crow(n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
+  }).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
+  $('#places').querySelectorAll('.cc').forEach(r => r.onclick = () => { const k = r.dataset.k, o = !eatOpen.has(k); o ? eatOpen.add(k) : eatOpen.delete(k); r.classList.toggle('open', o); r.nextElementSibling.hidden = !o; });
   $('#places').querySelectorAll('[data-sugdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
     const id = b.dataset.sugdel;
@@ -740,14 +802,16 @@ function renderSugs(area, R, resLine, pic, btn, RANK) {
   const list = (S.suggestions || []).filter(x => x.area === area).sort((a, b) => ((RANK[a.vibe] ?? 9) - (RANK[b.vibe] ?? 9)));
   if (!list.length) return '';
   const areaName = (C.eat.areas.find(a => a[0] === area) || [, ''])[1];
-  return '<div class="sughead">Suggested by the group</div>' + list.map(x => {
+  return '<div class="sughead">Suggested by the group</div><div class="clist">' + list.map(x => {
     const img = pic(x.site, '');
     const q = encodeURIComponent(x.name + ' ' + (area === 'ov' ? 'Olympic Valley' : area === 'tr' ? 'Truckee' : area === 'nh' ? 'Tahoe City Kings Beach' : 'South Lake Tahoe') + ' CA');
     const tag = `<span class="vtag v-${esc(x.vibe)}">${VNAME[x.vibe] || 'Spot'}</span>`;
     const mine = R.filter(r => r.place === x.name).map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('');
     const site = /^https?:\/\//i.test(x.site || '') ? x.site : '';
-    return `<div class="placec">${img ? `<div class="pwrap"><img class="pimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${tag}</div>` : ''}<div class="place"><div style="flex:1">${img ? '' : `<div style="margin-bottom:6px">${tag}</div>`}<b style="font-size:17px">${esc(x.name)}</b><div style="font-size:12px;font-weight:600;color:var(--blue)">${x.by ? 'Suggested by ' + esc(x.by) : 'Suggested'}</div>${mine}${x.why ? `<div style="font-size:14px;margin-top:6px">${esc(x.why)}</div>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : '<span class="ebtn off">No website</span>'}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}</div><button type="button" class="wedit" style="color:var(--muted);margin-top:8px" data-sugdel="${esc(x.id)}">Remove</button></div></div></div>`;
-  }).join('');
+    const chips = mine ? '<span class="ch r">✓ Reserved</span>' : '';
+    const body = `${mine}${x.why ? `<div style="font-size:14px;margin-top:6px">${esc(x.why)}</div>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}</div><button type="button" class="wedit" style="color:var(--muted);margin-top:8px" data-sugdel="${esc(x.id)}">Remove</button>`;
+    return crow('s:' + x.id, img, '', `${VNAME[x.vibe] || 'Spot'} · ${x.by ? 'Suggested by ' + esc(x.by) : 'Suggested'}`, esc(x.name), chips, body);
+  }).join('') + '</div>';
 }
 $('#sugBtn').onclick = () => needName(() => {
   $('#sugForm').reset();
