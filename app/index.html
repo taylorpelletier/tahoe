@@ -283,6 +283,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .ckv{color:#9fd6df}.ckt{color:#f6a877}
 .cn.tf{margin-bottom:2px}.ck.sub2{margin-bottom:6px}
 .ebtn.book.free{cursor:default}
+.ch.ico{padding:3px 7px}.ch.ico .chi{width:15px;height:15px;stroke:#ffc39c}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -968,7 +969,7 @@ function renderEvents() {
     const thumb = img ? `<span class="evth"><img class="cth" src="${esc(img)}"${crop ? ` style="object-position:${esc(crop[1])}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.tile"><b class="evb">${DOW(d).toUpperCase()} ${d}</b></span>` : tile;
     const tix = (C.evTickets || []).find(([re]) => re.test(e.title || ''));
     const tixBtn = tix ? `<a class="ebtn book" href="${esc(tix[1])}" target="_blank" rel="noopener">Tickets<small>${esc(tix[2] || (String(tix[1]).match(/^https?:\/\/(?:www\.)?([^/]+)/i) || [, ''])[1].replace(/\.(com|net|org|co)$/i, ''))}</small></a>` : '<span class="ebtn book free">Free</span>';
-    const chips = (e.time ? `<span class="ch t">${CLOCK_ICO}${esc(e.time)}</span>` : '') + (tix ? '<span class="ch r">Tickets</span>' : '<span class="ch r">Free</span>') ;
+    const chips = (e.time ? `<span class="ch t">${CLOCK_ICO}${esc(e.time)}</span>` : '') + (tix ? '<span class="ch r ico" aria-label="Tickets"><svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/></svg></span>' : '') ;
     const btns = (link ? `<a class="ebtn main" href="${esc(link)}" target="_blank" rel="noopener">Details</a>` : '') + (e.place ? `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">Directions</a>` : '') + tixBtn;
     const body = `${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div class="who2">Added by ${esc(e.by || '?')} · <button type="button" class="wedit" style="color:var(--muted);font-size:11px;text-decoration:underline" data-evdel="${esc(e.id)}">Remove</button></div>`;
     const pm = String(e.place || '').trim().match(/^(.*?)\s*(?:·|,|\||—|–|\s-\s)\s*(.+)$/), venue = pm ? pm[1] : String(e.place || '').trim(), town = pm ? pm[2] : '';
