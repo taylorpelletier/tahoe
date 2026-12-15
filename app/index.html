@@ -302,6 +302,22 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 #mapLink b{margin-top:4px!important}
 .week span:first-child{color:var(--teal)}
 .av[style*="#c9d6d9"],#cars .car.open{color:var(--sun)!important;outline-color:var(--sun)!important}
+.pk{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:inherit;font-size:11.5px;font-weight:600;padding:3px 9px 3px 3px;border-radius:99px;border:0;background:none;cursor:pointer}
+.pk i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800}
+.pk.no{color:var(--sun);box-shadow:inset 0 0 0 1px rgba(240,138,75,.35)}
+.pk.no i{color:var(--sun);outline:1.5px dashed var(--sun);outline-offset:-1.5px}
+.pk.ok{color:#9fd6df;background:#16343a;box-shadow:inset 0 0 0 1px #1f4a50}
+.pk.ok i{background:#2a4a5c;color:#fff;box-shadow:inset 0 0 0 1.5px #6cb6d1}
+.pk.na{color:#7f9aa8;box-shadow:inset 0 0 0 1px #27465a;cursor:default}.pk.na i{color:#7f9aa8;box-shadow:inset 0 0 0 1.5px #3b6175}
+.pkhead{display:flex;align-items:center;gap:10px}
+.pkp{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.pkp.no{color:var(--sun);outline:1.5px dashed var(--sun);outline-offset:-1.5px}
+.pkp.ok{background:#2a4a5c;color:#fff;box-shadow:inset 0 0 0 1.5px #6cb6d1}
+.pklink{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 4px;padding:11px;border-radius:12px;background:#2a4a5c;box-shadow:inset 0 0 0 1px #3b6175;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.pklink span{color:var(--teal)}
+.pknote{font-size:12px;color:#9db4bf;margin-top:6px;line-height:1.4}
+.pkrm{display:block;margin:12px auto 0;background:none;border:0;color:#9db4bf;font-size:12px;text-decoration:underline;cursor:pointer}
+.pkrm[hidden]{display:none}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -470,6 +486,16 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <label for="cCompany">Rental company</label><input id="cCompany" placeholder="e.g. Hertz" maxlength="30">
   <label for="cDriver">Driver</label><select id="cDriver"></select>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="cCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+</form></div>
+
+<div class="modal" id="pkModal"><form class="sheet" id="pkForm">
+  <div class="pkhead"><div class="pkp no" id="pkIco">P</div><div><h2 class="h2" style="margin:0" id="pkTitle">Sunday Parking</h2><div class="sub" style="margin:2px 0 0" id="pkSub"></div></div></div>
+  <a class="pklink" id="pkLink" href="https://www.parkpalisadestahoe.com" target="_blank" rel="noopener">Reserve at Palisades <span>↗</span></a>
+  <div class="pknote">Required Sun 3/7, 6 AM–1 PM. Free spots open the week before; paid spots can be booked any time.</div>
+  <label for="pkCode">Confirmation code</label><input id="pkCode" placeholder="e.g. PK4821" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <label for="pkPlate">License plate <span style="font-weight:400;color:#7f9aa8">(optional)</span></label><input id="pkPlate" placeholder="Add once you have the car" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="pkCancel">Cancel</button><button type="submit" class="btn or" id="pkSave">Mark reserved</button></div>
+  <button type="button" class="pkrm" id="pkRm" hidden>Remove parking reservation</button>
 </form></div>
 
 <div class="modal" id="wifiModal"><form class="sheet" id="wifiForm">
@@ -666,8 +692,9 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
-var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [], suggestions: [] };
+var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [], suggestions: [], parking: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
+function parkOf(n) { return (S.parking || []).find(r => String(r.n) === String(n)) || null; }
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
 let mode = 'arr', eatTab = 'apres', pending = null, eatOpen = new Set();
 const demo = !API_URL;
@@ -744,9 +771,10 @@ function renderCrew() {
   const fl = S.flights.slice().sort((a, b) => String(a[tk] || '99').localeCompare(String(b[tk] || '99')));
   $('#cars').innerHTML = C.cars.map(c => {
     const ci = carInfo(c), full = ci.company && ci.driver;
-    return `<div class="row"${full ? ` data-car="${c.n}" role="button" tabindex="0" aria-label="Edit car ${c.n}" style="padding:9px 0;cursor:pointer"` : ` style="padding:9px 0"`}><div class="car ${full ? 'done' : 'open'}">${c.n}</div><div style="flex:1"><b style="font-size:14px">${ci.company ? esc(ci.company) + ' · ' : ''}${esc(c.type)}</b>${aptTag(c.at || 'RNO')}<div class="sub" style="font-size:12px">${ci.driver ? esc(ci.driver) + ' drives' : 'Driver TBD'}${c.note ? ' · ' + esc(c.note) : ''}</div></div>${full ? '' : `<button class="addf" data-car="${c.n}"><span class="plus">+</span> Add info</button>`}</div>`;
+    return `<div class="row"${full ? ` data-car="${c.n}" role="button" tabindex="0" aria-label="Edit car ${c.n}" style="padding:9px 0;cursor:pointer"` : ` style="padding:9px 0"`}><div class="car ${full ? 'done' : 'open'}">${c.n}</div><div style="flex:1"><b style="font-size:14px">${ci.company ? esc(ci.company) + ' · ' : ''}${esc(c.type)}</b>${aptTag(c.at || 'RNO')}<div class="sub" style="font-size:12px">${ci.driver ? esc(ci.driver) + ' drives' : 'Driver TBD'}${c.note ? ' · ' + esc(c.note) : ''}</div>${parkPill(c, full)}</div>${full ? '' : `<button class="addf" data-car="${c.n}"><span class="plus">+</span> Add info</button>`}</div>`;
   }).join('');
   $('#cars').querySelectorAll('[data-car]').forEach(b => b.onclick = () => openCar(b.dataset.car));
+  $('#cars').querySelectorAll('[data-park]').forEach(b => b.onclick = e => { e.stopPropagation(); openPark(b.dataset.park); });
   $('#carCount').textContent = C.cars.filter(c => { const i = carInfo(c); return i.company && i.driver; }).length + ' of ' + C.cars.length + ' booked';
   const known = n => fl.find(f => String(f.name).toLowerCase() === String(n).toLowerCase());
   const missing = C.crew.filter(n => !known(n));
@@ -780,6 +808,25 @@ function openFlight(name) {
   $('#flightModal').classList.add('on');
 }
 let CN = '';
+function parkPill(c, full) {
+  if (!full) return '<div><span class="pk na"><i>P</i>Book the car first</span></div>';
+  const p = parkOf(c.n);
+  return p ? `<div><button type="button" class="pk ok" data-park="${c.n}"><i>P</i>Sun 3/7 · ✓ Reserved${p.code ? ' · #' + esc(String(p.code).replace(/^#/, '')) : ''}</button></div>`
+           : `<div><button type="button" class="pk no" data-park="${c.n}"><i>P</i>Sun 3/7 · Reserve parking ›</button></div>`;
+}
+let PN = null;
+function openPark(n) {
+  const c = C.cars.find(x => x.n === n); if (!c) return;
+  PN = n; const ci = carInfo(c), p = parkOf(n);
+  $('#pkIco').className = 'pkp ' + (p ? 'ok' : 'no');
+  $('#pkTitle').textContent = 'Sunday Parking · Car ' + n;
+  $('#pkSub').textContent = [ci.company, c.type, ci.driver ? ci.driver + ' drives' : 'Driver TBD'].filter(Boolean).join(' · ');
+  $('#pkCode').value = p ? String(p.code || '') : '';
+  $('#pkPlate').value = p ? String(p.plate || '') : '';
+  $('#pkSave').textContent = p ? 'Save' : 'Mark reserved';
+  $('#pkRm').hidden = !p;
+  $('#pkModal').classList.add('on');
+}
 function openCar(n) {
   const c = C.cars.find(x => x.n === n); if (!c) return;
   CN = n; const ci = carInfo(c);
@@ -792,6 +839,18 @@ function openCar(n) {
   $('#carModal').classList.add('on');
 }
 $('#cCancel').onclick = () => $('#carModal').classList.remove('on');
+$('#pkCancel').onclick = () => $('#pkModal').classList.remove('on');
+$('#pkForm').onsubmit = e => {
+  e.preventDefault();
+  const code = $('#pkCode').value.trim(), plate = $('#pkPlate').value.trim().toUpperCase(), n = PN;
+  if (!code) { toast('Add the confirmation code'); $('#pkCode').focus(); return; }
+  $('#pkModal').classList.remove('on');
+  needName(() => send({ action: 'saveParking', n, code, plate, by: who() }, () => { S.parking = (S.parking || []).filter(r => String(r.n) !== n).concat([{ n, code, plate, by: who() }]); }));
+};
+$('#pkRm').onclick = () => {
+  const n = PN; $('#pkModal').classList.remove('on');
+  send({ action: 'saveParking', n, code: '' }, () => { S.parking = (S.parking || []).filter(r => String(r.n) !== n); });
+};
 $('#carForm').onsubmit = e => {
   e.preventDefault();
   const company = $('#cCompany').value.trim(), driver = $('#cDriver').value;
@@ -1148,6 +1207,7 @@ function renderHome() {
   const carsBooked = C.cars.filter(c => { const i = carInfo(c); return i.company && i.driver; }).length;
   const res = S.reservations || [];
   const park = res.find(r => /park/i.test(r.place || ''));
+  const parked = C.cars.filter(c => parkOf(c.n)).length;
   const dinners = res.filter(r => !/park/i.test(r.place || ''));
   const list = (a, n) => a.length <= n ? a.join(', ') : a.slice(0, n).join(', ') + ' +' + (a.length - n);
   const items = [
@@ -1155,8 +1215,8 @@ function renderHome() {
                    : { ic: '✓', t: 'Everyone’s flights are in', s: C.crew.length + ' of ' + C.crew.length, go: '#crew', cta: 'See' },
     carsBooked < C.cars.length ? { open: 1, ic: CAR_ICO, t: 'Add Rental Cars', s: carsBooked + ' of ' + C.cars.length + ' Booked', go: '#crew', cta: 'Book' }
                                : { ic: '✓', t: 'All ' + C.cars.length + ' cars booked', s: 'RNO + SFO', go: '#crew', cta: 'See' },
-    park ? { ic: '✓', t: 'Sunday parking reserved', s: [park.time, park.note].filter(Boolean).map(String).join(' · ') || 'Sun 3/7', go: '#eat', cta: 'See' }
-         : { open: 1, ic: 'P', t: 'Reserve Parking', s: 'Required for Sun 3/7', go: '#mountain', cta: 'Reserve' },
+    parked >= C.cars.length ? { ic: '✓', t: 'Sunday parking reserved', s: 'All ' + C.cars.length + ' cars · Sun 3/7', go: '#crew', cta: 'See' }
+         : { open: 1, ic: 'P', t: 'Reserve Parking', s: parked + ' of ' + C.cars.length + ' cars reserved · ' + (new Date() < new Date('2027-02-28T00:00:00') ? 'free spots open the week before' : 'Sun 3/7'), go: '#crew', cta: 'Reserve' },
     dinners.length ? { ic: '✓', t: dinners.length + (dinners.length === 1 ? ' dinner booked' : ' dinners booked'), s: list(dinners.map(r => String(r.place || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill)\b).*$/i, '')), 3), go: '#eat', cta: 'See', res: 1 }
                    : { open: 1, ic: PLATE_ICO, t: 'Book Dinner Reservations', s: 'Book some placeholders', go: '#eat', cta: 'Book', res: 1 },
     (S.groceries || []).length ? { ic: '✓', t: S.groceries.length + (S.groceries.length === 1 ? ' item on the list' : ' items on the list'), s: S.groceries.filter(g => !g.got).length + ' to buy · ' + S.groceries.filter(g => g.got).length + ' bought', go: '#list', cta: 'See' }
