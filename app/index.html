@@ -280,7 +280,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 #evTabs{gap:22px}
 .evth{position:relative;display:block;line-height:0}
 .evb{position:absolute;left:5px;bottom:5px;font-size:9.5px;font-weight:700;letter-spacing:.06em;line-height:1;padding:4px 6px;border-radius:6px;background:rgba(11,24,32,.8);color:#fff;box-shadow:inset 0 0 0 1px #6cb6d1}
-.ckt{color:#9fd6df}
+.ckv{color:#9fd6df}.ckt{color:#f6a877}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -960,7 +960,7 @@ function renderEvents() {
     const btns = (link ? `<a class="ebtn main" href="${esc(link)}" target="_blank" rel="noopener">Details</a>` : '') + (e.place ? `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">Directions</a>` : '');
     const body = `${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div class="who2">Added by ${esc(e.by || '?')} · <button type="button" class="wedit" style="color:var(--muted);font-size:11px;text-decoration:underline" data-evdel="${esc(e.id)}">Remove</button></div>`;
     const pm = String(e.place || '').trim().match(/^(.*?)\s*(?:·|,|\||—|–|\s-\s)\s*(.+)$/), venue = pm ? pm[1] : String(e.place || '').trim(), town = pm ? pm[2] : '';
-    const kick = venue ? esc(venue) + (town ? ` <span class="ckt">· ${esc(town)}</span>` : '') : 'Event';
+    const kick = venue ? `<span class="ckv">${esc(venue)}</span>` + (town ? ` <span class="ckt">· ${esc(town)}</span>` : '') : 'Event';
     return crow('ev:' + e.id, '', '', kick, esc(e.title), chips, body, thumb.replace('<span class="evth">', `<span class="evth" data-tile="${esc(tile)}">`));
   }).join('') + '</div>' : `<div class="sub" style="padding:16px">${evDay ? 'Nothing added for ' + DOW(evDay) + ' 3/' + evDay + ' yet.' : 'Nothing on the calendar yet.'} Spotted a concert, race or show? Add it, or check <button type="button" class="wedit" data-goany style="font-size:inherit;text-decoration:underline">Anytime</button> for ideas.</div>`;
   bindRows($('#events'));
