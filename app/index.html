@@ -1121,6 +1121,7 @@ setInterval(() => { const d = tahoeDay(); if (d !== ikonDay) { ikonDay = d; rend
 
 
 /* ---- home: phase-based (planning phase for now) ---- */
+const PLATE_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3.4"/><path d="M2.5 4.5v4.2a1.3 1.3 0 0 0 2.6 0V4.5M3.8 4.5v15"/><path d="M20.8 19.5V4.5c-1.6.8-2.3 3-2.3 5.5v3h2.3"/></svg>';
 const CAR_ICO = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><path d="M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 12h14"/></svg>';
 function renderHome() {
   const days = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
@@ -1149,7 +1150,7 @@ function renderHome() {
     park ? { ic: '✓', t: 'Sunday parking reserved', s: [park.time, park.note].filter(Boolean).map(String).join(' · ') || 'Sun 3/7', go: '#eat', cta: 'See' }
          : { open: 1, ic: 'P', t: 'Reserve Parking', s: 'Required for Sun 3/7', go: '#mountain', cta: 'Reserve' },
     dinners.length ? { ic: '✓', t: dinners.length + (dinners.length === 1 ? ' dinner booked' : ' dinners booked'), s: list(dinners.map(r => String(r.place || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill)\b).*$/i, '')), 3), go: '#eat', cta: 'See', res: 1 }
-                   : { open: 1, ic: '+', t: 'Book Dinner Reservations', s: 'Book some placeholders', go: '#eat', cta: 'Book', res: 1 }
+                   : { open: 1, ic: PLATE_ICO, t: 'Book Dinner Reservations', s: 'Book some placeholders', go: '#eat', cta: 'Book', res: 1 }
   ];
   const nOpen = items.filter(i => i.open).length;
   $('#homeTodo').innerHTML = `<div class="hsec"><div class="bebas" style="font-size:24px">To-do</div><div class="sub" style="font-size:12px">${nOpen ? `<span style="color:var(--sun)">${nOpen} open</span> · ` : ''}${items.length - nOpen} done</div></div>
