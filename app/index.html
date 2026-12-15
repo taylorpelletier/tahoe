@@ -251,6 +251,12 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .sech span{color:#f6a877}
 .sech+.cc{border-top:0}
 .sughead+.clist{margin-top:0}
+.cthw{position:relative;flex:none;display:block;line-height:0}
+.czoom{position:absolute;right:5px;bottom:5px;width:22px;height:22px;padding:4px;border-radius:7px;background:rgba(11,24,32,.72);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .15s;pointer-events:none}
+.cc.open .czoom{opacity:1}
+.cc.open img.cth{cursor:zoom-in}
+.cthw .cth.none~.czoom{display:none}
+.lbx button[hidden]{display:none}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -636,7 +642,7 @@ const tbd = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="lb-tbd">[$1]</spa
 $('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map((ph, k, all) => { const [src, cap, fb] = Array.isArray(ph) ? ph : [ph, '']; const full = k === 0 || (k === all.length - 1 && (all.length - 1) % 2 === 1); const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p${full ? ' full' : ''}" data-room="${esc(r.title)}">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="${fb ? `this.onerror=function(){this.remove()};this.src='${esc(fb)}'` : 'this.remove()'}">` : ''}</div>`; }).join('')}</div></section>`).join('');
 // Photo viewer: tap any House photo to see it full size, swipe or use the arrows to move through them
 let LBX = [], LBI = 0;
-function lbxShow() { const p = LBX[LBI]; $('#lbxImg').src = p.src; $('#lbxCap').innerHTML = `<b>${esc(p.room)}</b>${LBI + 1} / ${LBX.length}`; }
+function lbxShow() { const p = LBX[LBI], one = LBX.length < 2; $('#lbxImg').src = p.src; $('#lbxCap').innerHTML = `<b>${esc(p.room)}</b>${one ? '' : `${LBI + 1} / ${LBX.length}`}`; $('#lbxP').hidden = $('#lbxN').hidden = one; }
 function lbxGo(d) { if (!LBX.length) return; LBI = (LBI + d + LBX.length) % LBX.length; lbxShow(); }
 function lbxClose() { $('#lbx').hidden = true; document.body.style.overflow = ''; }
 $('#v-house').addEventListener('click', e => {
@@ -765,7 +771,7 @@ const VNAME = Object.fromEntries(VIBES);
 function crow(k, img, crop, kick, name, chips, body) {
   const o = eatOpen.has(k);
   const th = img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
-  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" role="button" tabindex="0">${th}<div class="cm"><div class="ck">${kick}</div><div class="cn">${name}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
+  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" data-n="${name}" role="button" tabindex="0"><span class="cthw">${th}<svg class="czoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg></span><div class="cm"><div class="ck">${kick}</div><div class="cn">${name}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
 }
 function renderEat() {
   const areas = C.moments.concat([['res', 'Booked', '']]);
@@ -808,7 +814,7 @@ function renderEat() {
     return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
   };
   $('#places').innerHTML = '<div class="clist">' + secs.map(([t, sub, names, base]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + names.map(n => C.eat.spots.find(p => p[0] === n)).filter(Boolean).map(p => row(base, p)).join('')).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
-  $('#places').querySelectorAll('.cc').forEach(r => r.onclick = () => { const k = r.dataset.k, o = !eatOpen.has(k); o ? eatOpen.add(k) : eatOpen.delete(k); r.classList.toggle('open', o); r.nextElementSibling.hidden = !o; });
+  $('#places').querySelectorAll('.cc').forEach(r => r.onclick = e => { const im = e.target.closest('img.cth'); if (im && r.classList.contains('open') && im.naturalWidth) { LBX = [{ src: im.currentSrc || im.src, room: r.dataset.n }]; LBI = 0; lbxShow(); $('#lbx').hidden = false; document.body.style.overflow = 'hidden'; return; } const k = r.dataset.k, o = !eatOpen.has(k); o ? eatOpen.add(k) : eatOpen.delete(k); r.classList.toggle('open', o); r.nextElementSibling.hidden = !o; });
   $('#places').querySelectorAll('[data-sugdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
     const id = b.dataset.sugdel;
