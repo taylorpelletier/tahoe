@@ -959,7 +959,7 @@ function renderEvents() {
     const chips = (e.time ? `<span class="ch t">${CLOCK_ICO}${esc(e.time)}</span>` : '') ;
     const btns = (link ? `<a class="ebtn main" href="${esc(link)}" target="_blank" rel="noopener">Details</a>` : '') + (e.place ? `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">Directions</a>` : '');
     const body = `${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div class="who2">Added by ${esc(e.by || '?')} · <button type="button" class="wedit" style="color:var(--muted);font-size:11px;text-decoration:underline" data-evdel="${esc(e.id)}">Remove</button></div>`;
-    const pl = String(e.place || '').split(','), venue = pl[0].trim(), town = pl.slice(1).join(',').trim();
+    const pm = String(e.place || '').trim().match(/^(.*?)\s*(?:·|,|\||—|–|\s-\s)\s*(.+)$/), venue = pm ? pm[1] : String(e.place || '').trim(), town = pm ? pm[2] : '';
     const kick = venue ? esc(venue) + (town ? ` <span class="ckt">· ${esc(town)}</span>` : '') : 'Event';
     return crow('ev:' + e.id, '', '', kick, esc(e.title), chips, body, thumb.replace('<span class="evth">', `<span class="evth" data-tile="${esc(tile)}">`));
   }).join('') + '</div>' : `<div class="sub" style="padding:16px">${evDay ? 'Nothing added for ' + DOW(evDay) + ' 3/' + evDay + ' yet.' : 'Nothing on the calendar yet.'} Spotted a concert, race or show? Add it, or check <button type="button" class="wedit" data-goany style="font-size:inherit;text-decoration:underline">Anytime</button> for ideas.</div>`;
