@@ -261,6 +261,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .chi{width:14px;height:14px;flex:none;fill:none;stroke:#9fd6df;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chi .a{stroke:#f6a877}
 .chi .w{fill:rgba(108,182,209,.4);stroke:none}
+.chi.sk path{stroke:none}.chi.sk .b{fill:#5a9fb8}.chi.sk .f{fill:#9fd6df;stroke:#16343a;stroke-width:1;paint-order:stroke}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -772,7 +773,7 @@ $('#flightForm').onsubmit = e => {
 /* ---- eat ---- */
 const VIBES = [['all', 'All'], ['dive', 'Dive'], ['casual', 'Casual'], ['cocktails', 'Cocktails'], ['nice', 'Nice dinner'], ['fancy', 'Fancy']];
 const VNAME = Object.fromEntries(VIBES);
-const SKI_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 21L17.5 4.2q1.1-1.4 2.3-.6M19.5 21L6.5 4.2q-1.1-1.4-2.3-.6"/><path class="a" d="M7.3 14.3l2.6 2M14.1 16.3l2.6-2"/></svg>';
+const SKI_ICO = '<svg class="chi sk" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 14)"><path class="b" transform="rotate(30)" d="M-1.6,-10.6Q-1.7,-13 0,-13.3Q1.7,-13 1.6,-10.6L1.3,8.4Q1.3,9 0.7,9L-0.7,9Q-1.3,9 -1.3,8.4Z"/><path class="f" transform="rotate(-30)" d="M-1.6,-10.6Q-1.7,-13 0,-13.3Q1.7,-13 1.6,-10.6L1.3,8.4Q1.3,9 0.7,9L-0.7,9Q-1.3,9 -1.3,8.4Z"/></g></svg>';
 const DRIVE_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path class="w" d="M7 12.2l1.5-3.1h6.1l2.7 3.1z"/><path d="M4.8 16.8H3.2v-3.6l2.3-5.4h9.7l3.8 4.4 2.3.7v3.9h-1.5M9.2 16.8h5.6"/><circle class="a" cx="7" cy="17" r="2"/><circle class="a" cx="17" cy="17" r="2"/></svg>';
 function crow(k, img, crop, kick, name, chips, body) {
   const o = eatOpen.has(k);
