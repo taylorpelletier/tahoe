@@ -290,6 +290,9 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 #v-house .head .sub{margin-top:10px!important} #v-house .head{padding-bottom:10px!important}
 #gSum{margin-top:10px!important} #v-list .head{padding-bottom:3px!important} #v-list .head .bar{margin-top:1px!important}
 .prow .av{background:#2a4a5c;color:#fff;box-shadow:inset 0 0 0 1.5px #6cb6d1}
+#cars .car.done{background:#2a4a5c;color:#fff;box-shadow:inset 0 0 0 1.5px #6cb6d1;position:relative}
+#cars .car.done::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:#6cb6d1;color:#0d2836;font-family:'Work Sans',sans-serif;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #1b3140}
+#cars .car.open{background:transparent;color:#7f9aa8;outline:1.5px dashed #3b6175;outline-offset:-1.5px}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -730,7 +733,7 @@ function renderCrew() {
   const fl = S.flights.slice().sort((a, b) => String(a[tk] || '99').localeCompare(String(b[tk] || '99')));
   $('#cars').innerHTML = C.cars.map(c => {
     const ci = carInfo(c), full = ci.company && ci.driver;
-    return `<div class="row"${full ? ` data-car="${c.n}" role="button" tabindex="0" aria-label="Edit car ${c.n}" style="padding:9px 0;cursor:pointer"` : ` style="padding:9px 0"`}><div class="car">${c.n}</div><div style="flex:1"><b style="font-size:14px">${ci.company ? esc(ci.company) + ' · ' : ''}${esc(c.type)}</b>${aptTag(c.at || 'RNO')}<div class="sub" style="font-size:12px">${ci.driver ? esc(ci.driver) + ' drives' : 'Driver TBD'}${c.note ? ' · ' + esc(c.note) : ''}</div></div>${full ? '' : `<button class="addf" data-car="${c.n}"><span class="plus">+</span> Add info</button>`}</div>`;
+    return `<div class="row"${full ? ` data-car="${c.n}" role="button" tabindex="0" aria-label="Edit car ${c.n}" style="padding:9px 0;cursor:pointer"` : ` style="padding:9px 0"`}><div class="car ${full ? 'done' : 'open'}">${c.n}</div><div style="flex:1"><b style="font-size:14px">${ci.company ? esc(ci.company) + ' · ' : ''}${esc(c.type)}</b>${aptTag(c.at || 'RNO')}<div class="sub" style="font-size:12px">${ci.driver ? esc(ci.driver) + ' drives' : 'Driver TBD'}${c.note ? ' · ' + esc(c.note) : ''}</div></div>${full ? '' : `<button class="addf" data-car="${c.n}"><span class="plus">+</span> Add info</button>`}</div>`;
   }).join('');
   $('#cars').querySelectorAll('[data-car]').forEach(b => b.onclick = () => openCar(b.dataset.car));
   $('#carCount').textContent = C.cars.filter(c => { const i = carInfo(c); return i.company && i.driver; }).length + ' of ' + C.cars.length + ' booked';
