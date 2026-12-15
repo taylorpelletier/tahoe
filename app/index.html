@@ -257,6 +257,10 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .cc.open img.cth{cursor:zoom-in}
 .cthw .cth.none~.czoom{display:none}
 .lbx button[hidden]{display:none}
+.ch{display:inline-flex;align-items:center;gap:4px}
+.chi{width:14px;height:14px;flex:none;fill:none;stroke:#9fd6df;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chi .a{stroke:#f6a877}
+.chi .w{fill:rgba(108,182,209,.4);stroke:none}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -768,6 +772,8 @@ $('#flightForm').onsubmit = e => {
 /* ---- eat ---- */
 const VIBES = [['all', 'All'], ['dive', 'Dive'], ['casual', 'Casual'], ['cocktails', 'Cocktails'], ['nice', 'Nice dinner'], ['fancy', 'Fancy']];
 const VNAME = Object.fromEntries(VIBES);
+const SKI_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 21L17.5 4.2q1.1-1.4 2.3-.6M19.5 21L6.5 4.2q-1.1-1.4-2.3-.6"/><path class="a" d="M7.3 14.3l2.6 2M14.1 16.3l2.6-2"/></svg>';
+const DRIVE_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path class="w" d="M7 12.2l1.5-3.1h6.1l2.7 3.1z"/><path d="M4.8 16.8H3.2v-3.6l2.3-5.4h9.7l3.8 4.4 2.3.7v3.9h-1.5M9.2 16.8h5.6"/><circle class="a" cx="7" cy="17" r="2"/><circle class="a" cx="17" cy="17" r="2"/></svg>';
 function crow(k, img, crop, kick, name, chips, body) {
   const o = eatOpen.has(k);
   const th = img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
@@ -809,7 +815,7 @@ function renderEat() {
     const mine = R.filter(r => r.place === n);
     const bk = (C.book || {})[n];
     const third = mine.length ? `<span class="ch r">✓ ${DOW(+mine[0].day)} 3/${+mine[0].day}</span>` : bk ? `<span class="ch r">${/^tel:/.test(bk[1]) ? 'Call to book' : 'Reserve'}</span>` : ch[2] ? `<span class="ch">${esc(ch[2])}</span>` : '';
-    const chips = (base ? '<span class="ch t">⛷ At the base</span>' : ch[0] ? `<span class="ch t">🚗 ${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
+    const chips = (base ? `<span class="ch t">${SKI_ICO}At the base</span>` : ch[0] ? `<span class="ch t">${DRIVE_ICO}${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
     const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}${bookBtn(n)}</div>`;
     return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
   };
