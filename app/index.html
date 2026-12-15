@@ -246,6 +246,11 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .cx[hidden]{display:none}
 .cxa{font-size:12px;font-weight:600;color:var(--blue)}
 .clist .resv{margin-top:8px}
+.sech{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.06em;color:#9fd6df;padding:14px 12px 2px;border-top:1px solid #27465a}
+.clist>.sech:first-child{border-top:0}
+.sech span{color:#f6a877}
+.sech+.cc{border-top:0}
+.sughead+.clist{margin-top:0}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -485,6 +490,18 @@ const C = {
   // Eat & Drink. areas: [key, tab label, blurb]. vibes: dive, casual, cocktails, nice, fancy.
   // spots: [name, area key, vibe, kind, address, website ('' if none), photo link ('' = use the website's preview photo), description, [tips], optional photo crop: '0%' = show the top, '100%' = show the bottom]
   // Reservations: restaurant name → [service, link]. 'tel:' links show as "Call to book".
+  // Eat tabs by moment: [key, tab name, blurb, sections: [title, detail, spot names, true = show "At the base" instead of drive time]]
+  moments: [
+    ['apres', 'Après', 'After last chair, at the base or on the drive home.', [
+      ['Off the mountain', '4–6 pm', ['Le Chamois & Loft Bar', 'KT Base Bar', 'Tram Car Bar', 'Terrace Restaurant & Bar', 'Auld Dubliner', 'Rocker', 'Tremigo', 'The Slot Bar'], true],
+      ['Closer to home', 'on the way back', ['Tahoe National Brewing', 'Pete ’n Peters', 'Bridgetender Tavern & Grill']]]],
+    ['dinner', 'Dinner', 'Sit-down spots, from around the corner to a Truckee night out.', [
+      ['Near the house', '5–15 min', ['Tahoe National Brewing', 'Bridgetender Tavern & Grill', 'Soule Domain', 'Smoke Door']],
+      ['By the mountain', 'stay for dinner', ['Fireside Pizza Co.', 'Tremigo', 'River Ranch Lodge', 'PlumpJack Cafe']],
+      ['Truckee', '25 min', ['Bar of America', 'Moody’s Bistro Bar & Beats', 'Cottonwood', 'Restaurant Trokay']]]],
+    ['big', 'Big night', 'Worth the drive. Pick one night for Truckee or Stateline.', [
+      ['Truckee bar crawl', 'all walkable', ['Tourist Club (T-Club)', 'Pastime Club', 'Alibi Ale Works', 'Bar of America', 'Moody’s Bistro Bar & Beats']],
+      ['Stateline', '1 hr+ · plan a driver', ['Wolf by Vanderpump', 'Community Speakeasy', 'Riva Grill on the Lake', 'Stateline Brewery', 'Himmel Haus', 'Lucky Beaver Bar & Burger', 'Sonney’s BBQ Shack']]]]],
   // Eat-card chips: name → [drive from the house, price, how to get in ('' = uses the Reserve chip)]
   chips: {
     'Le Chamois & Loft Bar': ['25 min', '$', 'Walk-in'],
@@ -577,7 +594,7 @@ const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' +
 var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [], suggestions: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
-let mode = 'arr', eatTab = 'ov', pending = null, eatOpen = new Set();
+let mode = 'arr', eatTab = 'apres', pending = null, eatOpen = new Set();
 const demo = !API_URL;
 if (demo) { $('#demo').hidden = false; S = LS.get('demo', S); }
 
@@ -751,7 +768,7 @@ function crow(k, img, crop, kick, name, chips, body) {
   return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" role="button" tabindex="0">${th}<div class="cm"><div class="ck">${kick}</div><div class="cn">${name}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
 }
 function renderEat() {
-  const areas = C.eat.areas.concat([['res', 'Reservations', '']]);
+  const areas = C.moments.concat([['res', 'Booked', '']]);
   if (!areas.some(a => a[0] === eatTab)) eatTab = areas[0][0];
   $('#eatTabs').innerHTML = areas.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${esc(l)}</button>`).join('');
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
@@ -764,9 +781,9 @@ function renderEat() {
       const d = +r.day, spot = C.eat.spots.find(p => p[0] === r.place);
       const line = [r.time ? `<span class="ekind">${esc(r.time)}</span>` : '', +r.party ? (+r.party) + (+r.party === 1 ? ' person' : ' people') : ''].filter(Boolean).join(' · ');
       const dir = spot ? `<a class="ebtn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(spot[0] + ' ' + spot[4])}" target="_blank" rel="noopener">Directions</a>` : '';
-      return `<div class="placec"><div class="place"><div style="display:flex;gap:12px;flex:1"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.place)}</b>${line ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${line}</div>` : ''}${r.under ? `<div class="sub" style="font-size:13px;margin-top:2px">Under ${esc(r.under)}</div>` : ''}${r.note ? `<div style="font-size:14px;margin-top:6px">${esc(r.note)}</div>` : ''}${spot ? `<div class="ebtns"><button type="button" class="ebtn main" data-goto="${esc(spot[1])}">See the spot</button>${dir}</div>` : ''}<div style="display:flex;align-items:center;margin-top:8px">${r.by ? `<span class="sub" style="font-size:11px">Added by ${esc(r.by)}</span>` : ''}<button type="button" class="x" style="font-size:12px;min-height:32px;margin-left:auto" data-resdel="${esc(r.id)}">Remove</button></div></div></div></div></div>`;
+      return `<div class="placec"><div class="place"><div style="display:flex;gap:12px;flex:1"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.place)}</b>${line ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${line}</div>` : ''}${r.under ? `<div class="sub" style="font-size:13px;margin-top:2px">Under ${esc(r.under)}</div>` : ''}${r.note ? `<div style="font-size:14px;margin-top:6px">${esc(r.note)}</div>` : ''}${spot ? `<div class="ebtns"><button type="button" class="ebtn main" data-goto="${esc(spot[0])}">See the spot</button>${dir}</div>` : ''}<div style="display:flex;align-items:center;margin-top:8px">${r.by ? `<span class="sub" style="font-size:11px">Added by ${esc(r.by)}</span>` : ''}<button type="button" class="x" style="font-size:12px;min-height:32px;margin-left:auto" data-resdel="${esc(r.id)}">Remove</button></div></div></div></div></div>`;
     }).join('') : '<div class="sub" style="padding:14px">No reservations yet. Add the first one.</div>';
-    $('#places').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { eatTab = b.dataset.goto; renderEat(); window.scrollTo(0, 0); });
+    $('#places').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { const n = b.dataset.goto, m = C.moments.find(m => m[3].some(x => x[2].includes(n))); eatTab = m ? m[0] : 'apres'; eatOpen.add(eatTab + ':' + n); renderEat(); const r = [...document.querySelectorAll('#places .cc')].find(x => x.dataset.k === eatTab + ':' + n); r ? r.scrollIntoView({ block: 'center' }) : window.scrollTo(0, 0); });
     $('#places').querySelectorAll('[data-resdel]').forEach(b => b.onclick = () => {
       if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
       const id = b.dataset.resdel;
@@ -775,22 +792,22 @@ function renderEat() {
     return;
   }
   const RANK = { dive: 0, casual: 1, cocktails: 2, nice: 2, fancy: 3 };
-  const inArea = C.eat.spots.filter(p => p[1] === eatTab);
-  const list = inArea.map((p, i) => [p, i]).sort((a, b) => ((RANK[a[0][2]] ?? 9) - (RANK[b[0][2]] ?? 9)) || a[1] - b[1]).map(x => x[0]);
+  const secs = (C.moments.find(m => m[0] === eatTab) || [])[3] || [];
   const pic = (u, own) => { if (/^(https?:\/\/|img\/)/i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
   const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
   const bookBtn = n => { const b = (C.book || {})[n]; if (!b) return ''; const tel = /^tel:/.test(b[1]); return `<a class="ebtn book" href="${esc(b[1])}"${tel ? '' : ' target="_blank" rel="noopener"'}>${tel ? 'Call to book' : 'Reserve'}<small>${tel ? '' : esc(b[0])}</small></a>`; };
-  $('#places').innerHTML = '<div class="clist">' + list.map(([n, a, v, kind, addr, site, own, d, tips, crop]) => {
+  const row = (base, [n, a, v, kind, addr, site, own, d, tips, crop]) => {
     const img = pic(site, own);
     const q = encodeURIComponent(n + ' ' + addr);
     const ch = (C.chips || {})[n] || [];
     const mine = R.filter(r => r.place === n);
     const bk = (C.book || {})[n];
     const third = mine.length ? `<span class="ch r">✓ ${DOW(+mine[0].day)} 3/${+mine[0].day}</span>` : bk ? `<span class="ch r">${/^tel:/.test(bk[1]) ? 'Call to book' : 'Reserve'}</span>` : ch[2] ? `<span class="ch">${esc(ch[2])}</span>` : '';
-    const chips = (ch[0] ? `<span class="ch t">🚗 ${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
+    const chips = (base ? '<span class="ch t">⛷ At the base</span>' : ch[0] ? `<span class="ch t">🚗 ${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
     const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}${bookBtn(n)}</div>`;
-    return crow(n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
-  }).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
+    return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
+  };
+  $('#places').innerHTML = '<div class="clist">' + secs.map(([t, sub, names, base]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + names.map(n => C.eat.spots.find(p => p[0] === n)).filter(Boolean).map(p => row(base, p)).join('')).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
   $('#places').querySelectorAll('.cc').forEach(r => r.onclick = () => { const k = r.dataset.k, o = !eatOpen.has(k); o ? eatOpen.add(k) : eatOpen.delete(k); r.classList.toggle('open', o); r.nextElementSibling.hidden = !o; });
   $('#places').querySelectorAll('[data-sugdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
@@ -798,13 +815,13 @@ function renderEat() {
     send({ action: 'deleteSug', id }, () => { S.suggestions = (S.suggestions || []).filter(x => x.id !== id); });
   });
 }
+function sugMoment(x) { return x.area === 'sl' ? 'big' : /dive|cocktails/.test(x.vibe) ? 'apres' : 'dinner'; }
 function renderSugs(area, R, resLine, pic, btn, RANK) {
-  const list = (S.suggestions || []).filter(x => x.area === area).sort((a, b) => ((RANK[a.vibe] ?? 9) - (RANK[b.vibe] ?? 9)));
+  const list = (S.suggestions || []).filter(x => sugMoment(x) === area).sort((a, b) => ((RANK[a.vibe] ?? 9) - (RANK[b.vibe] ?? 9)));
   if (!list.length) return '';
-  const areaName = (C.eat.areas.find(a => a[0] === area) || [, ''])[1];
   return '<div class="sughead">Suggested by the group</div><div class="clist">' + list.map(x => {
     const img = pic(x.site, '');
-    const q = encodeURIComponent(x.name + ' ' + (area === 'ov' ? 'Olympic Valley' : area === 'tr' ? 'Truckee' : area === 'nh' ? 'Tahoe City Kings Beach' : 'South Lake Tahoe') + ' CA');
+    const q = encodeURIComponent(x.name + ' ' + (x.area === 'ov' ? 'Olympic Valley' : x.area === 'tr' ? 'Truckee' : x.area === 'nh' ? 'Tahoe City Kings Beach' : 'South Lake Tahoe') + ' CA');
     const tag = `<span class="vtag v-${esc(x.vibe)}">${VNAME[x.vibe] || 'Spot'}</span>`;
     const mine = R.filter(r => r.place === x.name).map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('');
     const site = /^https?:\/\//i.test(x.site || '') ? x.site : '';
@@ -825,9 +842,9 @@ $('#sugForm').onsubmit = ev => {
   const x = { name: $('#sName').value.trim(), area: $('#sArea').value, vibe: $('#sVibe').value, site, why: $('#sWhy').value.trim(), by: who() };
   if (!x.name) return;
   $('#sugModal').classList.remove('on');
-  eatTab = x.area;
+  eatTab = sugMoment(x);
   send(Object.assign({ action: 'addSug' }, x), () => { S.suggestions = (S.suggestions || []).concat([Object.assign({ id: 'tmp' + Date.now() }, x)]); });
-  toast('Thanks! Added to ' + ((C.eat.areas.find(a => a[0] === x.area) || [, ''])[1]));
+  toast('Thanks! Added to ' + ((C.moments.find(m => m[0] === sugMoment(x)) || [, ''])[1]));
 };
 // "7:30 PM" -> minutes after midnight, for sorting (unknown times go last)
 function mins(t) { const m = String(t || '').match(/(\d{1,2})(?::(\d{2}))?\s*([ap])?/i); if (!m) return 9999; let h = +m[1] % 12; const ap = (m[3] || '').toLowerCase(); if (ap === 'p' || (!ap && h >= 1 && h <= 10)) h += 12; return h * 60 + (+m[2] || 0); }
