@@ -1160,7 +1160,7 @@ function renderHome() {
     dinners.length ? { ic: '✓', t: dinners.length + (dinners.length === 1 ? ' dinner booked' : ' dinners booked'), s: list(dinners.map(r => String(r.place || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill)\b).*$/i, '')), 3), go: '#eat', cta: 'See', res: 1 }
                    : { open: 1, ic: PLATE_ICO, t: 'Book Dinner Reservations', s: 'Book some placeholders', go: '#eat', cta: 'Book', res: 1 },
     (S.groceries || []).length ? { ic: '✓', t: S.groceries.length + (S.groceries.length === 1 ? ' item on the list' : ' items on the list'), s: S.groceries.filter(g => !g.got).length + ' to buy · ' + S.groceries.filter(g => g.got).length + ' bought', go: '#list', cta: 'See' }
-                               : { open: 1, ic: CART_ICO, t: 'Grocery List', s: 'What’s going in the fridge?', go: '#list', cta: 'Add' }
+                               : { open: 1, ic: CART_ICO, t: 'Grocery List', s: 'What do we need for the week?', go: '#list', cta: 'Add' }
   ];
   const nOpen = items.filter(i => i.open).length;
   $('#homeTodo').innerHTML = `<div class="hsec"><div class="bebas" style="font-size:24px">To-do</div><div class="sub" style="font-size:12px">${nOpen ? `<span style="color:var(--sun)">${nOpen} open</span> · ` : ''}${items.length - nOpen} done</div></div>
