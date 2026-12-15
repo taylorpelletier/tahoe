@@ -571,6 +571,8 @@ const C = {
     ['big', 'Big night', 'Worth the drive. Pick one night for Truckee or Stateline.', [
       ['Truckee bar crawl', 'all walkable', ['Tourist Club (T-Club)', 'Pastime Club', 'Alibi Ale Works', 'Bar of America', 'Moody’s Bistro Bar & Beats']],
       ['Stateline', '1 hr+ · plan a driver', ['Wolf by Vanderpump', 'Community Speakeasy', 'Riva Grill on the Lake', 'Stateline Brewery', 'Himmel Haus', 'Lucky Beaver Bar & Burger', 'Sonney’s BBQ Shack']]]]],
+  // On-mountain spots that aren't at the base: name → label shown instead of "At the base"
+  onMountain: { 'Terrace Restaurant & Bar': 'Mid-mountain' },
   // Eat-card chips: name → [drive from the house, price, how to get in ('' = uses the Reserve chip)]
   chips: {
     'Le Chamois & Loft Bar': ['25 min', '$', 'Walk-in'],
@@ -880,7 +882,7 @@ function renderEat() {
     const mine = R.filter(r => r.place === n);
     const bk = (C.book || {})[n];
     const third = mine.length ? `<span class="ch r">✓ ${DOW(+mine[0].day)} 3/${+mine[0].day}</span>` : bk ? `<span class="ch r">${/^tel:/.test(bk[1]) ? 'Call to book' : 'Reserve'}</span>` : ch[2] ? `<span class="ch">${esc(ch[2])}</span>` : '';
-    const chips = (base ? `<span class="ch t">${SKI_ICO}At the base</span>` : ch[0] ? `<span class="ch t">${DRIVE_ICO}${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
+    const chips = (base ? `<span class="ch t">${SKI_ICO}${esc((C.onMountain || {})[n] || 'At the base')}</span>` : ch[0] ? `<span class="ch t">${DRIVE_ICO}${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
     const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}${bookBtn(n)}</div>`;
     return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
   };
