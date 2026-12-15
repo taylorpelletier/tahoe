@@ -318,6 +318,10 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .pknote{font-size:12px;color:#9db4bf;margin-top:6px;line-height:1.4}
 .pkrm{display:block;margin:12px auto 0;background:none;border:0;color:#9db4bf;font-size:12px;text-decoration:underline;cursor:pointer}
 .pkrm[hidden]{display:none}
+.pkp.sk{color:#7f9aa8;box-shadow:inset 0 0 0 1.5px #3b6175}
+#pkFields[hidden],#pkSkipped[hidden],#pkDone[hidden]{display:none}
+.pk.na[data-park]{cursor:pointer}
+.pk{white-space:nowrap}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -490,12 +494,17 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <div class="modal" id="pkModal"><form class="sheet" id="pkForm">
   <div class="pkhead"><div class="pkp no" id="pkIco">P</div><div><h2 class="h2" style="margin:0" id="pkTitle">Sunday Parking</h2><div class="sub" style="margin:2px 0 0" id="pkSub"></div></div></div>
+  <div class="pknote" id="pkSkipped" hidden style="margin:16px 0 4px;font-size:14px;color:#cfe1e6">This car is skipping Sunday parking. It won't count toward the parking to-do.</div>
+  <div id="pkFields">
   <a class="pklink" id="pkLink" href="https://www.parkpalisadestahoe.com" target="_blank" rel="noopener">Reserve at Palisades <span>↗</span></a>
   <div class="pknote">Required Sun 3/7, 6 AM–1 PM. Free spots open the week before; paid spots can be booked any time.</div>
   <label for="pkCode">Confirmation code</label><input id="pkCode" placeholder="e.g. PK4821" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false">
   <label for="pkPlate">License plate <span style="font-weight:400;color:#7f9aa8">(optional)</span></label><input id="pkPlate" placeholder="Add once you have the car" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="pkCancel">Cancel</button><button type="submit" class="btn or" id="pkSave">Mark reserved</button></div>
+  </div>
+  <button type="button" class="pkrm" id="pkSkip">Not going to the mountain? Skip parking</button>
   <button type="button" class="pkrm" id="pkRm" hidden>Remove parking reservation</button>
+  <div id="pkDone" hidden style="margin-top:14px"><button type="button" class="btn" style="width:100%;background:#eef2f3;color:var(--ink)" id="pkClose">Close</button></div>
 </form></div>
 
 <div class="modal" id="wifiModal"><form class="sheet" id="wifiForm">
@@ -695,6 +704,8 @@ const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' +
 var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [], suggestions: [], parking: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function parkOf(n) { return (S.parking || []).find(r => String(r.n) === String(n)) || null; }
+const SKIP = 'SKIP';
+function parkSkip(n) { const p = parkOf(n); return !!p && String(p.code).toUpperCase() === SKIP; }
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
 let mode = 'arr', eatTab = 'apres', pending = null, eatOpen = new Set();
 const demo = !API_URL;
@@ -809,8 +820,9 @@ function openFlight(name) {
 }
 let CN = '';
 function parkPill(c, full) {
-  if (!full) return '<div><span class="pk na"><i>P</i>Book the car first</span></div>';
   const p = parkOf(c.n);
+  if (p && parkSkip(c.n)) return `<div><button type="button" class="pk na" data-park="${c.n}"><i>P</i>Sun 3/7 · Skipping</button></div>`;
+  if (!full) return `<div><button type="button" class="pk na" data-park="${c.n}"><i>P</i>Sun 3/7 · Book the car first</button></div>`;
   return p ? `<div><button type="button" class="pk ok" data-park="${c.n}"><i>P</i>Sun 3/7 · ✓ Reserved${p.code ? ' · #' + esc(String(p.code).replace(/^#/, '')) : ''}</button></div>`
            : `<div><button type="button" class="pk no" data-park="${c.n}"><i>P</i>Sun 3/7 · Reserve parking ›</button></div>`;
 }
@@ -821,10 +833,15 @@ function openPark(n) {
   $('#pkIco').className = 'pkp ' + (p ? 'ok' : 'no');
   $('#pkTitle').textContent = 'Sunday Parking · Car ' + n;
   $('#pkSub').textContent = [ci.company, c.type, ci.driver ? ci.driver + ' drives' : 'Driver TBD'].filter(Boolean).join(' · ');
-  $('#pkCode').value = p ? String(p.code || '') : '';
-  $('#pkPlate').value = p ? String(p.plate || '') : '';
-  $('#pkSave').textContent = p ? 'Save' : 'Mark reserved';
+  const sk = parkSkip(n);
+  $('#pkIco').className = 'pkp ' + (sk ? 'sk' : p ? 'ok' : 'no');
+  $('#pkFields').hidden = sk; $('#pkSkipped').hidden = !sk; $('#pkDone').hidden = !sk;
+  $('#pkCode').value = p && !sk ? String(p.code || '') : '';
+  $('#pkPlate').value = p && !sk ? String(p.plate || '') : '';
+  $('#pkSave').textContent = p && !sk ? 'Save' : 'Mark reserved';
+  $('#pkSkip').hidden = !!p;
   $('#pkRm').hidden = !p;
+  $('#pkRm').textContent = sk ? 'Undo, this car needs parking' : 'Remove parking reservation';
   $('#pkModal').classList.add('on');
 }
 function openCar(n) {
@@ -847,6 +864,11 @@ $('#pkForm').onsubmit = e => {
   $('#pkModal').classList.remove('on');
   needName(() => send({ action: 'saveParking', n, code, plate, by: who() }, () => { S.parking = (S.parking || []).filter(r => String(r.n) !== n).concat([{ n, code, plate, by: who() }]); }));
 };
+$('#pkSkip').onclick = () => {
+  const n = PN; $('#pkModal').classList.remove('on');
+  needName(() => send({ action: 'saveParking', n, code: SKIP, plate: '', by: who() }, () => { S.parking = (S.parking || []).filter(r => String(r.n) !== n).concat([{ n, code: SKIP, plate: '', by: who() }]); }));
+};
+$('#pkClose').onclick = () => $('#pkModal').classList.remove('on');
 $('#pkRm').onclick = () => {
   const n = PN; $('#pkModal').classList.remove('on');
   send({ action: 'saveParking', n, code: '' }, () => { S.parking = (S.parking || []).filter(r => String(r.n) !== n); });
@@ -1207,7 +1229,7 @@ function renderHome() {
   const carsBooked = C.cars.filter(c => { const i = carInfo(c); return i.company && i.driver; }).length;
   const res = S.reservations || [];
   const park = res.find(r => /park/i.test(r.place || ''));
-  const parked = C.cars.filter(c => parkOf(c.n)).length;
+  const needPark = C.cars.filter(c => !parkSkip(c.n)), parked = needPark.filter(c => parkOf(c.n)).length;
   const dinners = res.filter(r => !/park/i.test(r.place || ''));
   const list = (a, n) => a.length <= n ? a.join(', ') : a.slice(0, n).join(', ') + ' +' + (a.length - n);
   const items = [
@@ -1215,8 +1237,8 @@ function renderHome() {
                    : { ic: '✓', t: 'Everyone’s flights are in', s: C.crew.length + ' of ' + C.crew.length, go: '#crew', cta: 'See' },
     carsBooked < C.cars.length ? { open: 1, ic: CAR_ICO, t: 'Add Rental Cars', s: carsBooked + ' of ' + C.cars.length + ' Booked', go: '#crew', cta: 'Book' }
                                : { ic: '✓', t: 'All ' + C.cars.length + ' cars booked', s: 'RNO + SFO', go: '#crew', cta: 'See' },
-    parked >= C.cars.length ? { ic: '✓', t: 'Sunday parking reserved', s: 'All ' + C.cars.length + ' cars · Sun 3/7', go: '#crew', cta: 'See' }
-         : { open: 1, ic: 'P', t: 'Reserve Parking', s: parked + ' of ' + C.cars.length + ' cars reserved · ' + (new Date() < new Date('2027-02-28T00:00:00') ? 'free spots open the week before' : 'Sun 3/7'), go: '#crew', cta: 'Reserve' },
+    parked >= needPark.length ? { ic: '✓', t: 'Sunday parking reserved', s: (needPark.length === 1 ? '1 car' : 'All ' + needPark.length + ' cars') + ' · Sun 3/7', go: '#crew', cta: 'See' }
+         : { open: 1, ic: 'P', t: 'Reserve Parking', s: parked + ' of ' + needPark.length + ' cars reserved · ' + (new Date() < new Date('2027-02-28T00:00:00') ? 'free spots open the week before' : 'Sun 3/7'), go: '#crew', cta: 'Reserve' },
     dinners.length ? { ic: '✓', t: dinners.length + (dinners.length === 1 ? ' dinner booked' : ' dinners booked'), s: list(dinners.map(r => String(r.place || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill)\b).*$/i, '')), 3), go: '#eat', cta: 'See', res: 1 }
                    : { open: 1, ic: PLATE_ICO, t: 'Book Dinner Reservations', s: 'Book some placeholders', go: '#eat', cta: 'Book', res: 1 },
     (S.groceries || []).length ? { ic: '✓', t: S.groceries.length + (S.groceries.length === 1 ? ' item on the list' : ' items on the list'), s: S.groceries.filter(g => !g.got).length + ' to buy · ' + S.groceries.filter(g => g.got).length + ' bought', go: '#list', cta: 'See' }
