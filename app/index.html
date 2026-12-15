@@ -821,7 +821,7 @@ function openFlight(name) {
 let CN = '';
 function parkPill(c, full) {
   const p = parkOf(c.n);
-  if (p && parkSkip(c.n)) return `<div><button type="button" class="pk ok" data-park="${c.n}"><i>P</i>Sun 3/7 · ✕ Not skiing</button></div>`;
+  if (p && parkSkip(c.n)) return `<div><button type="button" class="pk ok" data-park="${c.n}"><i>P</i>Sun 3/7 · ✕ Not Skiing</button></div>`;
   if (!full) return `<div><button type="button" class="pk na" data-park="${c.n}"><i>P</i>Sun 3/7 · Book the car first</button></div>`;
   return p ? `<div><button type="button" class="pk ok" data-park="${c.n}"><i>P</i>Sun 3/7 · ✓ Reserved${p.code ? ' · #' + esc(String(p.code).replace(/^#/, '')) : ''}</button></div>`
            : `<div><button type="button" class="pk no" data-park="${c.n}"><i>P</i>Sun 3/7 · Reserve parking ›</button></div>`;
