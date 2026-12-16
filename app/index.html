@@ -342,6 +342,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .wb.two small{font-size:11px;font-weight:600;opacity:.75;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wb.two span{display:flex;align-items:center;gap:6px;max-width:92%;overflow:hidden;white-space:nowrap}
 .wb .ci{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#wCopy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -1178,10 +1179,9 @@ loadSnow48();
 const wifiNow = () => { const w = S.wifi; if (w && (w.network || w.password)) return w; const d = String(C.wifi || ''); return d && !/^\[.*\]$/.test(d) ? { network: d, password: '' } : null; };
 function renderWifi() {
   const w = wifiNow(), el = $('#wifiCard');
-  const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-4-4L4 16z"/></svg>';
   const COPY = '<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
   el.innerHTML = w
-    ? `<div class="wk">Wi-Fi<button type="button" class="ed" id="wEdit" aria-label="Edit Wi-Fi">${PEN}</button></div>` + (w.password
+    ? '<div class="wk">Wi-Fi</div>' + (w.password
         ? `<button type="button" class="wb sl two" id="wCopy"><small>${esc(w.network || 'House Wi-Fi')}</small><span>${esc(w.password)} ${COPY}</span></button>`
         : `<button type="button" class="wb sl two" id="wEdit2"><small>${esc(w.network || 'House Wi-Fi')}</small><span>No password</span></button>`)
     : '<div class="wk">Wi-Fi</div><button type="button" class="wb or" id="wAdd">+ Add Wi-Fi</button>';
@@ -1189,7 +1189,15 @@ function renderWifi() {
   if ($('#wEdit')) $('#wEdit').onclick = open;
   if ($('#wEdit2')) $('#wEdit2').onclick = open;
   if ($('#wAdd')) $('#wAdd').onclick = open;
-  if ($('#wCopy')) $('#wCopy').onclick = () => copyText(w.password).then(() => toast('Password copied')).catch(() => toast('Password: ' + w.password));
+  if ($('#wCopy')) {
+    const b = $('#wCopy'); let t = null, held = false;
+    const start = () => { held = false; t = setTimeout(() => { held = true; open(); }, 600); };
+    const stop = () => clearTimeout(t);
+    b.addEventListener('touchstart', start, { passive: true }); b.addEventListener('touchend', stop); b.addEventListener('touchmove', stop, { passive: true });
+    b.addEventListener('mousedown', start); b.addEventListener('mouseup', stop); b.addEventListener('mouseleave', stop);
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    b.onclick = () => { if (held) return; copyText(w.password).then(() => toast('Password copied')).catch(() => toast('Password: ' + w.password)); };
+  }
 }
 function copyText(t) {
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
