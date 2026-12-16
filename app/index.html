@@ -158,7 +158,6 @@ input,select,textarea{background:#13232e !important;border-color:#33566b !import
 .days .off{background:#16292f;border-color:#16292f}
 .evimg{background:#1b3140}
 .toast{background:#fff;color:#13232e}
-#mapLink{background:#0b1820 !important;border-color:#27465a}
 .gh[style*="#fff4ec"]{background:#3a2618 !important}
 [style*="background:#eef2f3"]{background:#22404f !important;color:#fff !important}
 [style*="color:#b34a14"]{color:var(--sun) !important}
@@ -169,7 +168,6 @@ input,select,textarea{background:#13232e !important;border-color:#33566b !import
 a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .hero{background:#13232e}
 .hero .fade{background:linear-gradient(to bottom,rgba(19,35,46,0) 50%,#13232e 100%),linear-gradient(100deg,rgba(13,40,54,.55),rgba(13,40,54,.25) 45%,rgba(13,40,54,0) 65%)}
-#mapLink b{display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:6px;border-radius:9px;background:var(--teal);color:#0d2836;font-size:13px !important;font-weight:600}
 .av[style*="#c9d6d9"]{background:#22404f !important;color:#9fc3cf;box-shadow:inset 0 0 0 1.5px #3b6175}
 .addf{background:#2a4a5c;border:1px solid #3b6175;color:#fff;border-radius:999px;min-height:38px;font-size:13px;padding:0 14px} .addf .plus{color:var(--sun);font-weight:700;margin-right:2px}
 .time{color:#fff} .time .pico{color:var(--sun)}
@@ -299,7 +297,6 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .todo .ti{border-radius:50%}
 .todo .open .ti{background:transparent;box-shadow:none;outline:1.5px dashed var(--sun);outline-offset:-1.5px}
 .todo .row:not(.open) .ti{background:#2a4a5c;color:#fff;box-shadow:inset 0 0 0 1.5px #6cb6d1}
-#mapLink b{margin-top:4px!important}
 .week span:first-child{color:var(--teal)}
 .av[style*="#c9d6d9"],#cars .car.open{color:var(--sun)!important;outline-color:var(--sun)!important}
 .pk{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:inherit;font-size:11.5px;font-weight:600;padding:3px 9px 3px 3px;border-radius:99px;border:0;background:none;cursor:pointer}
@@ -334,6 +331,17 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .stay-l{flex:1;margin:0 12px 22px;display:flex;align-items:center;gap:6px;color:var(--sun);font-size:11px;font-weight:700;letter-spacing:.16em;white-space:nowrap}
 .stay-l span{flex:1;border-top:1.5px dashed #3b6175}
 .stay-l i{width:7px;height:7px;border-radius:50%;background:#6cb6d1;flex:none}
+.lb-facts{column-gap:12px}
+.wk{display:flex;align-items:center;height:16px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9fd6df}
+.wk .ed{margin-left:auto;display:flex;border:0;background:none;padding:4px;margin-right:-4px;cursor:pointer}
+.wk .ed svg{width:15px;height:15px;stroke:#9db4bf;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:52px;margin-top:8px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;line-height:1.15}
+.wb.or{background:var(--orange);color:#fff}
+.wb.te{background:var(--teal);color:#0d2836}
+.wb.sl{background:#2a4a5c;color:#fff;box-shadow:inset 0 0 0 1.5px #6cb6d1}
+.wb.two small{font-size:11px;font-weight:600;opacity:.75;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb.two span{display:flex;align-items:center;gap:6px;max-width:92%;overflow:hidden;white-space:nowrap}
+.wb .ci{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ===== END DARK THEME ===== */
 </style>
 </head>
@@ -364,8 +372,8 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <div class="body" style="padding-top:16px">
     <div class="lb-facts">
       <div class="stay"><div><div class="stay-k">Check in</div><div class="stay-d">Sat 3/6</div><div class="stay-t" data-c="checkIn"></div></div><div class="stay-l"><i></i><span></span>7 NIGHTS<span></span><i></i></div><div style="text-align:right"><div class="stay-k">Check out</div><div class="stay-d">Sat 3/13</div><div class="stay-t" data-c="checkOut"></div></div></div>
-      <div class="card pad" id="wifiCard" style="padding:10px 12px"></div>
-      <a class="card pad" id="mapLink" target="_blank" rel="noopener" style="padding:10px 12px;background:var(--ink);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:center"><div style="font-size:11px;color:#9fd3dd">GET THERE</div><b style="font-size:14px">Directions ↗</b></a>
+      <div id="wifiCard"></div>
+      <div><div class="wk">Get there</div><a class="wb te" id="mapLink" target="_blank" rel="noopener">Directions ↗</a></div>
     </div>
   </div>
   <div id="lbRooms"></div>
@@ -1170,12 +1178,16 @@ loadSnow48();
 const wifiNow = () => { const w = S.wifi; if (w && (w.network || w.password)) return w; const d = String(C.wifi || ''); return d && !/^\[.*\]$/.test(d) ? { network: d, password: '' } : null; };
 function renderWifi() {
   const w = wifiNow(), el = $('#wifiCard');
-  const head = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="sub" style="font-size:11px">WI-FI</span>${w ? '<button type="button" class="wedit" id="wEdit">Edit</button>' : ''}</div>`;
+  const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-4-4L4 16z"/></svg>';
+  const COPY = '<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
   el.innerHTML = w
-    ? head + `<b style="font-size:14px;display:block;overflow-wrap:anywhere">${esc(w.network || 'House Wi-Fi')}</b>${w.password ? '<button type="button" class="wbtn" id="wCopy">Copy password</button>' : '<div class="sub">No password</div>'}`
-    : head + '<button type="button" class="wbtn" id="wAdd" style="margin-top:4px">+ Add Wi-Fi</button>';
+    ? `<div class="wk">Wi-Fi<button type="button" class="ed" id="wEdit" aria-label="Edit Wi-Fi">${PEN}</button></div>` + (w.password
+        ? `<button type="button" class="wb sl two" id="wCopy"><small>${esc(w.network || 'House Wi-Fi')}</small><span>${esc(w.password)} ${COPY}</span></button>`
+        : `<button type="button" class="wb sl two" id="wEdit2"><small>${esc(w.network || 'House Wi-Fi')}</small><span>No password</span></button>`)
+    : '<div class="wk">Wi-Fi</div><button type="button" class="wb or" id="wAdd">+ Add Wi-Fi</button>';
   const open = () => { $('#wNet').value = (w && w.network) || ''; $('#wPw').value = (w && w.password) || ''; $('#wifiModal').classList.add('on'); };
   if ($('#wEdit')) $('#wEdit').onclick = open;
+  if ($('#wEdit2')) $('#wEdit2').onclick = open;
   if ($('#wAdd')) $('#wAdd').onclick = open;
   if ($('#wCopy')) $('#wCopy').onclick = () => copyText(w.password).then(() => toast('Password copied')).catch(() => toast('Password: ' + w.password));
 }
