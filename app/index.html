@@ -763,7 +763,7 @@ async function send(body, local) {
 
 /* ---- static fills ---- */
 document.querySelectorAll('[data-c]').forEach(el => el.textContent = C[el.dataset.c]);
-$('#mapLink').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(C.address);
+$('#mapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.address);
 const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const tbd = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="lb-tbd">[$1]</span>');
 $('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map((ph, k, all) => { const [src, cap, fb] = Array.isArray(ph) ? ph : [ph, '']; const full = k === 0 || (k === all.length - 1 && (all.length - 1) % 2 === 1); const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p${full ? ' full' : ''}" data-room="${esc(r.title)}">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="${fb ? `this.onerror=function(){this.remove()};this.src='${esc(fb)}'` : 'this.remove()'}">` : ''}</div>`; }).join('')}</div></section>`).join('');
@@ -964,7 +964,7 @@ function renderEat() {
     $('#places').innerHTML = R.length ? R.map(r => {
       const d = +r.day, spot = C.eat.spots.find(p => p[0] === r.place);
       const line = [r.time ? `<span class="ekind">${esc(r.time)}</span>` : '', +r.party ? (+r.party) + (+r.party === 1 ? ' person' : ' people') : ''].filter(Boolean).join(' · ');
-      const dir = spot ? `<a class="ebtn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(spot[0] + ' ' + spot[4])}" target="_blank" rel="noopener">Directions</a>` : '';
+      const dir = spot ? `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot[0] + ' ' + spot[4])}" target="_blank" rel="noopener">Directions</a>` : '';
       return `<div class="placec"><div class="place"><div style="display:flex;gap:12px;flex:1"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.place)}</b>${line ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${line}</div>` : ''}${r.under ? `<div class="sub" style="font-size:13px;margin-top:2px">Under ${esc(r.under)}</div>` : ''}${r.note ? `<div style="font-size:14px;margin-top:6px">${esc(r.note)}</div>` : ''}${spot ? `<div class="ebtns"><button type="button" class="ebtn main" data-goto="${esc(spot[0])}">See the spot</button>${dir}</div>` : ''}<div style="display:flex;align-items:center;margin-top:8px">${r.by ? `<span class="sub" style="font-size:11px">Added by ${esc(r.by)}</span>` : ''}<button type="button" class="x" style="font-size:12px;min-height:32px;margin-left:auto" data-resdel="${esc(r.id)}">Remove</button></div></div></div></div></div>`;
     }).join('') : '<div class="sub" style="padding:14px">No reservations yet. Add the first one.</div>';
     $('#places').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { const n = b.dataset.goto, m = C.moments.find(m => m[3].some(x => x[2].includes(n))); eatTab = m ? m[0] : 'apres'; eatOpen.add(eatTab + ':' + n); renderEat(); const r = [...document.querySelectorAll('#places .cc')].find(x => x.dataset.k === eatTab + ':' + n); r ? r.scrollIntoView({ block: 'center' }) : window.scrollTo(0, 0); });
@@ -988,7 +988,7 @@ function renderEat() {
     const bk = (C.book || {})[n];
     const third = mine.length ? `<span class="ch r">✓ ${DOW(+mine[0].day)} 3/${+mine[0].day}</span>` : bk ? `<span class="ch r">${/^tel:/.test(bk[1]) ? 'Call to book' : 'Reserve'}</span>` : ch[2] ? `<span class="ch">${esc(ch[2])}</span>` : '';
     const chips = (base ? `<span class="ch t">${SKI_ICO}${esc((C.onMountain || {})[n] || 'At the base')}</span>` : ch[0] ? `<span class="ch t">${DRIVE_ICO}${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
-    const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}${bookBtn(n)}</div>`;
+    const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Directions')}${bookBtn(n)}</div>`;
     return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
   };
   $('#places').innerHTML = '<div class="clist">' + secs.map(([t, sub, names, base]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + names.map(n => C.eat.spots.find(p => p[0] === n)).filter(Boolean).map(p => row(base, p)).join('')).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
@@ -1010,7 +1010,7 @@ function renderSugs(area, R, resLine, pic, btn, RANK) {
     const mine = R.filter(r => r.place === x.name).map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('');
     const site = /^https?:\/\//i.test(x.site || '') ? x.site : '';
     const chips = mine ? '<span class="ch r">✓ Reserved</span>' : '';
-    const body = `${mine}${x.why ? `<div style="font-size:14px;margin-top:6px">${esc(x.why)}</div>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/dir/?api=1&destination=' + q, 'Directions')}</div><button type="button" class="wedit" style="color:var(--muted);margin-top:8px" data-sugdel="${esc(x.id)}">Remove</button>`;
+    const body = `${mine}${x.why ? `<div style="font-size:14px;margin-top:6px">${esc(x.why)}</div>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Directions')}</div><button type="button" class="wedit" style="color:var(--muted);margin-top:8px" data-sugdel="${esc(x.id)}">Remove</button>`;
     return crow('s:' + x.id, img, '', `${VNAME[x.vibe] || 'Spot'} · ${x.by ? 'Suggested by ' + esc(x.by) : 'Suggested'}`, esc(x.name), chips, body);
   }).join('') + '</div>';
 }
@@ -1067,7 +1067,7 @@ function renderEvents() {
     $('#events').innerHTML = '<div class="clist">' + C.anytime.map(([t, sub, items]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + items.map(([n, kick, addr, site, own, d, tips, drive, price, third, book]) => {
       const home = drive === 'Home';
       const chips = `<span class="ch t">${home ? HOME_ICO + 'At the house' : DRIVE_ICO + esc(drive)}</span>` + (price ? `<span class="ch">${esc(price)}</span>` : '') + (book ? '<span class="ch r">Book ahead</span>' : third ? `<span class="ch">${esc(third)}</span>` : '');
-      const btns = home ? `<button type="button" class="ebtn" data-house style="flex:1;justify-content:center">See the house</button>` : (site ? `<a class="ebtn main" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : '') + `<a class="ebtn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(n + ' ' + addr)}" target="_blank" rel="noopener">Directions</a>` + (book ? `<a class="ebtn book" href="${esc(book)}">Call to book<small></small></a>` : '');
+      const btns = home ? `<button type="button" class="ebtn" data-house style="flex:1;justify-content:center">See the house</button>` : (site ? `<a class="ebtn main" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : '') + `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n + ' ' + addr)}" target="_blank" rel="noopener">Directions</a>` + (book ? `<a class="ebtn book" href="${esc(book)}">Call to book<small></small></a>` : '');
       const body = `${home ? '' : `<div class="cxa">${esc(addr)}</div>`}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${tips.length ? `<ul class="etips">${tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${btns}</div>`;
       return crow('any:' + n, picOf(site, own), '', esc(kick), esc(n), chips, body);
     }).join('')).join('') + '</div>';
