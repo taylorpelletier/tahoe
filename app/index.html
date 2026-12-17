@@ -1096,10 +1096,11 @@ const SEC_ICO = {
   car: '<path d="M5 16V12l2-5h10l2 5v4z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.5"/><circle cx="16" cy="16.5" r="1.5"/>',
   pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   glass: '<path d="M6 4h9v15a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 19z"/><path d="M15 8h2.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 8v8M12 8v8"/>',
+  town: '<path d="M2.5 21V10h8v11"/><path d="M2 10h9"/><path d="M10.5 21V5.5h11V21"/><path d="M10 5.5h12"/><path d="M5 13v2.5M8 13v2.5"/><path d="M13.5 9v2.5M16 9v2.5M18.5 9v2.5"/><path d="M10.5 15h11"/><path d="M14 21v-3h4.5v3"/><path d="M1.5 21h21"/>',
   tix: '<path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/>'
 };
 function sechHead(t, sub) {
-  const k = /crawl|night out/i.test(t) ? 'glass' : /mountain|base/i.test(t) ? 'mtn' : /home|house/i.test(t) ? 'home' : /off-ski/i.test(t) ? 'tix' : /drive|way/i.test(t) ? 'car' : 'pin';
+  const k = /crawl|night out/i.test(t) ? 'glass' : /mountain|base/i.test(t) ? 'mtn' : /home|house/i.test(t) ? 'home' : /off-ski/i.test(t) ? 'tix' : /drive|way/i.test(t) ? 'car' : /truckee/i.test(t) ? 'town' : 'pin';
   return `<div class="sech"><i class="si"><svg viewBox="0 0 24 24" aria-hidden="true">${SEC_ICO[k]}</svg></i><b>${esc(t)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div>`;
 }
 function crow(k, img, crop, kick, name, chips, body, thumb, titleFirst) {
