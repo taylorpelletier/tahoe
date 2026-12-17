@@ -382,14 +382,22 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dch .wd{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;letter-spacing:.03em;color:#fff;text-transform:uppercase}
 .dch small{margin-left:auto;align-self:center;font-size:10px;font-weight:700;letter-spacing:.12em;color:#9fd6df;padding:3px 8px;border-radius:99px;background:#16343a;box-shadow:inset 0 0 0 1px #1f4a50}
 .dch em{margin-left:8px;align-self:center;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#13232e;background:#6cb6d1;border-radius:99px;padding:2px 7px}
-.dcl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}
-.dcl a{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#e3f0f4;line-height:1.2;text-decoration:none;min-width:0}
-.dcl a.m{color:#9db4bf;font-weight:500}
-.dcl a.r{color:#ffc39c}
+.dcl{margin-top:10px}
+.dcl a{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#e3f0f4;line-height:1.2;text-decoration:none;min-width:0}
+.dcl a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dcl time{margin-left:auto;padding-left:8px;font-size:11.5px;font-weight:700;color:#9fd6df;white-space:nowrap}
 .dcl .wi,.dcl .wp{color:#6cb6d1}
-.dcl a.r .wi{color:#f6a877}
-.dcl a.o{color:var(--sun)}.dcl a.o .wp{color:var(--sun);box-shadow:none;outline:1.5px dashed var(--sun);outline-offset:-1.5px}
+.dcl .dg:first-child{display:flex;flex-wrap:wrap;gap:6px}
+.dcl .dg:first-child a{padding:5px 10px;border-radius:99px;background:#16343a;box-shadow:inset 0 0 0 1px #1f4a50;color:#9fd6df;font-size:12px}
+.dcl .dg:first-child time{padding-left:2px;margin-left:0;color:#e3f0f4}
+.dcl .dg:first-child a.o{background:transparent;box-shadow:inset 0 0 0 1px rgba(240,138,75,.5);color:var(--sun)}
+.dcl a.o .wp{color:var(--sun);box-shadow:none;outline:1.5px dashed var(--sun);outline-offset:-1.5px}
 .dcl a.ok .wp{color:#9fd6df}
+.dcl .dg+.dg{display:flex;flex-direction:column;margin-top:10px}
+.dcl .dg+.dg a{padding:9px 0;border-top:1px solid #27465a}
+.dcl .dg+.dg a:last-child{padding-bottom:0}
+.dcl a.m{color:#9db4bf;font-weight:500}
+.dcl a.r{color:#ffc39c}.dcl a.r .wi,.dcl a.r time{color:#f6a877}
 </style>
 </head>
 <body>
@@ -1339,20 +1347,20 @@ function renderWeek() {
   const short = n => String(n || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill|Lodge)\b).*$/i, '');
   const now = new Date(), today = now.getFullYear() === 2027 && now.getMonth() === 2 ? now.getDate() : 0;
   const days = [6, 7, 8, 9, 10, 11, 12, 13];
-  const row = (c, ico, t, go, extra) => `<a class="${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span></a>`;
+  const row = (c, ico, t, go, extra, tm) => `<a class="${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span>${tm ? `<time>${esc(String(tm).replace(':00', ''))}</time>` : ''}</a>`;
   const hot = today || 6;
   el.innerHTML = days.map(d => {
-    let items = '';
-    if (d === 6) items += row('', PLANE, 'Land RNO · SFO', '#crew') + row('', HOUSE, 'Check in ' + String(C.checkIn || '4:00 PM').replace(':00', ''), '#house');
+    let items = '', plans = '';
+    if (d === 6) items += row('', PLANE, 'Land RNO · SFO', '#crew') + row('', HOUSE, 'Check in', '#house', '', C.checkIn || '4:00 PM');
     if (d >= 7 && d <= 12) items += row('', SKIS, 'Palisades', '#mountain');
     if (d === 7) items += parked >= needPark.length ? row('ok', PK, 'Parking set', '#crew') : row('o', PK, 'Parking ' + parked + ' of ' + needPark.length, '#crew');
-    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { items += row('r', TIX, e.title + (e.time && !/-|–/.test(e.time) ? ' ' + e.time.replace(':00', '') : ''), '#events'); });
+    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', TIX, e.title, '#events', '', e.time && !/-|–/.test(e.time) ? e.time : ''); });
     const dn = res.filter(r => +r.day === d);
-    dn.forEach(r => { items += row('r', FORK, short(r.place) + (r.time ? ' ' + String(r.time).replace(':00', '') : ''), '#eat', ' data-wres="1"'); });
-    if (!dn.length && d >= 6 && d <= 12) items += row('m', FORK, 'Dinner TBD', '#eat');
-    if (d === 13) items += row('', HOUSE, 'Check out ' + String(C.checkOut || '10:00 AM').replace(':00', ''), '#house') + row('', PLANE, 'Fly home', '#crew');
+    dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time); });
+    if (!dn.length && d >= 6 && d <= 12) plans += row('m', FORK, 'Dinner TBD', '#eat');
+    if (d === 13) items += row('', HOUSE, 'Check out', '#house', '', C.checkOut || '10:00 AM') + row('', PLANE, 'Fly home', '#crew');
     const wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, d).getDay()];
-    return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><span class="wd">${wd}</span><small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl">${items}</div></div>`;
+    return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><span class="wd">${wd}</span><small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl"><div class="dg">${items}</div>${plans ? `<div class="dg">${plans}</div>` : ''}</div></div>`;
   }).join('');
   el.querySelectorAll('[data-wres]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
 }
