@@ -1117,7 +1117,7 @@ function renderEat() {
   const secs = (C.moments.find(m => m[0] === eatTab) || [])[3] || [];
   const pic = (u, own) => { if (/^(https?:\/\/|img\/)/i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
   const btn = (h, t, main) => `<a class="ebtn${main ? ' main' : ''}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
-  const bookBtn = n => { const b = (C.book || {})[n]; if (!b) return ''; const tel = /^tel:/.test(b[1]); return `<a class="ebtn book" href="${esc(b[1])}"${tel ? '' : ' target="_blank" rel="noopener"'}>${tel ? 'Call to book' : 'Reserve'}<small>${tel ? '' : esc(b[0])}</small></a>`; };
+  const bookBtn = n => { const b = (C.book || {})[n]; if (!b) return ''; const tel = /^tel:/.test(b[1]); return `<a class="ebtn book" href="${esc(b[1])}"${tel ? '' : ' target="_blank" rel="noopener"'}>Reserve<small>${tel ? '' : esc(b[0])}</small></a>`; };
   const row = (base, [n, a, v, kind, addr, site, own, d, tips, crop]) => {
     const img = pic(site, own);
     const q = encodeURIComponent(n + ' ' + addr);
