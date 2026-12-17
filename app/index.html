@@ -398,6 +398,14 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dcl .dg+.dg a:last-child{padding-bottom:0}
 .dcl a.m{color:#9db4bf;font-weight:500}
 .dcl a.r{color:#ffc39c}.dcl a.r .wi,.dcl a.r time{color:#f6a877}
+/* Section headers: tinted band + teal icon tile */
+.sech{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 14px;background:linear-gradient(90deg,#22404f,#1b3140);box-shadow:inset 3px 0 0 #f08a4b;border-top:0!important}
+.clist>.sech:first-child{margin-top:0}
+#places .sech{box-shadow:inset 7px 0 0 #f08a4b;padding-left:18px}
+.sech .si{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#16343a;box-shadow:inset 0 0 0 1px #1f4a50;color:#9fd6df;flex:none}
+.sech .si svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.sech b{font-weight:400;font-size:22px;color:#fff;letter-spacing:.05em;line-height:1}
+.sech em{margin-left:auto;font:600 12px 'Work Sans',sans-serif;font-style:normal;color:#9fd6df;letter-spacing:0;text-align:right}
 /* Booked tab · ticket stubs */
 #places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 .tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
@@ -1083,6 +1091,18 @@ function bindRows(root) {
 const picOf = (u, own) => { if (/^(https?:\/\/|img\/)/i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
 const CLOCK_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="a" d="M12 7.5V12l3 2"/></svg>';
 const HOME_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path class="a" d="M10 19.5v-5h4v5"/></svg>';
+const SEC_ICO = {
+  mtn: '<path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z"/>',
+  home: '<path d="M4 11l8-6.5 8 6.5v8.5H4z"/>',
+  car: '<path d="M5 16V12l2-5h10l2 5v4z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.5"/><circle cx="16" cy="16.5" r="1.5"/>',
+  pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  glass: '<path d="M6 4h9v15a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 19z"/><path d="M15 8h2.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 8v8M12 8v8"/>',
+  tix: '<path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/>'
+};
+function sechHead(t, sub) {
+  const k = /crawl|night out/i.test(t) ? 'glass' : /mountain|base/i.test(t) ? 'mtn' : /home|house/i.test(t) ? 'home' : /off-ski/i.test(t) ? 'tix' : /drive|way/i.test(t) ? 'car' : 'pin';
+  return `<div class="sech"><i class="si"><svg viewBox="0 0 24 24" aria-hidden="true">${SEC_ICO[k]}</svg></i><b>${esc(t)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div>`;
+}
 function crow(k, img, crop, kick, name, chips, body, thumb, titleFirst) {
   const o = eatOpen.has(k);
   const th = thumb ? thumb : img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:center ${esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
@@ -1129,7 +1149,7 @@ function renderEat() {
     const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Directions')}${bookBtn(n)}<button type="button" class="ebtn wk2" data-addwk="${esc(n)}" aria-label="Add to the week"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5"/></svg><span>Plan</span></button></div>`;
     return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
   };
-  $('#places').innerHTML = '<div class="clist">' + secs.map(([t, sub, names, base]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + names.map(n => C.eat.spots.find(p => p[0] === n)).filter(Boolean).map(p => row(base, p)).join('')).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
+  $('#places').innerHTML = '<div class="clist">' + secs.map(([t, sub, names, base]) => sechHead(t, sub) + names.map(n => C.eat.spots.find(p => p[0] === n)).filter(Boolean).map(p => row(base, p)).join('')).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
   bindRows($('#places'));
   $('#places').querySelectorAll('[data-sugdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
@@ -1202,7 +1222,7 @@ function renderEvents() {
   $('#evDays').hidden = evTab !== 'week';
   if (evTab === 'any') {
     $('#evBlurb').textContent = 'Good any day of the trip. Tap one for details.';
-    $('#events').innerHTML = '<div class="clist">' + C.anytime.map(([t, sub, items]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + items.map(([n, kick, addr, site, own, d, tips, drive, price, third, book]) => {
+    $('#events').innerHTML = '<div class="clist">' + C.anytime.map(([t, sub, items]) => sechHead(t, sub) + items.map(([n, kick, addr, site, own, d, tips, drive, price, third, book]) => {
       const home = drive === 'Home';
       const chips = `<span class="ch t">${home ? HOME_ICO + 'At the house' : DRIVE_ICO + esc(drive)}</span>` + (price ? `<span class="ch">${esc(price)}</span>` : '') + (book ? '<span class="ch r">Book ahead</span>' : third ? `<span class="ch">${esc(third)}</span>` : '');
       const btns = home ? `<button type="button" class="ebtn" data-house style="flex:1;justify-content:center">See the house</button>` : (site ? `<a class="ebtn main" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : '') + `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n + ' ' + addr)}" target="_blank" rel="noopener">Directions</a>` + (book ? `<a class="ebtn book" href="${esc(book)}">Call to book<small></small></a>` : '');
