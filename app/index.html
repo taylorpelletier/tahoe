@@ -368,26 +368,25 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .wi{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wp{width:15px;height:15px;border-radius:50%;display:inline-grid;place-items:center;font-size:9px;font-weight:800;box-shadow:inset 0 0 0 1.5px currentColor;flex:none}
 /* ===== END DARK THEME ===== */
-/* The week · swipeable day cards */
-.ds{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px -20px 0;padding:0 20px;scroll-padding:0 20px}
-.ds::-webkit-scrollbar{display:none}
-.dc{flex:none;width:150px;scroll-snap-align:start;border-radius:16px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;padding:12px;min-height:200px}
+/* The week · stacked day cards linked by dashes */
+.ds{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.dc{position:relative;border-radius:16px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;padding:12px 14px 14px}
+.dc:not(:last-child):after{content:"";position:absolute;left:30px;bottom:-15px;height:16px;border-left:1.5px dashed #6cb6d1}
 .dc.big{background:linear-gradient(180deg,#22404f,#1b3140)}
 .dc.today{background:linear-gradient(180deg,#1f4a50,#16343a);box-shadow:inset 0 0 0 1.5px #6cb6d1}
-.dch{display:flex;align-items:baseline;gap:8px}
+.dch{display:flex;align-items:baseline;gap:10px}
 .dch b{font-family:'Bebas Neue',sans-serif;font-size:32px;font-weight:400;line-height:1;color:#fff}
-.dch small{font-size:10px;font-weight:700;letter-spacing:.14em;color:#9fd6df}
-.dch em{margin-left:auto;align-self:center;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#13232e;background:#6cb6d1;border-radius:99px;padding:2px 7px}
-.dct{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.04em;color:#f6a877;margin-top:2px}
-.dcl{margin-top:8px;display:flex;flex-direction:column;gap:7px}
-.dcl a{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#e3f0f4;line-height:1.2;text-decoration:none}
+.dch .wd{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;color:#f6a877}
+.dch small{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.14em;color:#9fd6df}
+.dch em{margin-left:8px;align-self:center;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#13232e;background:#6cb6d1;border-radius:99px;padding:2px 7px}
+.dcl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}
+.dcl a{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#e3f0f4;line-height:1.2;text-decoration:none;min-width:0}
 .dcl a.m{color:#9db4bf;font-weight:500}
 .dcl a.r{color:#ffc39c}
 .dcl .wi,.dcl .wp{color:#6cb6d1}
 .dcl a.r .wi{color:#f6a877}
 .dcl a.o{color:var(--sun)}.dcl a.o .wp{color:var(--sun);box-shadow:none;outline:1.5px dashed var(--sun);outline-offset:-1.5px}
 .dcl a.ok .wp{color:#9fd6df}
-.dots{display:flex;gap:5px;justify-content:center;margin-top:10px}.dots i{width:6px;height:6px;border-radius:3px;background:#3b6175;transition:width .2s,background .2s}.dots i.on{background:#6cb6d1;width:16px}
 </style>
 </head>
 <body>
@@ -401,7 +400,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
     <div id="homeHero"></div>
     <div id="homeTodo"></div>
     <div><h2 class="h2">The week</h2>
-      <div class="ds" id="weekTl"></div><div class="dots" id="weekDots"></div></div>
+      <div class="ds" id="weekTl"></div></div>
   </div>
 </section>
 
@@ -1340,7 +1339,6 @@ function renderWeek() {
   const row = (c, ico, t, go, extra) => `<a class="${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span></a>`;
   const hot = today || 6;
   el.innerHTML = days.map(d => {
-    const title = d === 6 ? 'Arrivals' : d === 13 ? 'Departures' : d === 7 ? 'First ski day' : d === 12 ? 'Last ski day' : 'Ski day';
     let items = '';
     if (d === 6) items += row('', PLANE, 'Land RNO · SFO', '#crew') + row('', HOUSE, 'Check in ' + String(C.checkIn || '4:00 PM').replace(':00', ''), '#house');
     if (d >= 7 && d <= 12) items += row('', SKIS, 'Palisades', '#mountain');
@@ -1350,16 +1348,9 @@ function renderWeek() {
     dn.forEach(r => { items += row('r', FORK, short(r.place) + (r.time ? ' ' + String(r.time).replace(':00', '') : ''), '#eat', ' data-wres="1"'); });
     if (!dn.length && d >= 6 && d <= 12) items += row('m', FORK, 'Dinner TBD', '#eat');
     if (d === 13) items += row('', HOUSE, 'Check out ' + String(C.checkOut || '10:00 AM').replace(':00', ''), '#house') + row('', PLANE, 'Fly home', '#crew');
-    return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><small>${DOW(d).toUpperCase()}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dct">${title}</div><div class="dcl">${items}</div></div>`;
+    const wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, d).getDay()];
+    return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><span class="wd">${wd}</span><small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl">${items}</div></div>`;
   }).join('');
-  const dots = $('#weekDots');
-  if (dots) {
-    dots.innerHTML = days.map(() => '<i></i>').join('');
-    const sync = () => { const w = el.firstElementChild ? el.firstElementChild.offsetWidth + 10 : 160; const max = el.scrollWidth - el.clientWidth; let i = Math.round(el.scrollLeft / w); if (el.scrollLeft >= max - 4) i = days.length - 1; [...dots.children].forEach((x, j) => x.classList.toggle('on', j === Math.min(i, days.length - 1))); };
-    el.onscroll = sync;
-    if (today && !el.dataset.jumped) { el.dataset.jumped = 1; requestAnimationFrame(() => { el.scrollLeft = days.indexOf(today) * (el.firstElementChild.offsetWidth + 10); sync(); }); }
-    sync();
-  }
   el.querySelectorAll('[data-wres]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
 }
 function render() { renderHome(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); }
