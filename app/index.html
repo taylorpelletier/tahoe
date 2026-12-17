@@ -398,6 +398,34 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dcl .dg+.dg a:last-child{padding-bottom:0}
 .dcl a.m{color:#9db4bf;font-weight:500}
 .dcl a.r{color:#ffc39c}.dcl a.r .wi,.dcl a.r time{color:#f6a877}
+/* Dinners: house nights, walk-ins, spot TBD */
+.dcl a .tg{font-style:normal;flex:none;margin-left:6px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tg.bk{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1px #f6a877}.tg.wlk{background:#16343a;color:#9fd6df;box-shadow:inset 0 0 0 1px #1f4a50}
+.dcl a.h{color:#fff}.dcl a.h time{font-weight:600}
+.dcl a.need,.dcl a.need .wi,.dcl a.need time{color:var(--sun)}
+.dcl a.tbd{color:#ffc39c;font-weight:500}.dcl a.tbd .wi,.dcl a.tbd time{color:#f6a877}.dcl a.tbd time{font-weight:600}
+.dseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#13232e;box-shadow:inset 0 0 0 1px #27465a;margin:12px 0 4px}
+.dseg button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:0;border-radius:10px;background:none;font:600 14px 'Work Sans',sans-serif;color:#9db4bf;cursor:pointer}
+.dseg button.on{background:#2a4a5c;color:#fff;box-shadow:inset 0 0 0 1.5px #6cb6d1}.dseg .wi{width:16px;height:16px}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}
+.dchips button{font:600 13px 'Work Sans',sans-serif;padding:7px 11px;border:0;border-radius:99px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;color:#cfe1e6;cursor:pointer}
+.dchips button.on{background:#2a4a5c;box-shadow:inset 0 0 0 1.5px #6cb6d1;color:#fff}
+#dnDays .bz{display:inline-block;width:5px;height:5px;border-radius:50%;background:#6cb6d1;margin-left:6px;vertical-align:2px}
+#dnCooks button.on:before{content:'✓ ';color:#9fd6df}
+.dbox{border-radius:12px;background:#13232e;box-shadow:inset 0 0 0 1px #27465a;overflow:hidden}
+.dbox>div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #27465a;font-size:14px;color:#e3f0f4}.dbox>div:first-child{border-top:0}
+.dbox .x{margin-left:auto;min-height:28px;border:0;background:none;color:#9db4bf;font-size:18px;cursor:pointer;padding:0 4px}
+.dbox .dadd input{border:0!important;background:none!important;min-height:30px;padding:0;font-size:14px}
+.dbox .dadd button{flex:none;border:0;background:none;color:var(--sun);font:700 13px 'Work Sans',sans-serif;cursor:pointer}
+.dpick>div{cursor:pointer}.dpick>div small{display:block;font-size:11.5px;color:#9db4bf;margin-top:1px}
+.dpick em{margin-left:auto;flex:none;font-style:normal;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.dpick em.w{background:#16343a;color:#9fd6df;box-shadow:inset 0 0 0 1px #1f4a50}.dpick em.r{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1px #f6a877}
+.dpick>div.on{background:#1f3b4a;box-shadow:inset 3px 0 0 #6cb6d1}.dpick>div.on:before{content:'✓';color:#9fd6df;font-weight:700}
+.dpick>div.tb{color:#9db4bf;font-size:13px}
+.sheet label .op{font-weight:400;color:#7f9aa8}
+.wkb{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;margin-top:8px;border:0;border-radius:10px;background:#16343a;box-shadow:inset 0 0 0 1px #6cb6d1;color:#9fd6df;font:600 13px 'Work Sans',sans-serif;cursor:pointer}
+.gsub{display:flex;align-items:center;gap:8px;padding:12px 14px 6px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.05em;color:#fff;border-top:1px solid #27465a}
+.gsub:first-child{border-top:0}.gsub .wi{width:15px;height:15px;color:#6cb6d1}.gsub small{margin-left:auto;font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#9fd6df}
 </style>
 </head>
 <body>
@@ -576,6 +604,26 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <div id="pkDone" hidden style="margin-top:14px"><button type="button" class="btn" style="width:100%;background:#eef2f3;color:var(--ink)" id="pkClose">Close</button></div>
 </form></div>
 
+<div class="modal" id="dnModal"><form class="sheet" id="dnForm">
+  <h2 class="h2" style="margin:0" id="dnTitle">Dinner</h2><div class="sub" style="margin:2px 0 0">Everyone sees what you save here.</div>
+  <div id="dnDayWrap"><label>Night</label><div class="dchips" id="dnDays"></div></div>
+  <div class="dseg" id="dnMode"></div>
+  <div id="dnHome">
+    <label for="dnDish">What's cooking?</label><input id="dnDish" placeholder="e.g. Tacos" maxlength="80" autocomplete="off">
+    <label>Who's cooking?</label><div class="dchips" id="dnCooks"></div>
+    <label>Ingredients <span class="op">(goes on the grocery list)</span></label><div class="dbox" id="dnIng"></div>
+  </div>
+  <div id="dnOut">
+    <label for="dnPlace">Where?</label><input id="dnPlace" placeholder="Search the Eat list or type any name" maxlength="60" autocomplete="off">
+    <div class="dbox dpick" id="dnPick" style="margin-top:6px"></div>
+    <div id="dnHowWrap"><label>Getting in</label><div class="dseg" id="dnHow" style="margin-top:0"></div>
+    <div id="dnWalk"><label>Around</label><div class="dchips" id="dnTimes"></div></div>
+    <div id="dnRes"><div class="two"><div><label for="dnRTime">Time</label><input id="dnRTime" placeholder="7:30 PM" maxlength="20"></div><div><label for="dnUnder">Under the name</label><input id="dnUnder" maxlength="30"></div></div>
+    <label for="dnNote">Note <span class="op">(optional)</span></label><input id="dnNote" placeholder="Confirmation #, deposit, who's coming…" maxlength="200"></div></div>
+  </div>
+  <div class="two" style="margin-top:18px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="dnCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+  <button type="button" class="pkrm" id="dnClear" hidden>Clear this night</button>
+</form></div>
 <div class="modal" id="wifiModal"><form class="sheet" id="wifiForm">
   <h2 class="h2">House Wi-Fi</h2><div class="sub">Everyone sees what you save here.</div>
   <label for="wNet">Network name</label><input id="wNet" placeholder="e.g. SunsetBlue-Guest" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -771,7 +819,7 @@ const C = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
-var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [], suggestions: [], parking: [] };
+var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [], suggestions: [], parking: [], dinners: [] };
 function carInfo(c) { const x = (S.cars || []).find(r => String(r.n) === c.n) || {}; return { company: x.company || c.company || '', driver: x.driver || c.driver || '' }; };
 function parkOf(n) { return (S.parking || []).find(r => String(r.n) === String(n)) || null; }
 const SKIP = 'SKIP';
@@ -1038,7 +1086,7 @@ function renderEat() {
     const bk = (C.book || {})[n];
     const third = mine.length ? `<span class="ch r">✓ ${DOW(+mine[0].day)} 3/${+mine[0].day}</span>` : bk ? `<span class="ch r">${/^tel:/.test(bk[1]) ? 'Call to book' : 'Reserve'}</span>` : ch[2] ? `<span class="ch">${esc(ch[2])}</span>` : '';
     const chips = (base ? `<span class="ch t">${SKI_ICO}${esc((C.onMountain || {})[n] || 'At the base')}</span>` : ch[0] ? `<span class="ch t">${DRIVE_ICO}${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
-    const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Directions')}${bookBtn(n)}</div>`;
+    const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Directions')}${bookBtn(n)}</div><button type="button" class="wkb" data-addwk="${esc(n)}">+ Add to the week</button>`;
     return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
   };
   $('#places').innerHTML = '<div class="clist">' + secs.map(([t, sub, names, base]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + names.map(n => C.eat.spots.find(p => p[0] === n)).filter(Boolean).map(p => row(base, p)).join('')).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
@@ -1179,7 +1227,12 @@ function renderList() {
   $('#gSum').textContent = `${open.length} to buy · ${done.length} bought`;
   $('#gBar').style.width = (S.groceries.length ? done.length / S.groceries.length * 100 : 0) + '%';
   const row = g => `<div class="row${g.got ? ' got' : ''}" style="gap:0"><button class="item" data-id="${esc(g.id)}"><span class="box">${g.got ? '✓' : ''}</span><span class="nm" style="flex:1">${esc(g.name)}</span><span class="sub" style="font-size:12px">${esc(g.who)}</span></button><button class="x" data-del="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button></div>`;
-  $('#gOpen').innerHTML = open.length ? open.map(row).join('') : '<div class="empty">Nothing on the list yet.</div>';
+  const meals = [6, 7, 8, 9, 10, 11, 12].filter(d => open.some(g => +g.meal === d));
+  const head = d => { const D = dinnerOf(d), c = D ? cookLine(D) : ''; return `<div class="gsub">${DN_HOUSE}${DOW(d)} · ${esc((D && D.dish) || 'Dinner')}${c ? `<small>${esc(c)}</small>` : ''}</div>`; };
+  const rest = open.filter(g => !meals.includes(+g.meal));
+  $('#gOpen').innerHTML = !open.length ? '<div class="empty">Nothing on the list yet.</div>' : meals.length
+    ? meals.map(d => head(d) + open.filter(g => +g.meal === d).map(row).join('')).join('') + (rest.length ? '<div class="gsub">Everything else</div>' + rest.map(row).join('') : '')
+    : open.map(row).join('');
   $('#gDone').innerHTML = done.map(row).join('');
   $('#gOpenN').textContent = open.length + ' to buy'; $('#gDoneN').textContent = done.length + ' bought'; $('#gDoneCard').hidden = !done.length;
   document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; send({ action: 'toggleItem', id }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = !g.got; }); });
@@ -1347,7 +1400,7 @@ function renderWeek() {
   const short = n => String(n || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill|Lodge)\b).*$/i, '');
   const now = new Date(), today = now.getFullYear() === 2027 && now.getMonth() === 2 ? now.getDate() : 0;
   const days = [6, 7, 8, 9, 10, 11, 12, 13];
-  const row = (c, ico, t, go, extra, tm) => `<a class="${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span>${tm ? `<time>${esc(String(tm).replace(':00', ''))}</time>` : ''}</a>`;
+  const row = (c, ico, t, go, extra, tm, tag) => `<a class="${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span>${tag || ''}${tm ? `<time>${esc(String(tm).replace(':00', ''))}</time>` : ''}</a>`;
   const hot = today || 6;
   el.innerHTML = days.map(d => {
     let items = '', plans = '';
@@ -1356,14 +1409,118 @@ function renderWeek() {
     if (d === 7) items += parked >= needPark.length ? row('ok', PK, 'Parking set', '#crew') : row('o', PK, 'Parking ' + parked + ' of ' + needPark.length, '#crew');
     evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', TIX, e.title, '#events', '', e.time && !/-|–/.test(e.time) ? e.time : ''); });
     const dn = res.filter(r => +r.day === d);
-    dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time); });
-    if (!dn.length && d >= 6 && d <= 12) plans += row('m', FORK, 'Dinner TBD', '#eat');
+    dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
+    const D = dinnerOf(d), dt = ` data-dn="${d}"`;
+    if (!dn.length && d >= 6 && d <= 12) {
+      if (D && D.mode === 'home') plans += cooksOf(D).length ? row('h', HOUSE, D.dish ? D.dish + ' at the house' : 'At the house', '#', dt, cookLine(D)) : row('need', HOUSE, D.dish ? D.dish + ' at the house' : 'At the house', '#', dt, 'Cook needed');
+      else if (D && D.mode === 'out' && D.place) plans += row('r', FORK, short(D.place), '#', dt, D.time ? '~' + D.time : '', '<i class="tg wlk">Walk-in</i>');
+      else if (D && D.mode === 'out') plans += row('tbd', FORK, 'Going out', '#', dt, 'Spot TBD');
+      else plans += row('m', FORK, 'Dinner TBD', '#', dt);
+    }
     if (d === 13) items += row('', HOUSE, 'Check out', '#house', '', C.checkOut || '10:00 AM') + row('', PLANE, 'Fly home', '#crew');
     const wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, d).getDay()];
     return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><span class="wd">${wd}</span><small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl"><div class="dg">${items}</div>${plans ? `<div class="dg">${plans}</div>` : ''}</div></div>`;
   }).join('');
   el.querySelectorAll('[data-wres]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
+  el.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDinner(+a.dataset.dn); }));
 }
+
+/* ---- Dinners: house nights (cooks + ingredients), walk-ins, spot TBD. Reservations still live in S.reservations ---- */
+function dinnerOf(d) { return (S.dinners || []).find(x => +x.day === +d) || null; }
+function cooksOf(D) { return String((D && D.cooks) || '').split(',').map(x => x.trim()).filter(Boolean); }
+function cookLine(D) { const c = cooksOf(D); return c.length < 2 ? c.join('') : c.slice(0, -1).join(', ') + ' & ' + c[c.length - 1]; }
+const DN_ICO = p => '<svg class="wi" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+const DN_HOUSE = DN_ICO('<path d="M4 11l8-6.5 8 6.5v8.5H4z"/>');
+const DN_FORK = DN_ICO('<path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/><path d="M17 3c-2 2-2 6 0 8z" fill="currentColor"/>');
+const DN_TIMES = ['6 PM', '6:30', '7 PM', '7:30', '8 PM', 'Late'];
+let DN = null; // sheet state: { day, mode, cooks:Set, place, how, time, pickDay }
+const dnNights = () => [6, 7, 8, 9, 10, 11, 12];
+function openDinner(day, preset) {
+  needName(() => {
+    const D = dinnerOf(day);
+    DN = { day, pickDay: !!(preset && preset.pickDay), mode: preset ? 'out' : D ? D.mode : 'home', cooks: new Set(cooksOf(D)), place: preset ? preset.place : (D && D.place) || '', how: 'walk', time: (D && D.time) || '' };
+    if (preset && (C.book || {})[preset.place]) DN.how = 'res';
+    $('#dnDish').value = (D && D.dish) || '';
+    $('#dnPlace').value = DN.place;
+    $('#dnRTime').value = ''; $('#dnNote').value = ''; $('#dnUnder').value = who();
+    $('#dnClear').hidden = !D || DN.pickDay;
+    dnDraw();
+    $('#dnModal').classList.add('on');
+  });
+}
+function dnDraw() {
+  const d = DN.day;
+  $('#dnTitle').textContent = 'Dinner · ' + DOW(d) + ' 3/' + d;
+  $('#dnDayWrap').hidden = !DN.pickDay;
+  $('#dnDays').innerHTML = dnNights().map(n => { const busy = dinnerOf(n) || (S.reservations || []).some(r => +r.day === n && !/park/i.test(r.place || '')); return `<button type="button" data-day="${n}" class="${n === d ? 'on' : ''}">${DOW(n)} 3/${n}${busy ? '<i class="bz"></i>' : ''}</button>`; }).join('');
+  $('#dnMode').innerHTML = `<button type="button" data-m="home" class="${DN.mode === 'home' ? 'on' : ''}">${DN_HOUSE}At the house</button><button type="button" data-m="out" class="${DN.mode === 'out' ? 'on' : ''}">${DN_FORK}Going out</button>`;
+  $('#dnHome').hidden = DN.mode !== 'home'; $('#dnOut').hidden = DN.mode !== 'out';
+  $('#dnCooks').innerHTML = C.crew.map(p => `<button type="button" data-cook="${esc(p)}" class="${DN.cooks.has(p) ? 'on' : ''}">${esc(p)}</button>`).join('');
+  dnIng(); dnPick();
+  $('#dnHowWrap').hidden = !DN.place;
+  $('#dnHow').innerHTML = `<button type="button" data-h="walk" class="${DN.how === 'walk' ? 'on' : ''}">Walk-in</button><button type="button" data-h="res" class="${DN.how === 'res' ? 'on' : ''}">Reservation</button>`;
+  $('#dnWalk').hidden = DN.how !== 'walk'; $('#dnRes').hidden = DN.how !== 'res';
+  $('#dnTimes').innerHTML = DN_TIMES.map(t => `<button type="button" data-t="${t}" class="${DN.time === t ? 'on' : ''}">${t}</button>`).join('');
+}
+function dnIng() {
+  const items = (S.groceries || []).filter(g => +g.meal === DN.day);
+  $('#dnIng').innerHTML = items.map(g => `<div>${esc(g.name)}<button type="button" class="x" data-ingdel="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button></div>`).join('') + `<div class="dadd"><input id="dnIngIn" placeholder="Add an ingredient…" maxlength="80" autocomplete="off" enterkeyhint="done"><button type="button" id="dnIngAdd">+ Add</button></div>`;
+}
+function dnSpots() {
+  const area = Object.fromEntries((C.eat.areas || []).map(a => [a[0], a[1]]));
+  return C.eat.spots.map(p => ({ n: p[0], sub: [area[p[1]], ((C.chips || {})[p[0]] || [])[0]].filter(Boolean).join(' · '), res: !!(C.book || {})[p[0]], kind: p[3] }))
+    .concat((S.suggestions || []).map(x => ({ n: x.name, sub: 'Suggested', res: false })));
+}
+function dnPick() {
+  const q = $('#dnPlace').value.trim().toLowerCase(), all = dnSpots();
+  let list = q ? all.filter(x => x.n.toLowerCase().includes(q)).sort((a, b) => a.n.toLowerCase().indexOf(q) - b.n.toLowerCase().indexOf(q)) : all.filter(x => x.kind !== 'dive');
+  const sel = DN.place && all.find(x => x.n === DN.place);
+  if (sel) list = [sel].concat(list.filter(x => x !== sel));
+  list = list.slice(0, 4);
+  const typed = q && !all.some(x => x.n.toLowerCase() === q) ? `<div data-place="${esc($('#dnPlace').value.trim())}" class="${DN.place === $('#dnPlace').value.trim() ? 'on' : ''}"><span>${esc($('#dnPlace').value.trim())}<small>Somewhere else</small></span></div>` : '';
+  $('#dnPick').innerHTML = list.map(x => `<div data-place="${esc(x.n)}" class="${x.n === DN.place ? 'on' : ''}"><span>${esc(x.n)}<small>${esc(x.sub)}</small></span><em class="${x.res ? 'r' : 'w'}">${x.res ? 'Reserve' : 'Walk-in'}</em></div>`).join('') + typed + `<div data-place="" class="tb${DN.place ? '' : ' on'}">Not sure yet? Save as "Spot TBD"</div>`;
+}
+$('#dnModal').addEventListener('click', e => {
+  const t = e.target.closest('button,[data-place]'); if (!t) return;
+  if (t.dataset.day) { DN.day = +t.dataset.day; dnDraw(); }
+  else if (t.dataset.m) { DN.mode = t.dataset.m; dnDraw(); }
+  else if (t.dataset.cook) { const p = t.dataset.cook; DN.cooks.has(p) ? DN.cooks.delete(p) : DN.cooks.add(p); t.classList.toggle('on'); }
+  else if (t.dataset.h) { DN.how = t.dataset.h; dnDraw(); }
+  else if (t.dataset.t) { DN.time = DN.time === t.dataset.t ? '' : t.dataset.t; dnDraw(); }
+  else if (t.dataset.place !== undefined) { DN.place = t.dataset.place; if (DN.place) $('#dnPlace').value = DN.place; else $('#dnPlace').value = ''; DN.how = (C.book || {})[DN.place] ? 'res' : 'walk'; dnDraw(); }
+  else if (t.dataset.ingdel) { const id = t.dataset.ingdel; send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }); dnIng(); }
+  else if (t.id === 'dnIngAdd') dnAddIng();
+});
+$('#dnModal').addEventListener('keydown', e => { if (e.target.id === 'dnIngIn' && e.key === 'Enter') { e.preventDefault(); dnAddIng(); } });
+function dnAddIng() {
+  const name = ($('#dnIngIn').value || '').trim(); if (!name) return;
+  const meal = DN.day;
+  send({ action: 'addItem', name, who: who(), meal }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false, meal }); });
+  dnIng(); $('#dnIngIn').focus();
+}
+$('#dnPlace').addEventListener('input', () => { if ($('#dnPlace').value.trim() !== DN.place) DN.place = ''; dnPick(); $('#dnHowWrap').hidden = !DN.place; });
+$('#dnCancel').onclick = () => $('#dnModal').classList.remove('on');
+$('#dnClear').onclick = () => { const day = DN.day; $('#dnModal').classList.remove('on'); send({ action: 'saveDinner', day, mode: '' }, () => { S.dinners = (S.dinners || []).filter(x => +x.day !== day); }); };
+$('#dnForm').onsubmit = ev => {
+  ev.preventDefault();
+  const day = DN.day, by = who();
+  const drop = () => { S.dinners = (S.dinners || []).filter(x => +x.day !== day); };
+  if (DN.mode === 'out' && DN.place && DN.how === 'res') {
+    const time = $('#dnRTime').value.trim(); if (!time) { $('#dnRTime').focus(); return; }
+    const r = { place: DN.place, day: String(day), time, party: '', under: $('#dnUnder').value.trim(), note: $('#dnNote').value.trim(), by };
+    $('#dnModal').classList.remove('on');
+    if (dinnerOf(day)) send({ action: 'saveDinner', day, mode: '' }, drop);
+    send(Object.assign({ action: 'addRes' }, r), () => { S.reservations = (S.reservations || []).concat([Object.assign({ id: 'tmp' + Date.now() }, r)]); });
+    toast('Reservation added'); return;
+  }
+  const D = DN.mode === 'home'
+    ? { day, mode: 'home', place: '', how: '', time: '', dish: $('#dnDish').value.trim(), cooks: [...DN.cooks].join(', '), by }
+    : { day, mode: 'out', place: DN.place, how: DN.place ? 'walk' : '', time: DN.place ? DN.time : '', dish: '', cooks: '', by };
+  $('#dnModal').classList.remove('on');
+  send(Object.assign({ action: 'saveDinner' }, D), () => { drop(); S.dinners.push(D); });
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-addwk]'); if (!b) return; const free = dnNights().find(n => !dinnerOf(n) && !(S.reservations || []).some(r => +r.day === n && !/park/i.test(r.place || ''))) || 6; openDinner(free, { place: b.dataset.addwk, pickDay: true }); });
+
 function render() { renderHome(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); }
 function route() {
   const v = (location.hash || '#home').slice(1);
