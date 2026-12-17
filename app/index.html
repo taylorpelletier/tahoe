@@ -453,6 +453,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .tg.bk{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1px #f6a877}.tg.wlk{background:#16343a;color:#9fd6df;box-shadow:inset 0 0 0 1px #1f4a50}
 .dcl a.h{color:#fff}.dcl a.h time{font-weight:600}
 .dcl a.need,.dcl a.need .wi,.dcl a.need time{color:var(--sun)}
+.dcl a.hp{color:#ffc39c}.dcl a.hp .wi,.dcl a.hp time{color:#f6a877}
 .dcl a.tbd{color:#ffc39c;font-weight:500}.dcl a.tbd .wi,.dcl a.tbd time{color:#f6a877}.dcl a.tbd time{font-weight:600}
 .dseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#13232e;box-shadow:inset 0 0 0 1px #27465a;margin:12px 0 4px}
 .dseg button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:0;border-radius:10px;background:none;font:600 14px 'Work Sans',sans-serif;color:#9db4bf;cursor:pointer}
@@ -1487,7 +1488,7 @@ function renderWeek() {
     dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     const D = dinnerOf(d), dt = ` data-dn="${d}"`;
     if (!dn.length && d >= 6 && d <= 12) {
-      if (D && D.mode === 'home') plans += cooksOf(D).length ? row('h', HOUSE, D.dish ? D.dish + ' at the house' : 'At the house', '#', dt, cookLine(D)) : row('need', HOUSE, D.dish ? D.dish + ' at the house' : 'At the house', '#', dt, 'Cook needed');
+      if (D && D.mode === 'home') plans += cooksOf(D).length ? row('h', HOUSE, D.dish ? D.dish + ' at the house' : 'At the house', '#', dt, cookLine(D)) : row('hp', HOUSE, D.dish ? D.dish + ' at the house' : 'At the house', '#', dt, 'Cook needed');
       else if (D && D.mode === 'out' && D.place) plans += row('r', FORK, short(D.place), '#', dt, D.time ? '~' + D.time : '', '<i class="tg wlk">Walk-in</i>');
       else if (D && D.mode === 'out') plans += row('tbd', FORK, 'Going out', '#', dt, 'Spot TBD');
       else plans += row('m', FORK, 'Dinner TBD', '#', dt);
