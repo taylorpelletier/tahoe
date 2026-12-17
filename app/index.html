@@ -399,6 +399,11 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dcl a.m{color:#9db4bf;font-weight:500}
 .dcl a.r{color:#ffc39c}.dcl a.r .wi,.dcl a.r time{color:#f6a877}
 /* Dinners: house nights, walk-ins, spot TBD */
+.dpick{position:relative;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.dpick h6{position:sticky;top:0;z-index:1;margin:0;padding:8px 12px 6px;background:#16293a;font:700 10.5px 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fd6df;border-top:1px solid #27465a}
+.dpick .dth{flex:none;width:38px;height:38px;border-radius:9px;background:#1b3140 center/cover;box-shadow:inset 0 0 0 1px #27465a}
+.dpick>div.on:before{display:none}.dpick>div.on .dth{box-shadow:0 0 0 2px #6cb6d1}
+
 .tstrip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px;-webkit-mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent)}
 .tstrip::-webkit-scrollbar{display:none}
 .tstrip button{flex:none;font:600 13px 'Work Sans',sans-serif;padding:8px 12px;border:0;border-radius:99px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;color:#fff;cursor:pointer}
@@ -622,7 +627,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
     <label>Ingredients <span class="op">(goes on the grocery list)</span></label><div class="dbox" id="dnIng"></div>
   </div>
   <div id="dnOut">
-    <label for="dnPlace">Where?</label><input id="dnPlace" placeholder="Search the Eat list or type any name" maxlength="60" autocomplete="off">
+    <label for="dnPlace">Where?</label><input id="dnPlace" placeholder="Search, or scroll the list below" maxlength="60" autocomplete="off">
     <div class="dbox dpick" id="dnPick" style="margin-top:6px"></div>
     <div id="dnHowWrap"><label>Getting in</label><div class="dseg" id="dnHow" style="margin-top:0"></div>
     <label id="dnTLabel">Around</label><div class="tstrip" id="dnTimes"></div>
@@ -1481,17 +1486,30 @@ function dnIng() {
 }
 function dnSpots() {
   const area = Object.fromEntries((C.eat.areas || []).map(a => [a[0], a[1]]));
-  return C.eat.spots.map(p => ({ n: p[0], sub: [area[p[1]], ((C.chips || {})[p[0]] || [])[0]].filter(Boolean).join(' · '), res: !!(C.book || {})[p[0]], kind: p[3] }))
-    .concat((S.suggestions || []).map(x => ({ n: x.name, sub: 'Suggested', res: false })));
+  return C.eat.spots.map(p => ({ n: p[0], sub: [p[3], ((C.chips || {})[p[0]] || [])[0]].filter(Boolean).join(' · '), area: area[p[1]], res: !!(C.book || {})[p[0]], img: picOf(p[5], p[6]), crop: p[9] || '' }))
+    .concat((S.suggestions || []).map(x => ({ n: x.name, sub: x.by ? 'Suggested by ' + x.by : 'Suggested', res: false, img: picOf(x.site, ''), sug: 1 })));
 }
 function dnPick() {
-  const q = $('#dnPlace').value.trim().toLowerCase(), all = dnSpots();
-  let list = q ? all.filter(x => x.n.toLowerCase().includes(q)).sort((a, b) => a.n.toLowerCase().indexOf(q) - b.n.toLowerCase().indexOf(q)) : all.filter(x => x.kind !== 'dive');
-  const sel = DN.place && all.find(x => x.n === DN.place);
-  if (sel) list = [sel].concat(list.filter(x => x !== sel));
-  list = list.slice(0, 4);
-  const typed = q && !all.some(x => x.n.toLowerCase() === q) ? `<div data-place="${esc($('#dnPlace').value.trim())}" class="${DN.place === $('#dnPlace').value.trim() ? 'on' : ''}"><span>${esc($('#dnPlace').value.trim())}<small>Somewhere else</small></span></div>` : '';
-  $('#dnPick').innerHTML = list.map(x => `<div data-place="${esc(x.n)}" class="${x.n === DN.place ? 'on' : ''}"><span>${esc(x.n)}<small>${esc(x.sub)}</small></span><em class="${x.res ? 'r' : 'w'}">${x.res ? 'Reserve' : 'Walk-in'}</em></div>`).join('') + typed + `<div data-place="" class="tb${DN.place ? '' : ' on'}">Not sure yet? Save as "Spot TBD"</div>`;
+  const raw = $('#dnPlace').value.trim(), q = raw === DN.place ? '' : raw.toLowerCase(), all = dnSpots(), by = Object.fromEntries(all.map(x => [x.n, x]));
+  const item = x => `<div data-place="${esc(x.n)}" class="${x.n === DN.place ? 'on' : ''}"><i class="dth"${x.img ? ` style="background-image:url('${esc(x.img)}');background-position:${esc(x.crop || '50%')} 50%"` : ''}></i><span>${esc(x.n)}<small>${esc(x.sub)}</small></span><em class="${x.res ? 'r' : 'w'}">${x.res ? 'Reserve' : 'Walk-in'}</em></div>`;
+  let html = '';
+  if (q) {
+    const hits = all.filter(x => x.n.toLowerCase().includes(q)).sort((a, b) => a.n.toLowerCase().indexOf(q) - b.n.toLowerCase().indexOf(q));
+    html = hits.map(item).join('');
+    if (!all.some(x => x.n.toLowerCase() === q)) html += `<div data-place="${esc(raw)}" class="${DN.place === raw ? 'on' : ''}"><i class="dth"></i><span>${esc(raw)}<small>Somewhere else</small></span></div>`;
+  } else {
+    const seen = new Set();
+    C.moments.forEach(m => m[3].forEach(sec => {
+      const names = sec[2].filter(n => by[n] && !seen.has(n)); if (!names.length) return;
+      names.forEach(n => seen.add(n));
+      html += `<h6>${esc(m[1])} · ${esc(sec[0])}</h6>` + names.map(n => item(by[n])).join('');
+    }));
+    const sug = all.filter(x => x.sug && !seen.has(x.n)); if (sug.length) html += '<h6>Suggested by the crew</h6>' + sug.map(item).join('');
+    const rest = all.filter(x => !x.sug && !seen.has(x.n)); if (rest.length) html += '<h6>More spots</h6>' + rest.map(item).join('');
+  }
+  $('#dnPick').innerHTML = `<div data-place="" class="tb${DN.place ? '' : ' on'}">Not sure yet? Save as "Spot TBD"</div>` + html;
+  const on = $('#dnPick').querySelector('[data-place].on:not(.tb)');
+  if (on && !q) requestAnimationFrame(() => { $('#dnPick').scrollTop = on.offsetTop - 40; });
 }
 $('#dnModal').addEventListener('click', e => {
   const t = e.target.closest('button,[data-place]'); if (!t) return;
