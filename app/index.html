@@ -408,6 +408,8 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dcl a.bd{color:#ffc39c;font-weight:700}.dcl a.bd .wi,.dcl a.bd time{color:#f6a877}
 .bdpill{align-self:center;display:inline-flex;align-items:center;gap:5px;font:700 10px 'Work Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#13232e;background:#f6a877;border-radius:99px;padding:3px 8px 3px 6px}
 .bdpill svg{width:13px;height:13px;fill:none;stroke:#13232e;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.slot1{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 9px;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.05em;color:#fff;border-bottom:2px solid var(--sun);margin-bottom:-1px}.slot1 small{font:600 11px 'Work Sans',sans-serif;color:#9fd6df;letter-spacing:0}
+#dnSlot:has(.slot1){display:block}
 /* Booked tab · ticket stubs */
 #places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 .tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
@@ -424,7 +426,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dnbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -20px;padding:0 20px 14px;border-top:1px solid #27465a}
 .dnbody>.dseg:first-child{margin-top:12px}
 .dnfoot{flex:none;padding:12px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid #27465a}
-#dnModal .pkrm{display:block;margin:14px auto 0}
+#dnModal .pkrm:not([hidden]){display:block;margin:14px auto 0}
 .dcho>div{cursor:default}.dchg{margin-left:auto;flex:none;border:0;background:none;color:var(--sun);font:700 13px 'Work Sans',sans-serif;padding:6px 2px;cursor:pointer}
 
 .slot{display:grid;grid-template-columns:1fr 1fr;margin:-4px 0 12px;border-bottom:1px solid #27465a}
@@ -1476,7 +1478,7 @@ function renderWeek() {
     if (d >= 7 && d <= 12) items += row('', SKIS, 'Palisades', '#mountain');
     if (d === 7) items += parked >= needPark.length ? row('ok', PK, 'Parking set', '#crew') : row('o', PK, 'Parking ' + parked + ' of ' + needPark.length, '#crew');
     const cel = (C.celebrations || []).find(x => x[0] === d);
-    if (cel) plans += row('bd', CAKE, cel[2], '#eat', '', cel[3] || '');
+    if (cel) { const B = dinnerOf(d, 'drinks'); plans += row('bd', CAKE, cel[2] + (B && B.place ? ' · ' + short(B.place).replace(/\s*\(.*\)$/, '') : ''), '#', ` data-dn="${d}" data-slot="drinks"`, B && B.place ? (B.time ? '~' + B.time : '') : B && B.time ? '~' + B.time : (cel[3] || '')); }
     const ap = res.filter(r => +r.day === d && resSlot(r) === 'apres'), A = dinnerOf(d, 'apres'), at = ` data-dn="${d}" data-slot="apres"`;
     ap.forEach(r => { plans += row('ap', GLASS, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     if (!ap.length && A) plans += A.place ? row('ap', GLASS, short(A.place), '#', at, A.time ? '~' + A.time : '', '<i class="tg wlk">Après</i>') : row('tbd', GLASS, 'Après', '#', at, 'Spot TBD');
@@ -1507,7 +1509,7 @@ function cookLine(D) { const c = cooksOf(D); return c.length < 2 ? c.join('') : 
 const DN_ICO = p => '<svg class="wi" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
 const DN_HOUSE = DN_ICO('<path d="M4 11l8-6.5 8 6.5v8.5H4z"/>');
 const DN_FORK = DN_ICO('<path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/><path d="M17 3c-2 2-2 6 0 8z" fill="currentColor"/>');
-const DN_TIMES = (() => { const t = []; for (let m = 14 * 60; m <= 22 * 60; m += 30) { const h = Math.floor(m / 60) % 12 || 12, half = m % 60; t.push([h + ':' + (half ? '30' : '00') + ' PM', half ? h + ':30' : h + ' PM']); } return t; })();
+const DN_TIMES = (() => { const t = []; for (let m = 14 * 60; m <= 23 * 60; m += 30) { const h = Math.floor(m / 60) % 12 || 12, half = m % 60; t.push([h + ':' + (half ? '30' : '00') + ' PM', half ? h + ':30' : h + ' PM']); } return t; })();
 const inMoment = (k, n) => (C.moments.find(m => m[0] === k) || [0, 0, 0, []])[3].some(sec => sec[2].includes(n));
 const dnApres = n => inMoment('apres', n) && !inMoment('dinner', n) && !inMoment('big', n);
 let DN = null; // sheet state: { day, mode, cooks:Set, place, how, time, pickDay }
@@ -1517,7 +1519,7 @@ function openDinner(day, preset) {
   needName(() => {
     const slot = preset.slot || (preset.place && dnApres(preset.place) ? 'apres' : 'dinner');
     const D = dinnerOf(day, slot);
-    DN = { day, slot, mode: preset.place || slot === 'apres' ? 'out' : D ? D.mode : 'home', cooks: new Set(cooksOf(D)), place: preset.place || (D && D.place) || '', how: 'walk', time: (!preset.place && D && D.time) || '' };
+    DN = { day, slot, mode: preset.place || slot !== 'dinner' ? 'out' : D ? D.mode : 'home', cooks: new Set(cooksOf(D)), place: preset.place || (D && D.place) || '', how: 'walk', time: (!preset.place && D && D.time) || '' };
     DN.browse = !DN.place;
     if (preset.place && (C.book || {})[preset.place]) DN.how = 'res';
     $('#dnDish').value = (D && D.dish) || '';
@@ -1529,10 +1531,13 @@ function openDinner(day, preset) {
 }
 function dnDraw() {
   const d = DN.day;
-  if (DN.slot === 'apres') DN.mode = 'out';
-  $('#dnSlot').innerHTML = `<button type="button" data-slot="apres" class="${DN.slot === 'apres' ? 'on' : ''}">Après<small>4–6 PM</small></button><button type="button" data-slot="dinner" class="${DN.slot === 'dinner' ? 'on' : ''}">Dinner<small>6 PM on</small></button>`;
-  $('#dnMode').style.display = DN.slot === 'apres' ? 'none' : '';
-  $('#dnClear').hidden = !dinnerOf(d, DN.slot); $('#dnClear').textContent = DN.slot === 'apres' ? 'Clear après' : 'Clear dinner';
+  if (DN.slot !== 'dinner') DN.mode = 'out';
+  const cel = (C.celebrations || []).find(x => x[0] === d);
+  $('#dnSlot').innerHTML = DN.slot === 'drinks' ? `<div class="slot1">${esc(cel ? cel[2] : 'Drinks')}<small>${esc(cel ? cel[1] + ' · ' : '')}${DOW(d)} 3/${d}</small></div>` : `<button type="button" data-slot="apres" class="${DN.slot === 'apres' ? 'on' : ''}">Après<small>4–6 PM</small></button><button type="button" data-slot="dinner" class="${DN.slot === 'dinner' ? 'on' : ''}">Dinner<small>6 PM on</small></button>`;
+  $('#dnMode').style.display = DN.slot !== 'dinner' ? 'none' : '';
+  $('#dnDays').style.display = DN.slot === 'drinks' ? 'none' : '';
+  if (DN.slot === 'drinks') DN.how = 'walk';
+  $('#dnClear').hidden = !dinnerOf(d, DN.slot); $('#dnClear').textContent = DN.slot === 'apres' ? 'Clear après' : DN.slot === 'drinks' ? 'Clear the spot' : 'Clear dinner';
   requestAnimationFrame(() => { const w = $('#dnDays'), b = w.querySelector('.on'); if (b && (b.offsetLeft < w.scrollLeft || b.offsetLeft + b.offsetWidth > w.scrollLeft + w.clientWidth)) w.scrollLeft = b.offsetLeft - w.offsetLeft - 24; });
   $('#dnDays').innerHTML = dnNights().map(n => { const busy = slotBusy(n, DN.slot); return `<button type="button" data-day="${n}" class="${n === d ? 'on' : ''}">${DOW(n)} 3/${n}${busy ? '<i class="bz"></i>' : ''}</button>`; }).join('');
   $('#dnMode').innerHTML = `<button type="button" data-m="home" class="${DN.mode === 'home' ? 'on' : ''}">${DN_HOUSE}At the house</button><button type="button" data-m="out" class="${DN.mode === 'out' ? 'on' : ''}">${DN_FORK}Going out</button>`;
@@ -1540,6 +1545,7 @@ function dnDraw() {
   $('#dnCooks').innerHTML = C.crew.map(p => `<button type="button" data-cook="${esc(p)}" class="${DN.cooks.has(p) ? 'on' : ''}">${esc(p)}</button>`).join('');
   dnIng(); dnPick();
   $('#dnHowWrap').hidden = !DN.place;
+  $('#dnHow').style.display = DN.slot === 'drinks' ? 'none' : ''; $('#dnHow').previousElementSibling.style.display = DN.slot === 'drinks' ? 'none' : '';
   $('#dnHow').innerHTML = `<button type="button" data-h="walk" class="${DN.how === 'walk' ? 'on' : ''}">Walk-in</button><button type="button" data-h="res" class="${DN.how === 'res' ? 'on' : ''}">Reservation</button>`;
   $('#dnRes').hidden = DN.how !== 'res'; $('#dnTLabel').textContent = DN.how === 'res' ? 'Time' : 'Around';
 }
@@ -1554,7 +1560,7 @@ function dnTimeStrip() {
   const norm = t => String(t || '').replace(/^(\d{1,2})\s*([ap]m)$/i, '$1:00 $2').toUpperCase();
   const sel = norm(DN.time);
   w.innerHTML = DN_TIMES.map(([v, l]) => `<button type="button" data-t="${v}" class="${v === sel ? 'on' : ''}${l.includes(':') ? ' hf' : ''}">${l}</button>`).join('');
-  const anchor = sel && DN_TIMES.some(t => t[0] === sel) ? sel : DN.slot === 'apres' ? '4:00 PM' : '7:00 PM';
+  const anchor = sel && DN_TIMES.some(t => t[0] === sel) ? sel : DN.slot === 'apres' ? '4:00 PM' : DN.slot === 'drinks' ? '8:00 PM' : '7:00 PM';
   requestAnimationFrame(() => { const b = w.querySelector(`[data-t="${anchor}"]`); const prev = b && b.previousElementSibling; if (b) w.scrollLeft = (prev || b).offsetLeft - w.offsetLeft - 4; });
 }
 function dnIng() {
@@ -1584,7 +1590,7 @@ function dnPick() {
     if (!all.some(x => x.n.toLowerCase() === q)) html += `<div data-place="${esc(raw)}" class="${DN.place === raw ? 'on' : ''}"><i class="dth"></i><span>${esc(raw)}<small>Somewhere else</small></span></div>`;
   } else {
     const seen = new Set();
-    const order = DN.slot === 'apres' ? ['apres', 'dinner', 'big'] : ['dinner', 'big', 'apres'];
+    const order = DN.slot === 'apres' ? ['apres', 'dinner', 'big'] : DN.slot === 'drinks' ? ['big', 'apres', 'dinner'] : ['dinner', 'big', 'apres'];
     order.map(k => C.moments.find(m => m[0] === k)).filter(Boolean).forEach(m => m[3].forEach(sec => {
       const names = sec[2].filter(n => by[n] && !seen.has(n)); if (!names.length) return;
       names.forEach(n => seen.add(n));
