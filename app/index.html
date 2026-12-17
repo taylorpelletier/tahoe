@@ -399,6 +399,12 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dcl a.m{color:#9db4bf;font-weight:500}
 .dcl a.r{color:#ffc39c}.dcl a.r .wi,.dcl a.r time{color:#f6a877}
 /* Dinners: house nights, walk-ins, spot TBD */
+.slot{display:grid;grid-template-columns:1fr 1fr;margin:-4px 0 12px;border-bottom:1px solid #27465a}
+.slot button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 9px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.05em;color:#7f9aa8;cursor:pointer}
+.slot button small{font:600 11px 'Work Sans',sans-serif;color:#5f7d8c}
+.slot button.on{color:#fff;border-bottom-color:var(--sun)}.slot button.on small{color:#9fd6df}
+.dcl a.ap{color:#fff}.dcl a.ap .wi{color:#6cb6d1}.dcl a.ap time{color:#9fd6df}
+
 .dpick{position:relative;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .dpick h6{position:sticky;top:0;z-index:1;margin:0;padding:8px 12px 6px;background:#16293a;font:700 10.5px 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fd6df;border-top:1px solid #27465a}
 .dpick .dth{flex:none;width:38px;height:38px;border-radius:9px;background:#1b3140 center/cover;box-shadow:inset 0 0 0 1px #27465a}
@@ -619,6 +625,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 </form></div>
 
 <div class="modal" id="dnModal"><form class="sheet" id="dnForm">
+  <div class="slot" id="dnSlot"></div>
   <div class="dchips" id="dnDays"></div>
   <div class="dseg" id="dnMode"></div>
   <div id="dnHome">
@@ -1405,6 +1412,7 @@ function renderWeek() {
   const FORK = W('<path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/><path d="M17 3c-2 2-2 6 0 8z" fill="currentColor"/>');
   const TIX = W('<path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/>');
   const PK = '<span class="wp">P</span>';
+  const GLASS = W('<path d="M6 4h9v15a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 19z"/><path d="M15 8h2.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 8v8M12 8v8"/>');
   const chip = (c, ico, t, go, extra) => `<a class="it ${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span></a>`;
   const res = (S.reservations || []).filter(r => !/park/i.test(r.place || ''));
   const evs = (S.events || []);
@@ -1419,8 +1427,11 @@ function renderWeek() {
     if (d === 6) items += row('', PLANE, 'Land RNO · SFO', '#crew') + row('', HOUSE, 'Check in', '#house', '', C.checkIn || '4:00 PM');
     if (d >= 7 && d <= 12) items += row('', SKIS, 'Palisades', '#mountain');
     if (d === 7) items += parked >= needPark.length ? row('ok', PK, 'Parking set', '#crew') : row('o', PK, 'Parking ' + parked + ' of ' + needPark.length, '#crew');
+    const ap = res.filter(r => +r.day === d && resSlot(r) === 'apres'), A = dinnerOf(d, 'apres'), at = ` data-dn="${d}" data-slot="apres"`;
+    ap.forEach(r => { plans += row('ap', GLASS, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
+    if (!ap.length && A) plans += A.place ? row('ap', GLASS, short(A.place), '#', at, A.time ? '~' + A.time : '', '<i class="tg wlk">Après</i>') : row('tbd', GLASS, 'Après', '#', at, 'Spot TBD');
     evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', TIX, e.title, '#events', '', e.time && !/-|–/.test(e.time) ? e.time : ''); });
-    const dn = res.filter(r => +r.day === d);
+    const dn = res.filter(r => +r.day === d && resSlot(r) === 'dinner');
     dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     const D = dinnerOf(d), dt = ` data-dn="${d}"`;
     if (!dn.length && d >= 6 && d <= 12) {
@@ -1434,25 +1445,30 @@ function renderWeek() {
     return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><span class="wd">${wd}</span><small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl"><div class="dg">${items}</div>${plans ? `<div class="dg">${plans}</div>` : ''}</div></div>`;
   }).join('');
   el.querySelectorAll('[data-wres]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
-  el.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDinner(+a.dataset.dn); }));
+  el.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDinner(+a.dataset.dn, a.dataset.slot ? { slot: a.dataset.slot } : null); }));
 }
 
 /* ---- Dinners: house nights (cooks + ingredients), walk-ins, spot TBD. Reservations still live in S.reservations ---- */
-function dinnerOf(d) { return (S.dinners || []).find(x => +x.day === +d) || null; }
+function dinnerOf(d, slot) { slot = slot || 'dinner'; return (S.dinners || []).find(x => +x.day === +d && (x.slot || 'dinner') === slot) || null; }
+function resSlot(r) { return mins(r.time) < 17 * 60 + 30 ? 'apres' : 'dinner'; }
+function slotBusy(n, slot) { return !!dinnerOf(n, slot) || (S.reservations || []).some(r => +r.day === n && !/park/i.test(r.place || '') && resSlot(r) === slot); }
 function cooksOf(D) { return String((D && D.cooks) || '').split(',').map(x => x.trim()).filter(Boolean); }
 function cookLine(D) { const c = cooksOf(D); return c.length < 2 ? c.join('') : c.slice(0, -1).join(', ') + ' & ' + c[c.length - 1]; }
 const DN_ICO = p => '<svg class="wi" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
 const DN_HOUSE = DN_ICO('<path d="M4 11l8-6.5 8 6.5v8.5H4z"/>');
 const DN_FORK = DN_ICO('<path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/><path d="M17 3c-2 2-2 6 0 8z" fill="currentColor"/>');
 const DN_TIMES = (() => { const t = []; for (let m = 14 * 60; m <= 22 * 60; m += 30) { const h = Math.floor(m / 60) % 12 || 12, half = m % 60; t.push([h + ':' + (half ? '30' : '00') + ' PM', half ? h + ':30' : h + ' PM']); } return t; })();
-const dnApres = n => (C.moments.find(m => m[0] === 'apres') || [0, 0, 0, []])[3].some(sec => sec[2].includes(n));
+const inMoment = (k, n) => (C.moments.find(m => m[0] === k) || [0, 0, 0, []])[3].some(sec => sec[2].includes(n));
+const dnApres = n => inMoment('apres', n) && !inMoment('dinner', n) && !inMoment('big', n);
 let DN = null; // sheet state: { day, mode, cooks:Set, place, how, time, pickDay }
 const dnNights = () => [6, 7, 8, 9, 10, 11, 12];
 function openDinner(day, preset) {
+  preset = preset || {};
   needName(() => {
-    const D = dinnerOf(day);
-    DN = { day, pickDay: !!(preset && preset.pickDay), mode: preset ? 'out' : D ? D.mode : 'home', cooks: new Set(cooksOf(D)), place: preset ? preset.place : (D && D.place) || '', how: 'walk', time: (D && D.time) || '' };
-    if (preset && (C.book || {})[preset.place]) DN.how = 'res';
+    const slot = preset.slot || (preset.place && dnApres(preset.place) ? 'apres' : 'dinner');
+    const D = dinnerOf(day, slot);
+    DN = { day, slot, mode: preset.place || slot === 'apres' ? 'out' : D ? D.mode : 'home', cooks: new Set(cooksOf(D)), place: preset.place || (D && D.place) || '', how: 'walk', time: (!preset.place && D && D.time) || '' };
+    if (preset.place && (C.book || {})[preset.place]) DN.how = 'res';
     $('#dnDish').value = (D && D.dish) || '';
     $('#dnPlace').value = DN.place;
     $('#dnNote').value = ''; $('#dnUnder').value = who();
@@ -1462,8 +1478,11 @@ function openDinner(day, preset) {
 }
 function dnDraw() {
   const d = DN.day;
-  $('#dnClear').hidden = !dinnerOf(d);
-  $('#dnDays').innerHTML = dnNights().map(n => { const busy = dinnerOf(n) || (S.reservations || []).some(r => +r.day === n && !/park/i.test(r.place || '')); return `<button type="button" data-day="${n}" class="${n === d ? 'on' : ''}">${DOW(n)} 3/${n}${busy ? '<i class="bz"></i>' : ''}</button>`; }).join('');
+  if (DN.slot === 'apres') DN.mode = 'out';
+  $('#dnSlot').innerHTML = `<button type="button" data-slot="apres" class="${DN.slot === 'apres' ? 'on' : ''}">Après<small>4–6 PM</small></button><button type="button" data-slot="dinner" class="${DN.slot === 'dinner' ? 'on' : ''}">Dinner<small>6 PM on</small></button>`;
+  $('#dnMode').style.display = DN.slot === 'apres' ? 'none' : '';
+  $('#dnClear').hidden = !dinnerOf(d, DN.slot); $('#dnClear').textContent = DN.slot === 'apres' ? 'Clear après' : 'Clear dinner';
+  $('#dnDays').innerHTML = dnNights().map(n => { const busy = slotBusy(n, DN.slot); return `<button type="button" data-day="${n}" class="${n === d ? 'on' : ''}">${DOW(n)} 3/${n}${busy ? '<i class="bz"></i>' : ''}</button>`; }).join('');
   $('#dnMode').innerHTML = `<button type="button" data-m="home" class="${DN.mode === 'home' ? 'on' : ''}">${DN_HOUSE}At the house</button><button type="button" data-m="out" class="${DN.mode === 'out' ? 'on' : ''}">${DN_FORK}Going out</button>`;
   $('#dnHome').hidden = DN.mode !== 'home'; $('#dnOut').hidden = DN.mode !== 'out';
   $('#dnCooks').innerHTML = C.crew.map(p => `<button type="button" data-cook="${esc(p)}" class="${DN.cooks.has(p) ? 'on' : ''}">${esc(p)}</button>`).join('');
@@ -1477,7 +1496,7 @@ function dnTimeStrip() {
   const norm = t => String(t || '').replace(/^(\d{1,2})\s*([ap]m)$/i, '$1:00 $2').toUpperCase();
   const sel = norm(DN.time);
   w.innerHTML = DN_TIMES.map(([v, l]) => `<button type="button" data-t="${v}" class="${v === sel ? 'on' : ''}${l.includes(':') ? ' hf' : ''}">${l}</button>`).join('');
-  const anchor = sel && DN_TIMES.some(t => t[0] === sel) ? sel : dnApres(DN.place) ? '4:00 PM' : '7:00 PM';
+  const anchor = sel && DN_TIMES.some(t => t[0] === sel) ? sel : DN.slot === 'apres' ? '4:00 PM' : '7:00 PM';
   requestAnimationFrame(() => { const b = w.querySelector(`[data-t="${anchor}"]`); const prev = b && b.previousElementSibling; if (b) w.scrollLeft = (prev || b).offsetLeft - w.offsetLeft - 4; });
 }
 function dnIng() {
@@ -1499,7 +1518,8 @@ function dnPick() {
     if (!all.some(x => x.n.toLowerCase() === q)) html += `<div data-place="${esc(raw)}" class="${DN.place === raw ? 'on' : ''}"><i class="dth"></i><span>${esc(raw)}<small>Somewhere else</small></span></div>`;
   } else {
     const seen = new Set();
-    C.moments.forEach(m => m[3].forEach(sec => {
+    const order = DN.slot === 'apres' ? ['apres', 'dinner', 'big'] : ['dinner', 'big', 'apres'];
+    order.map(k => C.moments.find(m => m[0] === k)).filter(Boolean).forEach(m => m[3].forEach(sec => {
       const names = sec[2].filter(n => by[n] && !seen.has(n)); if (!names.length) return;
       names.forEach(n => seen.add(n));
       html += `<h6>${esc(m[1])} · ${esc(sec[0])}</h6>` + names.map(n => item(by[n])).join('');
@@ -1513,7 +1533,8 @@ function dnPick() {
 }
 $('#dnModal').addEventListener('click', e => {
   const t = e.target.closest('button,[data-place]'); if (!t) return;
-  if (t.dataset.day) { DN.day = +t.dataset.day; dnDraw(); }
+  if (t.dataset.slot) { if (DN.slot !== t.dataset.slot) { DN.slot = t.dataset.slot; if (DN.slot === 'dinner' && !DN.place) DN.mode = 'home'; dnDraw(); if (!DN.time) dnTimeStrip(); } }
+  else if (t.dataset.day) { DN.day = +t.dataset.day; dnDraw(); }
   else if (t.dataset.m) { DN.mode = t.dataset.m; dnDraw(); }
   else if (t.dataset.cook) { const p = t.dataset.cook; DN.cooks.has(p) ? DN.cooks.delete(p) : DN.cooks.add(p); t.classList.toggle('on'); }
   else if (t.dataset.h) { DN.how = t.dataset.h; dnDraw(); }
@@ -1531,26 +1552,26 @@ function dnAddIng() {
 }
 $('#dnPlace').addEventListener('input', () => { if ($('#dnPlace').value.trim() !== DN.place) DN.place = ''; dnPick(); $('#dnHowWrap').hidden = !DN.place; });
 $('#dnCancel').onclick = () => $('#dnModal').classList.remove('on');
-$('#dnClear').onclick = () => { const day = DN.day; $('#dnModal').classList.remove('on'); send({ action: 'saveDinner', day, mode: '' }, () => { S.dinners = (S.dinners || []).filter(x => +x.day !== day); }); };
+$('#dnClear').onclick = () => { const day = DN.day, slot = DN.slot; $('#dnModal').classList.remove('on'); send({ action: 'saveDinner', day, slot, mode: '' }, () => { S.dinners = (S.dinners || []).filter(x => !(+x.day === day && (x.slot || 'dinner') === slot)); }); };
 $('#dnForm').onsubmit = ev => {
   ev.preventDefault();
-  const day = DN.day, by = who();
-  const drop = () => { S.dinners = (S.dinners || []).filter(x => +x.day !== day); };
+  const day = DN.day, slot = DN.slot, by = who();
+  const drop = () => { S.dinners = (S.dinners || []).filter(x => !(+x.day === day && (x.slot || 'dinner') === slot)); };
   if (DN.mode === 'out' && DN.place && DN.how === 'res') {
     const time = DN.time; if (!time) { toast('Pick a time'); $('#dnTimes').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     const r = { place: DN.place, day: String(day), time, party: '', under: $('#dnUnder').value.trim(), note: $('#dnNote').value.trim(), by };
     $('#dnModal').classList.remove('on');
-    if (dinnerOf(day)) send({ action: 'saveDinner', day, mode: '' }, drop);
+    if (dinnerOf(day, slot)) send({ action: 'saveDinner', day, slot, mode: '' }, drop);
     send(Object.assign({ action: 'addRes' }, r), () => { S.reservations = (S.reservations || []).concat([Object.assign({ id: 'tmp' + Date.now() }, r)]); });
     toast('Reservation added'); return;
   }
   const D = DN.mode === 'home'
-    ? { day, mode: 'home', place: '', how: '', time: '', dish: $('#dnDish').value.trim(), cooks: [...DN.cooks].join(', '), by }
-    : { day, mode: 'out', place: DN.place, how: DN.place ? 'walk' : '', time: DN.place ? DN.time : '', dish: '', cooks: '', by };
+    ? { day, slot, mode: 'home', place: '', how: '', time: '', dish: $('#dnDish').value.trim(), cooks: [...DN.cooks].join(', '), by }
+    : { day, slot, mode: 'out', place: DN.place, how: DN.place ? 'walk' : '', time: DN.place ? DN.time : '', dish: '', cooks: '', by };
   $('#dnModal').classList.remove('on');
   send(Object.assign({ action: 'saveDinner' }, D), () => { drop(); S.dinners.push(D); });
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-addwk]'); if (!b) return; const free = dnNights().find(n => !dinnerOf(n) && !(S.reservations || []).some(r => +r.day === n && !/park/i.test(r.place || ''))) || 6; openDinner(free, { place: b.dataset.addwk, pickDay: true }); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-addwk]'); if (!b) return; const place = b.dataset.addwk, slot = dnApres(place) ? 'apres' : 'dinner'; const free = dnNights().find(n => !slotBusy(n, slot)) || 6; openDinner(free, { place, slot }); });
 
 function render() { renderHome(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); }
 function route() {
