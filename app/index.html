@@ -1100,7 +1100,7 @@ const SEC_ICO = {
   tix: '<path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/>'
 };
 function sechHead(t, sub) {
-  const k = /crawl|night out/i.test(t) ? 'glass' : /mountain|base/i.test(t) ? 'mtn' : /home|house/i.test(t) ? 'home' : /off-ski/i.test(t) ? 'tix' : /drive|way/i.test(t) ? 'car' : /truckee/i.test(t) ? 'town' : 'pin';
+  const k = /truckee/i.test(t) ? 'town' : /crawl|night out/i.test(t) ? 'glass' : /mountain|base/i.test(t) ? 'mtn' : /home|house/i.test(t) ? 'home' : /off-ski/i.test(t) ? 'tix' : /drive|way/i.test(t) ? 'car' : /truckee/i.test(t) ? 'town' : 'pin';
   return `<div class="sech"><i class="si"><svg viewBox="0 0 24 24" aria-hidden="true">${SEC_ICO[k]}</svg></i><b>${esc(t)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div>`;
 }
 function crow(k, img, crop, kick, name, chips, body, thumb, titleFirst) {
