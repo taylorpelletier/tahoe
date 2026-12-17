@@ -399,6 +399,8 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dcl a.m{color:#9db4bf;font-weight:500}
 .dcl a.r{color:#ffc39c}.dcl a.r .wi,.dcl a.r time{color:#f6a877}
 /* Dinners: house nights, walk-ins, spot TBD */
+.ebtn.wk2{background:#16343a;color:#9fd6df;border-color:transparent;box-shadow:inset 0 0 0 1px #6cb6d1;gap:5px;justify-content:center}
+.ebtns:has(.wk2):not(:has(.book)){flex-wrap:nowrap}.ebtns:has(.wk2):not(:has(.book)) .ebtn{flex:1 1 0;justify-content:center;padding:0 6px;white-space:nowrap;min-width:0}
 .dcl a .tg{font-style:normal;flex:none;margin-left:6px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .tg.bk{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1px #f6a877}.tg.wlk{background:#16343a;color:#9fd6df;box-shadow:inset 0 0 0 1px #1f4a50}
 .dcl a.h{color:#fff}.dcl a.h time{font-weight:600}
@@ -1086,7 +1088,7 @@ function renderEat() {
     const bk = (C.book || {})[n];
     const third = mine.length ? `<span class="ch r">✓ ${DOW(+mine[0].day)} 3/${+mine[0].day}</span>` : bk ? `<span class="ch r">${/^tel:/.test(bk[1]) ? 'Call to book' : 'Reserve'}</span>` : ch[2] ? `<span class="ch">${esc(ch[2])}</span>` : '';
     const chips = (base ? `<span class="ch t">${SKI_ICO}${esc((C.onMountain || {})[n] || 'At the base')}</span>` : ch[0] ? `<span class="ch t">${DRIVE_ICO}${esc(ch[0])}</span>` : '') + (ch[1] ? `<span class="ch">${esc(ch[1])}</span>` : '') + third;
-    const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Directions')}${bookBtn(n)}</div><button type="button" class="wkb" data-addwk="${esc(n)}">+ Add to the week</button>`;
+    const body = `<div class="cxa">${esc(addr)}</div>${mine.map(r => `<div class="resv">Reserved · ${resLine(r)}</div>`).join('')}<div style="font-size:14px;margin-top:6px">${esc(d)}</div>${(tips || []).length ? `<ul class="etips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<div class="ebtns">${site ? btn(site, 'Website', true) : ''}${btn('https://www.google.com/maps/search/?api=1&query=' + q, 'Directions')}${bookBtn(n)}<button type="button" class="ebtn wk2" data-addwk="${esc(n)}" aria-label="Add to the week"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5"/></svg><span>Plan</span></button></div>`;
     return crow(eatTab + ':' + n, img, crop, `${VNAME[v] || v} · ${esc(kind)}`, esc(n), chips, body);
   };
   $('#places').innerHTML = '<div class="clist">' + secs.map(([t, sub, names, base]) => `<div class="sech">${esc(t)}${sub ? ` <span>·</span> ${esc(sub)}` : ''}</div>` + names.map(n => C.eat.spots.find(p => p[0] === n)).filter(Boolean).map(p => row(base, p)).join('')).join('') + '</div>' + renderSugs(eatTab, R, resLine, pic, btn, RANK);
