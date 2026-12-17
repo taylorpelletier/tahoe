@@ -399,6 +399,15 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dcl a.m{color:#9db4bf;font-weight:500}
 .dcl a.r{color:#ffc39c}.dcl a.r .wi,.dcl a.r time{color:#f6a877}
 /* Dinners: house nights, walk-ins, spot TBD */
+.dnsheet{display:flex;flex-direction:column;max-height:calc(100% - 16px);overflow:hidden;padding-bottom:0}
+.dnhead{flex:none}.dnhead #dnDays{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 4px;padding:2px 20px 10px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent)}
+.dnhead #dnDays::-webkit-scrollbar{display:none}.dnhead #dnDays button{flex:none}
+.dnbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -20px;padding:0 20px 14px;border-top:1px solid #27465a}
+.dnbody>.dseg:first-child{margin-top:12px}
+.dnfoot{flex:none;padding:12px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid #27465a}
+#dnModal .pkrm{display:block;margin:14px auto 0}
+.dcho>div{cursor:default}.dchg{margin-left:auto;flex:none;border:0;background:none;color:var(--sun);font:700 13px 'Work Sans',sans-serif;padding:6px 2px;cursor:pointer}
+
 .slot{display:grid;grid-template-columns:1fr 1fr;margin:-4px 0 12px;border-bottom:1px solid #27465a}
 .slot button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 9px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.05em;color:#7f9aa8;cursor:pointer}
 .slot button small{font:600 11px 'Work Sans',sans-serif;color:#5f7d8c}
@@ -624,9 +633,10 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <div id="pkDone" hidden style="margin-top:14px"><button type="button" class="btn" style="width:100%;background:#eef2f3;color:var(--ink)" id="pkClose">Close</button></div>
 </form></div>
 
-<div class="modal" id="dnModal"><form class="sheet" id="dnForm">
-  <div class="slot" id="dnSlot"></div>
-  <div class="dchips" id="dnDays"></div>
+<div class="modal" id="dnModal"><form class="sheet dnsheet" id="dnForm">
+  <div class="dnhead"><div class="slot" id="dnSlot"></div>
+  <div class="dchips" id="dnDays"></div></div>
+  <div class="dnbody" id="dnBody">
   <div class="dseg" id="dnMode"></div>
   <div id="dnHome">
     <label for="dnDish">What's cooking?</label><input id="dnDish" placeholder="e.g. Tacos" maxlength="80" autocomplete="off">
@@ -634,14 +644,15 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
     <label>Ingredients <span class="op">(goes on the grocery list)</span></label><div class="dbox" id="dnIng"></div>
   </div>
   <div id="dnOut">
-    <label for="dnPlace">Where?</label><input id="dnPlace" placeholder="Search, or scroll the list below" maxlength="60" autocomplete="off">
+    <label for="dnPlace">Where?</label><div id="dnChosen"></div><input id="dnPlace" placeholder="Search, or scroll the list below" maxlength="60" autocomplete="off">
     <div class="dbox dpick" id="dnPick" style="margin-top:6px"></div>
     <div id="dnHowWrap"><label>Getting in</label><div class="dseg" id="dnHow" style="margin-top:0"></div>
     <label id="dnTLabel">Around</label><div class="tstrip" id="dnTimes"></div>
     <div id="dnRes"><div class="two"><div><label for="dnUnder">Under the name</label><input id="dnUnder" maxlength="30"></div><div><label for="dnNote">Note <span class="op">(optional)</span></label><input id="dnNote" placeholder="Confirmation #" maxlength="200"></div></div></div></div>
   </div>
-  <div class="two" style="margin-top:18px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="dnCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
   <button type="button" class="pkrm" id="dnClear" hidden>Clear this night</button>
+  </div>
+  <div class="dnfoot"><div class="two"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="dnCancel">Cancel</button><button type="submit" class="btn or">Save</button></div></div>
 </form></div>
 <div class="modal" id="wifiModal"><form class="sheet" id="wifiForm">
   <h2 class="h2">House Wi-Fi</h2><div class="sub">Everyone sees what you save here.</div>
@@ -1468,12 +1479,13 @@ function openDinner(day, preset) {
     const slot = preset.slot || (preset.place && dnApres(preset.place) ? 'apres' : 'dinner');
     const D = dinnerOf(day, slot);
     DN = { day, slot, mode: preset.place || slot === 'apres' ? 'out' : D ? D.mode : 'home', cooks: new Set(cooksOf(D)), place: preset.place || (D && D.place) || '', how: 'walk', time: (!preset.place && D && D.time) || '' };
+    DN.browse = !DN.place;
     if (preset.place && (C.book || {})[preset.place]) DN.how = 'res';
     $('#dnDish').value = (D && D.dish) || '';
     $('#dnPlace').value = DN.place;
     $('#dnNote').value = ''; $('#dnUnder').value = who();
     dnDraw(); dnTimeStrip();
-    $('#dnModal').classList.add('on');
+    $('#dnModal').classList.add('on'); $('#dnBody').scrollTop = 0; dnFit();
   });
 }
 function dnDraw() {
@@ -1482,6 +1494,7 @@ function dnDraw() {
   $('#dnSlot').innerHTML = `<button type="button" data-slot="apres" class="${DN.slot === 'apres' ? 'on' : ''}">Après<small>4–6 PM</small></button><button type="button" data-slot="dinner" class="${DN.slot === 'dinner' ? 'on' : ''}">Dinner<small>6 PM on</small></button>`;
   $('#dnMode').style.display = DN.slot === 'apres' ? 'none' : '';
   $('#dnClear').hidden = !dinnerOf(d, DN.slot); $('#dnClear').textContent = DN.slot === 'apres' ? 'Clear après' : 'Clear dinner';
+  requestAnimationFrame(() => { const w = $('#dnDays'), b = w.querySelector('.on'); if (b && (b.offsetLeft < w.scrollLeft || b.offsetLeft + b.offsetWidth > w.scrollLeft + w.clientWidth)) w.scrollLeft = b.offsetLeft - w.offsetLeft - 24; });
   $('#dnDays').innerHTML = dnNights().map(n => { const busy = slotBusy(n, DN.slot); return `<button type="button" data-day="${n}" class="${n === d ? 'on' : ''}">${DOW(n)} 3/${n}${busy ? '<i class="bz"></i>' : ''}</button>`; }).join('');
   $('#dnMode').innerHTML = `<button type="button" data-m="home" class="${DN.mode === 'home' ? 'on' : ''}">${DN_HOUSE}At the house</button><button type="button" data-m="out" class="${DN.mode === 'out' ? 'on' : ''}">${DN_FORK}Going out</button>`;
   $('#dnHome').hidden = DN.mode !== 'home'; $('#dnOut').hidden = DN.mode !== 'out';
@@ -1491,6 +1504,12 @@ function dnDraw() {
   $('#dnHow').innerHTML = `<button type="button" data-h="walk" class="${DN.how === 'walk' ? 'on' : ''}">Walk-in</button><button type="button" data-h="res" class="${DN.how === 'res' ? 'on' : ''}">Reservation</button>`;
   $('#dnRes').hidden = DN.how !== 'res'; $('#dnTLabel').textContent = DN.how === 'res' ? 'Time' : 'Around';
 }
+function dnFit() {
+  const v = window.visualViewport, m = $('#dnModal'); if (!m) return;
+  if (v) { m.style.height = v.height + 'px'; m.style.top = v.offsetTop + 'px'; m.style.bottom = 'auto'; }
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', dnFit); visualViewport.addEventListener('scroll', dnFit); }
+document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('#dnBody') && /INPUT/.test(e.target.tagName)) setTimeout(() => e.target.scrollIntoView({ block: 'center' }), 300); });
 function dnTimeStrip() {
   const w = $('#dnTimes'); if (!w) return;
   const norm = t => String(t || '').replace(/^(\d{1,2})\s*([ap]m)$/i, '$1:00 $2').toUpperCase();
@@ -1509,6 +1528,14 @@ function dnSpots() {
     .concat((S.suggestions || []).map(x => ({ n: x.name, sub: x.by ? 'Suggested by ' + x.by : 'Suggested', res: false, img: picOf(x.site, ''), sug: 1 })));
 }
 function dnPick() {
+  const chosen = DN.place && !DN.browse;
+  $('#dnPlace').hidden = chosen; $('#dnPick').hidden = chosen;
+  if (chosen) {
+    const x = dnSpots().find(v => v.n === DN.place) || { n: DN.place, sub: 'Somewhere else', res: false };
+    $('#dnChosen').innerHTML = `<div class="dbox dpick dcho"><div class="on"><i class="dth"${x.img ? ` style="background-image:url('${esc(x.img)}');background-position:${esc(x.crop || '50%')} 50%"` : ''}></i><span>${esc(x.n)}<small>${esc(x.sub)}</small></span><button type="button" class="dchg" data-change="1">Change</button></div></div>`;
+    return;
+  }
+  $('#dnChosen').innerHTML = '';
   const raw = $('#dnPlace').value.trim(), q = raw === DN.place ? '' : raw.toLowerCase(), all = dnSpots(), by = Object.fromEntries(all.map(x => [x.n, x]));
   const item = x => `<div data-place="${esc(x.n)}" class="${x.n === DN.place ? 'on' : ''}"><i class="dth"${x.img ? ` style="background-image:url('${esc(x.img)}');background-position:${esc(x.crop || '50%')} 50%"` : ''}></i><span>${esc(x.n)}<small>${esc(x.sub)}</small></span><em class="${x.res ? 'r' : 'w'}">${x.res ? 'Reserve' : 'Walk-in'}</em></div>`;
   let html = '';
@@ -1539,7 +1566,8 @@ $('#dnModal').addEventListener('click', e => {
   else if (t.dataset.cook) { const p = t.dataset.cook; DN.cooks.has(p) ? DN.cooks.delete(p) : DN.cooks.add(p); t.classList.toggle('on'); }
   else if (t.dataset.h) { DN.how = t.dataset.h; dnDraw(); }
   else if (t.dataset.t) { DN.time = t.classList.contains('on') ? '' : t.dataset.t; $('#dnTimes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === t && !!DN.time)); }
-  else if (t.dataset.place !== undefined) { DN.place = t.dataset.place; if (DN.place) $('#dnPlace').value = DN.place; else $('#dnPlace').value = ''; DN.how = (C.book || {})[DN.place] ? 'res' : 'walk'; dnDraw(); if (!DN.time) dnTimeStrip(); }
+  else if (t.dataset.change) { DN.browse = true; dnPick(); }
+  else if (t.dataset.place !== undefined) { DN.browse = !t.dataset.place; DN.place = t.dataset.place; if (DN.place) $('#dnPlace').value = DN.place; else $('#dnPlace').value = ''; DN.how = (C.book || {})[DN.place] ? 'res' : 'walk'; dnDraw(); if (!DN.time) dnTimeStrip(); }
   else if (t.dataset.ingdel) { const id = t.dataset.ingdel; send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }); dnIng(); }
   else if (t.id === 'dnIngAdd') dnAddIng();
 });
