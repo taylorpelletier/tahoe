@@ -398,6 +398,14 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dcl .dg+.dg a:last-child{padding-bottom:0}
 .dcl a.m{color:#9db4bf;font-weight:500}
 .dcl a.r{color:#ffc39c}.dcl a.r .wi,.dcl a.r time{color:#f6a877}
+/* Booked tab · ticket stubs */
+#places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+.tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
+.tk .st{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#16343a;border-right:2px dashed #27465a;padding:14px 0}
+.tk .st small{font-size:10px;font-weight:700;letter-spacing:.14em;color:#9fd6df}.tk .st b{font-family:'Bebas Neue',sans-serif;font-size:34px;font-weight:400;line-height:.9;color:#fff}.tk .st em{font-style:normal;font-family:'Bebas Neue',sans-serif;font-size:17px;color:#f6a877;margin-top:4px}
+.tk .bd{flex:1;min-width:0;padding:12px 14px 8px}.tk .bd>small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:#9fd6df;text-transform:uppercase}.tk .bd>b{display:block;font-family:'Bebas Neue',sans-serif;font-size:22px;font-weight:400;letter-spacing:.03em;line-height:1.05;color:#fff;margin-top:3px}.tk .bd>i{display:block;font-style:normal;font-size:12.5px;color:#9db4bf;margin-top:3px}
+.tk .ebtns{margin-top:10px}
+.tkf{display:flex;align-items:center;margin-top:4px;font-size:11px;color:#7f9aa8}.tkf button{margin-left:auto;min-height:32px;border:0;background:none;color:#7f9aa8;font:500 11px 'Work Sans',sans-serif;text-decoration:underline;cursor:pointer}
 /* Dinners: house nights, walk-ins, spot TBD */
 .dcl .wsk{width:18px;height:18px;margin:-2px -1px}
 .dnsheet{display:flex;flex-direction:column;max-height:calc(100% - 16px);overflow:hidden;padding-bottom:0}
@@ -1086,7 +1094,7 @@ function renderEat() {
   $('#eatTabs').innerHTML = areas.map(([k, l]) => `<button class="pill${k === eatTab ? ' on' : ''}" data-t="${k}">${esc(l)}</button>`).join('');
   $('#eatTabs').querySelectorAll('button').forEach(b => b.onclick = () => { eatTab = b.dataset.t; renderEat(); });
   $('#eatBlurb').textContent = (areas.find(a => a[0] === eatTab) || [])[2] || ''; $('#eatBlurb').hidden = !$('#eatBlurb').textContent;
-  $('#resAdd').hidden = eatTab !== 'res';
+  $('#resAdd').hidden = eatTab !== 'res'; $('#places').classList.toggle('tkwrap', eatTab === 'res');
   const R = (S.reservations || []).slice().sort((a, b) => (+a.day - +b.day) || mins(a.time) - mins(b.time));
   const resLine = r => `${DOW(+r.day)} 3/${+r.day}${r.time ? ' · ' + esc(r.time) : ''}${+r.party ? ' · ' + (+r.party) + (+r.party === 1 ? ' person' : ' people') : ''}`;
   if (eatTab === 'res') {
@@ -1094,7 +1102,8 @@ function renderEat() {
       const d = +r.day, spot = C.eat.spots.find(p => p[0] === r.place);
       const line = [r.time ? `<span class="ekind">${esc(r.time)}</span>` : '', +r.party ? (+r.party) + (+r.party === 1 ? ' person' : ' people') : ''].filter(Boolean).join(' · ');
       const dir = spot ? `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot[0] + ' ' + spot[4])}" target="_blank" rel="noopener">Directions</a>` : '';
-      return `<div class="placec"><div class="place"><div style="display:flex;gap:12px;flex:1"><div class="evd"><small>${DOW(d).toUpperCase()}</small><span>${d}</span><small>MAR</small></div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.place)}</b>${line ? `<div style="font-size:12px;font-weight:600;color:var(--blue)">${line}</div>` : ''}${r.under ? `<div class="sub" style="font-size:13px;margin-top:2px">Under ${esc(r.under)}</div>` : ''}${r.note ? `<div style="font-size:14px;margin-top:6px">${esc(r.note)}</div>` : ''}${spot ? `<div class="ebtns"><button type="button" class="ebtn main" data-goto="${esc(spot[0])}">See the spot</button>${dir}</div>` : ''}<div style="display:flex;align-items:center;margin-top:8px">${r.by ? `<span class="sub" style="font-size:11px">Added by ${esc(r.by)}</span>` : ''}<button type="button" class="x" style="font-size:12px;min-height:32px;margin-left:auto" data-resdel="${esc(r.id)}">Remove</button></div></div></div></div></div>`;
+      const meta = [+r.party ? 'Party of ' + (+r.party) : '', r.under ? 'under ' + esc(r.under) : ''].filter(Boolean).join(' · ');
+      return `<div class="tk"><div class="st"><small>${DOW(d).toUpperCase()}</small><b>${d}</b><small>MAR</small>${r.time ? `<em>${esc(String(r.time).replace(':00', ''))}</em>` : ''}</div><div class="bd"><small>${resSlot(r) === 'apres' ? 'Après' : 'Dinner'} · ✓ Booked</small><b>${esc(r.place)}</b>${meta ? `<i>${meta}</i>` : ''}${r.note ? `<i>${esc(r.note)}</i>` : ''}${spot ? `<div class="ebtns"><button type="button" class="ebtn main" data-goto="${esc(spot[0])}">See the spot</button>${dir}</div>` : ''}<div class="tkf">${r.by ? `<span>Added by ${esc(r.by)}</span>` : ''}<button type="button" data-resdel="${esc(r.id)}">Remove</button></div></div></div>`;
     }).join('') : '<div class="sub" style="padding:14px">No reservations yet. Add the first one.</div>';
     $('#places').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { const n = b.dataset.goto, m = C.moments.find(m => m[3].some(x => x[2].includes(n))); eatTab = m ? m[0] : 'apres'; eatOpen.add(eatTab + ':' + n); renderEat(); const r = [...document.querySelectorAll('#places .cc')].find(x => x.dataset.k === eatTab + ':' + n); r ? r.scrollIntoView({ block: 'center' }) : window.scrollTo(0, 0); });
     $('#places').querySelectorAll('[data-resdel]').forEach(b => b.onclick = () => {
