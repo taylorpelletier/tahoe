@@ -758,6 +758,8 @@ const C = {
     [/skijor/i, 'https://proskijor.com/pages/2027-lake-tahoe-championship-finals#ticket-day-options', 'PRO Skijor']],
   // Thumbnail crop for events, matched by title ('left', 'right', 'top', 'bottom' or 'center')
   evCrop: [[/skijor/i, 'left center']],
+  // Pin a multi-day event to the one day we're going: [title match, day]
+  evDay: [[/skijor/i, 7]],
   // Activities > Anytime: [section title, detail, items: [name, kicker, address, website, own photo, description, tips, drive, price, third chip ('' none), book link]]
   anytime: [
     ['Off-ski day', 'when legs need a break', [
@@ -1225,10 +1227,13 @@ $('#resForm').onsubmit = ev => {
 /* ---- activities ---- */
 const DOW = d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(2027, 2, d).getDay()];
 let evTab = 'week', evDay = 0;
+function evList() {
+  return (S.events || []).map(e => { const o = (C.evDay || []).find(([re]) => re.test(e.title || '')); return o ? Object.assign({}, e, { day: o[1], time: /–|-|\bto\b/.test(String(e.time || '')) ? '' : e.time }) : e; });
+}
 function renderEvents() {
   $('#evTabs').innerHTML = [['week', 'This week'], ['any', 'Anytime']].map(([k, l]) => `<button class="pill${k === evTab ? ' on' : ''}" data-t="${k}">${l}</button>`).join('');
   $('#evTabs').querySelectorAll('button').forEach(b => b.onclick = () => { evTab = b.dataset.t; renderEvents(); });
-  const all = (S.events || []).slice().sort((a, b) => Number(a.day) - Number(b.day) || mins(a.time) - mins(b.time));
+  const all = evList().sort((a, b) => Number(a.day) - Number(b.day) || mins(a.time) - mins(b.time));
   $('#evDays').hidden = evTab !== 'week';
   if (evTab === 'any') {
     $('#evBlurb').textContent = 'Good any day of the trip. Tap one for details.';
@@ -1467,7 +1472,7 @@ function renderWeek() {
   const GLASS = W('<path d="M6 4h9v15a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 19z"/><path d="M15 8h2.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 8v8M12 8v8"/>');
   const chip = (c, ico, t, go, extra) => `<a class="it ${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span></a>`;
   const res = (S.reservations || []).filter(r => !/park/i.test(r.place || ''));
-  const evs = (S.events || []);
+  const evs = evList();
   const needPark = C.cars.filter(c => !parkSkip(c.n)), parked = needPark.filter(c => parkOf(c.n)).length;
   const short = n => String(n || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill|Lodge)\b).*$/i, '');
   const now = new Date(), today = now.getFullYear() === 2027 && now.getMonth() === 2 ? now.getDate() : 0;
