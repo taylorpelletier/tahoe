@@ -423,6 +423,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dmore{display:block;width:100%;min-height:40px;border:0;border-top:1px solid #27465a;background:none;color:#9fd6df;font:600 13px 'Work Sans',sans-serif;cursor:pointer}
 .dingl>div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #27465a;font-size:14px;color:#e3f0f4}.dingl>div:first-child{border-top:0}
 .dingl .x{margin-left:auto;min-height:28px;border:0;background:none;color:#9db4bf;font-size:18px;cursor:pointer;padding:0 4px}
+.evrun{margin-top:10px;border:1px solid #27465a;border-radius:12px;padding:10px 12px;background:#16343a33}.evrun h6{margin:0 0 6px;font:600 11px 'Work Sans';letter-spacing:.06em;text-transform:uppercase;color:#7f9aa8}.evrun div{display:flex;gap:10px;padding:5px 0;font-size:14px;line-height:1.3}.evrun div+div{border-top:1px solid #27465a}.evrun time{flex:none;width:96px;white-space:nowrap;color:#9fd6df;font-weight:600}
 /* Booked tab · ticket stubs */
 #places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 .tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
@@ -772,9 +773,11 @@ const C = {
   // Thumbnail crop for events, matched by title ('left', 'right', 'top', 'bottom' or 'center')
   evCrop: [[/skijor/i, 'left center']],
   // Pin a multi-day event to the one day we're going: [title match, day]
-  evDay: [[/skijor/i, 7, '10 AM–4 PM']],
+  evDay: [[/skijor/i, 7, '10 AM–4 PM'], [/air\s*&\s*apr/i, 6, '3–9:30 PM']],
+  // Run of show shown inside an event's card: [title match, note, [[time, what], ...]]
+  evPlan: [[/air\s*&\s*apr/i, "Last year's Saturday · 2027 times TBA", [['3–6 PM', 'Après pre-party · DJs at Rockstar Bar'], ['6:30–7:30 PM', 'Big Air show & fireworks · World Cup'], ['8–9:30 PM', 'After-party & athlete meet-and-greet']]]],
   // Shorter event names for The week cards: [title match, short name]
-  evShort: [[/skijor/i, 'PRO Skijor Championship']],
+  evShort: [[/skijor/i, 'PRO Skijor Championship'], [/air\s*&\s*apr/i, 'Air & Après · Heavenly']],
   // Short names for spots on The week cards, so rows fit on an iPhone
   nick: {
     'Bridgetender Tavern & Grill': 'Bridgetender', 'Tahoe National Brewing': 'Tahoe National', 'Restaurant Trokay': 'Trokay',
@@ -1288,7 +1291,8 @@ function renderEvents() {
     const tixBtn = tix ? `<a class="ebtn book" href="${esc(tix[1])}" target="_blank" rel="noopener">Tickets<small>${esc(tix[2] || (String(tix[1]).match(/^https?:\/\/(?:www\.)?([^/]+)/i) || [, ''])[1].replace(/\.(com|net|org|co)$/i, ''))}</small></a>` : '<span class="ebtn book free">Free</span>';
     const chips = (e.time ? `<span class="ch t">${CLOCK_ICO}${esc(e.time)}</span>` : '') + (tix ? '<span class="ch r ico" aria-label="Tickets"><svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/></svg></span>' : '') ;
     const btns = (link ? `<a class="ebtn main" href="${esc(link)}" target="_blank" rel="noopener">Details</a>` : '') + (e.place ? `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">Directions</a>` : '') + tixBtn;
-    const body = `${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div class="who2">Added by ${esc(e.by || '?')} · <button type="button" class="wedit" style="color:var(--muted);font-size:11px;text-decoration:underline" data-evdel="${esc(e.id)}">Remove</button></div>`;
+    const plan = (C.evPlan || []).find(([re]) => re.test(e.title || ''));
+    const body = `${e.note ? `<div style="font-size:14px;margin-top:6px">${esc(e.note)}</div>` : ''}${plan ? `<div class="evrun"><h6>${esc(plan[1])}</h6>${plan[2].map(([t, w]) => `<div><time>${esc(t)}</time><span>${esc(w)}</span></div>`).join('')}</div>` : ''}${btns ? `<div class="ebtns">${btns}</div>` : ''}<div class="who2">Added by ${esc(e.by || '?')} · <button type="button" class="wedit" style="color:var(--muted);font-size:11px;text-decoration:underline" data-evdel="${esc(e.id)}">Remove</button></div>`;
     const pm = String(e.place || '').trim().match(/^(.*?)\s*(?:·|,|\||—|–|\s-\s)\s*(.+)$/), venue = pm ? pm[1] : String(e.place || '').trim(), town = pm ? pm[2] : '';
     const kick = venue ? `<span class="ckv">${esc(venue)}</span>` + (town ? ` <span class="ckt">· ${esc(town)}</span>` : '') : 'Event';
     return crow('ev:' + e.id, '', '', kick, esc(e.title), chips, body, thumb.replace('<span class="evth">', `<span class="evth" data-tile="${esc(tile)}">`), true);
