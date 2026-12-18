@@ -1485,7 +1485,6 @@ function renderWeek() {
     if (d >= 7 && d <= 12) items += row('', SKIS, 'Palisades', '#mountain');
     if (d === 7) items += parked >= needPark.length ? row('ok', PK, 'Parking set', '#crew') : row('o', PK, 'Parking ' + parked + ' of ' + needPark.length, '#crew');
     const cel = (C.celebrations || []).find(x => x[0] === d);
-    if (cel) { const B = dinnerOf(d, 'drinks'); plans += row('bd', CAKE, cel[2] + (B && B.place ? ' · ' + short(B.place).replace(/\s*\(.*\)$/, '') : ''), '#', ` data-dn="${d}" data-slot="drinks"`, B && B.place ? (B.time ? '~' + B.time : '') : B && B.time ? '~' + B.time : (cel[3] || '')); }
     const ap = res.filter(r => +r.day === d && resSlot(r) === 'apres'), A = dinnerOf(d, 'apres'), at = ` data-dn="${d}" data-slot="apres"`;
     ap.forEach(r => { plans += row('ap', GLASS, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     if (!ap.length && A) plans += A.place ? row('ap', GLASS, short(A.place), '#', at, A.time ? '~' + A.time : '', '<i class="tg wlk">Après</i>') : row('tbd', GLASS, 'Après', '#', at, 'Spot TBD');
@@ -1499,6 +1498,7 @@ function renderWeek() {
       else if (D && D.mode === 'out') plans += row('tbd', FORK, 'Going out', '#', dt, 'Spot TBD');
       else plans += row('m', FORK, 'Dinner TBD', '#', dt);
     }
+    if (cel) { const B = dinnerOf(d, 'drinks'); plans += row('bd', CAKE, cel[2] + (B && B.place ? ' · ' + short(B.place).replace(/\s*\(.*\)$/, '') : ''), '#', ` data-dn="${d}" data-slot="drinks"`, B && B.place ? (B.time ? '~' + B.time : '') : B && B.time ? '~' + B.time : (cel[3] || '')); }
     if (d === 13) items += row('', HOUSE, 'Check out', '#house', '', C.checkOut || '10:00 AM') + row('', PLANE, 'Fly home', '#crew');
     const wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, d).getDay()];
     return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><span class="wd">${wd}</span>${(C.celebrations || []).filter(x => x[0] === d).map(x => `<span class="bdpill"><svg viewBox="0 0 24 24" aria-hidden="true">${CAKEP}</svg>${esc(x[1])}</span>`).join('')}<small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl"><div class="dg">${items}</div>${plans ? `<div class="dg">${plans}</div>` : ''}</div></div>`;
