@@ -759,7 +759,7 @@ const C = {
   // Thumbnail crop for events, matched by title ('left', 'right', 'top', 'bottom' or 'center')
   evCrop: [[/skijor/i, 'left center']],
   // Pin a multi-day event to the one day we're going: [title match, day]
-  evDay: [[/skijor/i, 7]],
+  evDay: [[/skijor/i, 7, '10 AM–4 PM']],
   // Activities > Anytime: [section title, detail, items: [name, kicker, address, website, own photo, description, tips, drive, price, third chip ('' none), book link]]
   anytime: [
     ['Off-ski day', 'when legs need a break', [
@@ -1228,7 +1228,7 @@ $('#resForm').onsubmit = ev => {
 const DOW = d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(2027, 2, d).getDay()];
 let evTab = 'week', evDay = 0;
 function evList() {
-  return (S.events || []).map(e => { const o = (C.evDay || []).find(([re]) => re.test(e.title || '')); return o ? Object.assign({}, e, { day: o[1], time: /–|-|\bto\b/.test(String(e.time || '')) ? '' : e.time }) : e; });
+  return (S.events || []).map(e => { const o = (C.evDay || []).find(([re]) => re.test(e.title || '')); return o ? Object.assign({}, e, { day: o[1], time: o[2] || (/–|-|\bto\b/.test(String(e.time || '')) ? '' : e.time) }) : e; });
 }
 function renderEvents() {
   $('#evTabs').innerHTML = [['week', 'This week'], ['any', 'Anytime']].map(([k, l]) => `<button class="pill${k === evTab ? ' on' : ''}" data-t="${k}">${l}</button>`).join('');
@@ -1489,7 +1489,7 @@ function renderWeek() {
     const ap = res.filter(r => +r.day === d && resSlot(r) === 'apres'), A = dinnerOf(d, 'apres'), at = ` data-dn="${d}" data-slot="apres"`;
     ap.forEach(r => { plans += row('ap', GLASS, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     if (!ap.length && A) plans += A.place ? row('ap', GLASS, short(A.place), '#', at, A.time ? '~' + A.time : '', '<i class="tg wlk">Après</i>') : row('tbd', GLASS, 'Après', '#', at, 'Spot TBD');
-    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', TIX, e.title, '#events', '', e.time && !/-|–/.test(e.time) ? e.time : ''); });
+    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', TIX, e.title, '#events', '', e.time && (/[ap]m/i.test(e.time) || !/-|–/.test(e.time)) ? e.time : ''); });
     const dn = res.filter(r => +r.day === d && resSlot(r) === 'dinner');
     dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     const D = dinnerOf(d), dt = ` data-dn="${d}"`;
