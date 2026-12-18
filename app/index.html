@@ -414,6 +414,10 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .dch{padding-left:12px}.dcl .dg+.dg a{padding-left:11px}.dch small{margin-right:-8px;position:relative;top:-1.5px}.dcl time{flex:none}
 /* The week rows: wrap to a second line instead of trailing off */
 .dcl .dg+.dg a span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip}
+/* Unbooked = 'dead': grey fill, faded orange (car tiles, missing-flight bubbles, parking pills) */
+#cars .car.open,.av[style*='#c9d6d9']{background:#323d44!important;outline-color:rgba(240,138,75,.45)!important;color:rgba(240,138,75,.7)!important}
+.pk.no,.pk.na{background:#323d44;color:rgba(240,138,75,.7);box-shadow:inset 0 0 0 1px rgba(240,138,75,.3)}
+.pk.no i,.pk.na i{background:none;color:rgba(240,138,75,.7);box-shadow:none;outline:1.5px dashed rgba(240,138,75,.45);outline-offset:-1.5px}
 /* Booked tab · ticket stubs */
 #places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 .tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
