@@ -762,6 +762,8 @@ const C = {
   evCrop: [[/skijor/i, 'left center']],
   // Pin a multi-day event to the one day we're going: [title match, day]
   evDay: [[/skijor/i, 7, '10 AM–4 PM']],
+  // Shorter event names for The week cards: [title match, short name]
+  evShort: [[/skijor/i, 'PRO Skijor Championship']],
   // Activities > Anytime: [section title, detail, items: [name, kicker, address, website, own photo, description, tips, drive, price, third chip ('' none), book link]]
   anytime: [
     ['Off-ski day', 'when legs need a break', [
@@ -1490,7 +1492,7 @@ function renderWeek() {
     const ap = res.filter(r => +r.day === d && resSlot(r) === 'apres'), A = dinnerOf(d, 'apres'), at = ` data-dn="${d}" data-slot="apres"`;
     ap.forEach(r => { plans += row('ap', GLASS, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     if (!ap.length && A) plans += A.place ? row('ap', GLASS, short(A.place), '#', at, A.time ? '~' + A.time : '', '<i class="tg wlk">Après</i>') : row('tbd', GLASS, 'Après', '#', at, 'Spot TBD');
-    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', TIX, e.title, '#events', '', e.time && (/[ap]m/i.test(e.time) || !/-|–/.test(e.time)) ? e.time : ''); });
+    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', TIX, ((C.evShort || []).find(([re]) => re.test(e.title || '')) || [0, e.title])[1], '#events', '', e.time && (/[ap]m/i.test(e.time) || !/-|–/.test(e.time)) ? e.time : ''); });
     const dn = res.filter(r => +r.day === d && resSlot(r) === 'dinner');
     dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     const D = dinnerOf(d), dt = ` data-dn="${d}"`;
