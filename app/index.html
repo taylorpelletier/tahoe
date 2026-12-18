@@ -412,6 +412,8 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 #dnSlot:has(.slot1){display:block}
 /* The week · alignment: one left edge (date, pill icons, row icons), right edges line up */
 .dch{padding-left:12px}.dcl .dg+.dg a{padding-left:11px}.dch small{margin-right:-8px;position:relative;top:-1.5px}.dcl time{flex:none}
+/* The week rows: wrap to a second line instead of trailing off */
+.dcl .dg+.dg a span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip}
 /* Booked tab · ticket stubs */
 #places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 .tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
@@ -764,6 +766,14 @@ const C = {
   evDay: [[/skijor/i, 7, '10 AM–4 PM']],
   // Shorter event names for The week cards: [title match, short name]
   evShort: [[/skijor/i, 'PRO Skijor Championship']],
+  // Short names for spots on The week cards, so rows fit on an iPhone
+  nick: {
+    'Bridgetender Tavern & Grill': 'Bridgetender', 'Tahoe National Brewing': 'Tahoe National', 'Restaurant Trokay': 'Trokay',
+    'Wolf by Vanderpump': 'Wolf', 'Community Speakeasy': 'Speakeasy', 'Moody’s Bistro Bar & Beats': 'Moody’s', 'Le Chamois & Loft Bar': 'Chamois',
+    'Terrace Restaurant & Bar': 'Terrace', 'Tourist Club (T-Club)': 'T-Club', 'Fireside Pizza Co.': 'Fireside', 'Riva Grill on the Lake': 'Riva Grill',
+    'Lucky Beaver Bar & Burger': 'Lucky Beaver', 'Sonney’s BBQ Shack': 'Sonney’s BBQ', 'PlumpJack Cafe': 'PlumpJack', 'River Ranch Lodge': 'River Ranch',
+    'Alibi Ale Works': 'Alibi', 'Za’s Lakefront': 'Za’s', 'Auld Dubliner': 'Auld Dubliner', 'Stateline Brewery': 'Stateline Brewery'
+  },
   // Activities > Anytime: [section title, detail, items: [name, kicker, address, website, own photo, description, tips, drive, price, third chip ('' none), book link]]
   anytime: [
     ['Off-ski day', 'when legs need a break', [
@@ -1478,7 +1488,7 @@ function renderWeek() {
   const res = (S.reservations || []).filter(r => !/park/i.test(r.place || ''));
   const evs = evList();
   const needPark = C.cars.filter(c => !parkSkip(c.n)), parked = needPark.filter(c => parkOf(c.n)).length;
-  const short = n => String(n || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill|Lodge)\b).*$/i, '');
+  const short = n => (C.nick || {})[n] || String(n || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill|Lodge)\b).*$/i, '').replace(/\s*\(.*\)$/, '');
   const now = new Date(), today = now.getFullYear() === 2027 && now.getMonth() === 2 ? now.getDate() : 0;
   const days = [6, 7, 8, 9, 10, 11, 12, 13];
   const row = (c, ico, t, go, extra, tm, tag) => `<a class="${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span>${tag || ''}${tm ? `<time>${esc(String(tm).replace(':00', ''))}</time>` : ''}</a>`;
@@ -1498,11 +1508,11 @@ function renderWeek() {
     const D = dinnerOf(d), dt = ` data-dn="${d}"`;
     if (!dn.length && d >= 6 && d <= 12) {
       if (D && D.mode === 'home') plans += row('h', FORK, D.dish || 'Dinner', '#', dt, 'At the house');
-      else if (D && D.mode === 'out' && D.place) plans += row('r', FORK, short(D.place), '#', dt, D.time ? '~' + D.time : '', '<i class="tg wlk">Walk-in</i>');
+      else if (D && D.mode === 'out' && D.place) plans += row('r', FORK, short(D.place), '#', dt, D.time ? '~' + D.time : '');
       else if (D && D.mode === 'out') plans += row('tbd', FORK, 'Going out', '#', dt, 'Spot TBD');
       else plans += row('m', FORK, 'Dinner TBD', '#', dt);
     }
-    if (cel) { const B = dinnerOf(d, 'drinks'); plans += row('bd', CAKE, cel[2] + (B && B.place ? ' · ' + short(B.place).replace(/\s*\(.*\)$/, '') : ''), '#', ` data-dn="${d}" data-slot="drinks"`, B && B.place ? (B.time ? '~' + B.time : '') : B && B.time ? '~' + B.time : (cel[3] || '')); }
+    if (cel) { const B = dinnerOf(d, 'drinks'); plans += row('bd', CAKE, B && B.place ? 'Bday Drinks · ' + short(B.place) : cel[2], '#', ` data-dn="${d}" data-slot="drinks"`, B && B.place ? (B.time ? '~' + B.time : '') : B && B.time ? '~' + B.time : (cel[3] || '')); }
     if (d === 13) items += row('', HOUSE, 'Check out', '#house', '', C.checkOut || '10:00 AM') + row('', PLANE, 'Fly home', '#crew');
     const wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, d).getDay()];
     return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><span class="wd">${wd}</span>${(C.celebrations || []).filter(x => x[0] === d).map(x => `<span class="bdpill"><svg viewBox="0 0 24 24" aria-hidden="true">${CAKEP}</svg>${esc(x[1])}</span>`).join('')}<small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl"><div class="dg">${items}</div>${plans ? `<div class="dg">${plans}</div>` : ''}</div></div>`;
