@@ -418,6 +418,10 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 #cars .car.open,.av[style*='#c9d6d9']{background:#323d44!important;outline-color:rgba(240,138,75,.45)!important;color:rgba(240,138,75,.7)!important}
 .pk.no{background:#323d44;color:rgba(240,138,75,.7);box-shadow:inset 0 0 0 1px rgba(240,138,75,.3)}
 .pk.no i{background:none;color:rgba(240,138,75,.7);box-shadow:none;outline:1.5px dashed rgba(240,138,75,.45);outline-offset:-1.5px}
+.dbox>.dingl{display:block;padding:0;gap:0}
+.dingl{max-height:168px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-top:1px solid #27465a}
+.dingl>div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #27465a;font-size:14px;color:#e3f0f4}.dingl>div:first-child{border-top:0}
+.dingl .x{margin-left:auto;min-height:28px;border:0;background:none;color:#9db4bf;font-size:18px;cursor:pointer;padding:0 4px}
 /* Booked tab · ticket stubs */
 #places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 .tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
@@ -671,7 +675,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <div id="dnHome">
     <label for="dnDish">What's cooking?</label><input id="dnDish" placeholder="e.g. Tacos" maxlength="80" autocomplete="off">
     <label>Who's cooking?</label><div class="dchips" id="dnCooks"></div>
-    <label>Ingredients <span class="op">(goes on the grocery list)</span></label><div class="dbox" id="dnIng"></div>
+    <label style="display:flex">Ingredients <span class="op" style="margin-left:4px">(goes on the grocery list)</span><span class="op" id="dnIngCount" style="margin-left:auto"></span></label><div class="dbox" id="dnIng"></div>
   </div>
   <div id="dnOut">
     <label for="dnPlace">Where?</label><div id="dnChosen"></div><input id="dnPlace" placeholder="Search, or scroll the list below" maxlength="60" autocomplete="off">
@@ -1589,8 +1593,13 @@ function dnTimeStrip() {
   requestAnimationFrame(() => { const b = w.querySelector(`[data-t="${anchor}"]`); const prev = b && b.previousElementSibling; if (b) w.scrollLeft = (prev || b).offsetLeft - w.offsetLeft - 4; });
 }
 function dnIng() {
-  const items = (S.groceries || []).filter(g => +g.meal === DN.day);
-  $('#dnIng').innerHTML = items.map(g => `<div>${esc(g.name)}<button type="button" class="x" data-ingdel="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button></div>`).join('') + `<div class="dadd"><input id="dnIngIn" placeholder="Add an ingredient…" maxlength="80" autocomplete="off" enterkeyhint="done"><button type="button" id="dnIngAdd">+ Add</button></div>`;
+  const box = $('#dnIng');
+  if (!box.querySelector('#dnIngIn')) box.innerHTML = `<div class="dadd"><input id="dnIngIn" placeholder="Add an ingredient…" maxlength="80" autocomplete="off" enterkeyhint="done"><button type="button" id="dnIngAdd">+ Add</button></div><div class="dingl" id="dnIngL"></div>`;
+  const t = g => /^tmp/.test(g.id) ? Infinity : Date.parse(g.added) || 0;
+  const items = (S.groceries || []).filter(g => +g.meal === DN.day).sort((a, b) => t(b) - t(a));
+  $('#dnIngL').innerHTML = items.map(g => `<div>${esc(g.name)}<button type="button" class="x" data-ingdel="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button></div>`).join('');
+  $('#dnIngL').hidden = !items.length;
+  const c = $('#dnIngCount'); if (c) c.textContent = items.length ? items.length + (items.length === 1 ? ' item' : ' items') : '';
 }
 function dnSpots() {
   const area = Object.fromEntries((C.eat.areas || []).map(a => [a[0], a[1]]));
@@ -1646,7 +1655,7 @@ function dnAddIng() {
   const name = ($('#dnIngIn').value || '').trim(); if (!name) return;
   const meal = DN.day;
   send({ action: 'addItem', name, who: who(), meal }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false, meal }); });
-  dnIng(); $('#dnIngIn').focus();
+  $('#dnIngIn').value = ''; dnIng(); $('#dnIngL').scrollTop = 0; $('#dnIngIn').focus();
 }
 $('#dnPlace').addEventListener('input', () => { if ($('#dnPlace').value.trim() !== DN.place) DN.place = ''; dnPick(); $('#dnHowWrap').hidden = !DN.place; });
 $('#dnCancel').onclick = () => $('#dnModal').classList.remove('on');
@@ -1671,7 +1680,7 @@ $('#dnForm').onsubmit = ev => {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-addwk]'); if (!b) return; const place = b.dataset.addwk, slot = dnApres(place) ? 'apres' : 'dinner'; const free = dnNights().find(n => !slotBusy(n, slot)) || 6; openDinner(free, { place, slot }); });
 
-function render() { renderHome(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); }
+function render() { renderHome(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
 function route() {
   const v = (location.hash || '#home').slice(1);
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
