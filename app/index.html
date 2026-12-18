@@ -636,7 +636,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <div id="rOtherWrap" hidden><label for="rOther">Place name</label><input id="rOther" placeholder="e.g. Gar Woods" maxlength="60"></div>
   <div class="two"><div><label for="rDay">Day</label><select id="rDay"></select></div><div><label for="rTime">Time</label><input id="rTime" placeholder="7:30 PM" maxlength="20" required></div></div>
   <div class="two"><div><label for="rParty">How many</label><input id="rParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="rUnder">Under the name</label><input id="rUnder" placeholder="e.g. Taylor" maxlength="30"></div></div>
-  <div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="rCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="rCancel">Cancel by <span class="op">(optional)</span></label><input id="rCancel" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div>
+  <div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="rCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="rCancelBy">Cancel by <span class="op">(optional)</span></label><input id="rCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div>
   <label for="rNote">Note (optional)</label><input id="rNote" placeholder="Confirmation #, deposit, who’s coming…" maxlength="200">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="rCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
 </form></div>
@@ -688,7 +688,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
     <div class="dbox dpick" id="dnPick" style="margin-top:6px"></div>
     <div id="dnHowWrap"><label>Getting in</label><div class="dseg" id="dnHow" style="margin-top:0"></div>
     <label id="dnTLabel">Around</label><div class="tstrip" id="dnTimes"></div>
-    <div id="dnRes"><div class="two"><div><label for="dnParty">How many</label><input id="dnParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="dnUnder">Under the name</label><input id="dnUnder" maxlength="30"></div></div><div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="dnCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="dnCancel">Cancel by <span class="op">(optional)</span></label><input id="dnCancel" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div><label for="dnNote">Note <span class="op">(optional)</span></label><input id="dnNote" placeholder="Confirmation #" maxlength="200"></div></div>
+    <div id="dnRes"><div class="two"><div><label for="dnParty">How many</label><input id="dnParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="dnUnder">Under the name</label><input id="dnUnder" maxlength="30"></div></div><div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="dnCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="dnCancelBy">Cancel by <span class="op">(optional)</span></label><input id="dnCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div><label for="dnNote">Note <span class="op">(optional)</span></label><input id="dnNote" placeholder="Confirmation #" maxlength="200"></div></div>
   </div>
   <button type="button" class="pkrm" id="dnClear" hidden>Clear this night</button>
   </div>
@@ -1258,7 +1258,7 @@ function editRes(id) {
     const known = [...$('#rPlace').options].some(o => o.value === r.place);
     $('#rPlace').value = known ? r.place : '__other'; $('#rOtherWrap').hidden = known; if (!known) $('#rOther').value = r.place;
     $('#rDay').value = String(+r.day); $('#rTime').value = r.time || ''; $('#rParty').value = +r.party || ''; $('#rUnder').value = r.under || ''; $('#rNote').value = r.note || '';
-    cofSet('#rCard', /^(yes|true)$/i.test(String(r.card || ''))); $('#rCancel').value = r.cancelBy || '';
+    cofSet('#rCard', /^(yes|true)$/i.test(String(r.card || ''))); $('#rCancelBy').value = r.cancelBy || '';
     $('#resForm').dataset.edit = id; $('#resModal h2').textContent = 'Edit reservation'; $('#resForm button[type=submit]').textContent = 'Save';
   }, 0);
 }
@@ -1267,7 +1267,7 @@ $('#rCancel').onclick = () => $('#resModal').classList.remove('on');
 $('#resForm').onsubmit = ev => {
   ev.preventDefault();
   const other = $('#rPlace').value === '__other';
-  const r = { place: other ? $('#rOther').value.trim() : $('#rPlace').value, day: $('#rDay').value, time: $('#rTime').value.trim(), party: $('#rParty').value.trim(), under: $('#rUnder').value.trim(), note: $('#rNote').value.trim(), card: $('#rCard').getAttribute('aria-pressed') === 'true' ? 'yes' : '', cancelBy: $('#rCancel').value.trim(), by: who() };
+  const r = { place: other ? $('#rOther').value.trim() : $('#rPlace').value, day: $('#rDay').value, time: $('#rTime').value.trim(), party: $('#rParty').value.trim(), under: $('#rUnder').value.trim(), note: $('#rNote').value.trim(), card: $('#rCard').getAttribute('aria-pressed') === 'true' ? 'yes' : '', cancelBy: $('#rCancelBy').value.trim(), by: who() };
   if (!r.place) { $('#rOther').focus(); return; }
   $('#resModal').classList.remove('on');
   const eid = $('#resForm').dataset.edit;
@@ -1588,7 +1588,7 @@ function openDinner(day, preset) {
     if (preset.place && (C.book || {})[preset.place]) DN.how = 'res';
     $('#dnDish').value = (D && D.dish) || '';
     $('#dnPlace').value = DN.place;
-    $('#dnNote').value = ''; $('#dnParty').value = ''; $('#dnUnder').value = who(); cofSet('#dnCard', false); $('#dnCancel').value = '';
+    $('#dnNote').value = ''; $('#dnParty').value = ''; $('#dnUnder').value = who(); cofSet('#dnCard', false); $('#dnCancelBy').value = '';
     dnDraw(); dnTimeStrip();
     $('#dnModal').classList.add('on'); $('#dnBody').scrollTop = 0; dnFit();
   });
@@ -1703,7 +1703,7 @@ $('#dnForm').onsubmit = ev => {
   const drop = () => { S.dinners = (S.dinners || []).filter(x => !(+x.day === day && (x.slot || 'dinner') === slot)); };
   if (DN.mode === 'out' && DN.place && DN.how === 'res') {
     const time = DN.time; if (!time) { toast('Pick a time'); $('#dnTimes').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    const r = { place: DN.place, day: String(day), time, party: $('#dnParty').value.trim(), under: $('#dnUnder').value.trim(), note: $('#dnNote').value.trim(), card: $('#dnCard').getAttribute('aria-pressed') === 'true' ? 'yes' : '', cancelBy: $('#dnCancel').value.trim(), by };
+    const r = { place: DN.place, day: String(day), time, party: $('#dnParty').value.trim(), under: $('#dnUnder').value.trim(), note: $('#dnNote').value.trim(), card: $('#dnCard').getAttribute('aria-pressed') === 'true' ? 'yes' : '', cancelBy: $('#dnCancelBy').value.trim(), by };
     $('#dnModal').classList.remove('on');
     if (dinnerOf(day, slot)) send({ action: 'saveDinner', day, slot, mode: '' }, drop);
     send(Object.assign({ action: 'addRes' }, r), () => { S.reservations = (S.reservations || []).concat([Object.assign({ id: 'tmp' + Date.now() }, r)]); });
