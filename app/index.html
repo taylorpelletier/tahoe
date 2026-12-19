@@ -1360,7 +1360,7 @@ function renderList() {
   $('#gBar').style.width = (S.groceries.length ? done.length / S.groceries.length * 100 : 0) + '%';
   const row = g => `<div class="row${g.got ? ' got' : ''}" style="gap:0"><button class="item" data-id="${esc(g.id)}"><span class="box">${g.got ? '✓' : ''}</span><span class="nm" style="flex:1">${esc(g.name)}</span><span class="sub" style="font-size:12px">${esc(g.who)}</span></button><button class="x" data-del="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button></div>`;
   const meals = [6, 7, 8, 9, 10, 11, 12].filter(d => open.some(g => +g.meal === d));
-  const head = d => { const D = dinnerOf(d), c = D ? cookLine(D) : ''; return `<div class="gsub">${DN_HOUSE}${DOW(d)} · ${esc((D && D.dish) || 'Dinner')}${c ? `<small>${esc(c)}</small>` : ''}</div>`; };
+  const head = d => { const D = dinnerOf(d), c = D ? cookLine(D) : ''; return `<div class="gsub">${DN_HOUSE}${esc((D && D.dish) || "Dinner")}${c ? `<small>${esc(c)}</small>` : ''}</div>`; };
   const rest = open.filter(g => !meals.includes(+g.meal));
   $('#gOpen').innerHTML = !open.length ? '<div class="empty">Nothing on the list yet.</div>' : meals.length
     ? meals.map(d => head(d) + open.filter(g => +g.meal === d).map(row).join('')).join('') + (rest.length ? '<div class="gsub">Everything else</div>' + rest.map(row).join('') : '')
