@@ -781,6 +781,7 @@ const C = {
   // Run of show shown inside an event's card: [title match, note, [[time, what], ...]]
   evPlan: [[/air\s*&\s*apr/i, "Last year's Saturday · 2027 times TBA", [['3–6 PM', 'Après pre-party · DJs at Rockstar Bar'], ['6:30–7:30 PM', 'Big Air show & fireworks · World Cup'], ['8–9:30 PM', 'After-party & athlete meet-and-greet']]]],
   // Shorter event names for The week cards: [title match, short name]
+  evMtn: [/air\s*&\s*apr/i],  // events on The week with a mountain icon instead of a ticket (not ticketed)
   evShort: [[/skijor/i, 'PRO Skijor Championship'], [/air\s*&\s*apr/i, 'Air & Après · Heavenly']],
   // Short names for spots on The week cards, so rows fit on an iPhone
   nick: {
@@ -1524,6 +1525,7 @@ function renderWeek() {
   const SKIS = SKI_ICO.replace('class="chi sk"', 'class="chi sk wsk"');
   const FORK = W('<path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/><path d="M17 3c-2 2-2 6 0 8z" fill="currentColor"/>');
   const TIX = W('<path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/>');
+  const MTN = W('<path d="M2.5 19.5l6.5-11.5 4 6 3-4 5.5 9.5z"/>');
   const PK = '<span class="wp">P</span>';
   const CAKEP = '<path d="M4 21v-7.5a1.5 1.5 0 0 1 1.5-1.5h13a1.5 1.5 0 0 1 1.5 1.5V21"/><path d="M4 16c1.3 0 1.3 1 2.7 1s1.3-1 2.6-1 1.4 1 2.7 1 1.3-1 2.7-1 1.3 1 2.6 1 1.4-1 2.7-1"/><path d="M3 21h18"/><path d="M12 12V8.5"/><path d="M12 4.5c.9 1 1.2 1.8.6 2.6-.4.5-1.6.4-1.8-.3-.2-.8.4-1.4 1.2-2.3z"/>', CAKE = W(CAKEP);
   const GLASS = W('<path d="M6 4h9v15a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 19z"/><path d="M15 8h2.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 8v8M12 8v8"/>');
@@ -1545,7 +1547,7 @@ function renderWeek() {
     const ap = res.filter(r => +r.day === d && resSlot(r) === 'apres'), A = dinnerOf(d, 'apres'), at = ` data-dn="${d}" data-slot="apres"`;
     ap.forEach(r => { plans += row('ap', GLASS, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     if (!ap.length && A) plans += A.place ? row('ap', GLASS, short(A.place), '#', at, A.time ? '~' + A.time : '', '<i class="tg wlk">Après</i>') : row('tbd', GLASS, 'Après', '#', at, 'Spot TBD');
-    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', TIX, ((C.evShort || []).find(([re]) => re.test(e.title || '')) || [0, e.title])[1], '#events', '', e.time && (/[ap]m/i.test(e.time) || !/-|–/.test(e.time)) ? e.time : ''); });
+    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', (C.evMtn || []).some(re => re.test(e.title || '')) ? MTN : TIX, ((C.evShort || []).find(([re]) => re.test(e.title || '')) || [0, e.title])[1], '#events', '', e.time && (/[ap]m/i.test(e.time) || !/-|–/.test(e.time)) ? e.time : ''); });
     const dn = res.filter(r => +r.day === d && resSlot(r) === 'dinner');
     dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
     const D = dinnerOf(d), dt = ` data-dn="${d}"`;
