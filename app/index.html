@@ -575,7 +575,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 
 <!-- ACTIVITIES -->
 <section class="view" id="v-events">
-  <div class="head"><div class="kick">Around the lake · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Things to Do</h1><button type="button" class="pill" id="evAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add an event</button></div><div class="pills" id="evTabs" style="margin-top:10px"></div></div>
+  <div class="head"><div class="kick">Explore · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Around the Lake</h1><button type="button" class="pill" id="evAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Event</button></div><div class="pills" id="evTabs" style="margin-top:10px"></div></div>
   <div class="body">
     <div class="sub" id="evBlurb"></div>
     <div class="dstrip" id="evDays"></div>
@@ -601,7 +601,7 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
   <a href="#house" data-v="house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9h18v11"/><path d="M3 14h18"/><path d="M7 9V6h4v3"/></svg>House</a>
   <a href="#mountain" data-v="mountain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Ski</a>
   <a href="#eat" data-v="eat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/><path d="M17 3c-2 2-2 6 0 8z" fill="currentColor"/></svg>Eat</a>
-  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/></svg>Play</a>
+  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg>Explore</a>
   <a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Shop</a>
 </div></nav>
 
@@ -1288,7 +1288,7 @@ function evList() {
   return (S.events || []).map(e => { const o = (C.evDay || []).find(([re]) => re.test(e.title || '')); return o ? Object.assign({}, e, { day: o[1], time: o[2] || (/–|-|\bto\b/.test(String(e.time || '')) ? '' : e.time) }) : e; });
 }
 function renderEvents() {
-  $('#evTabs').innerHTML = [['week', 'This week'], ['any', 'Anytime']].map(([k, l]) => `<button class="pill${k === evTab ? ' on' : ''}" data-t="${k}">${l}</button>`).join('');
+  $('#evTabs').innerHTML = [['week', 'Events'], ['any', 'Activities']].map(([k, l]) => `<button class="pill${k === evTab ? ' on' : ''}" data-t="${k}">${l}</button>`).join('');
   $('#evTabs').querySelectorAll('button').forEach(b => b.onclick = () => { evTab = b.dataset.t; renderEvents(); });
   const all = evList().sort((a, b) => Number(a.day) - Number(b.day) || mins(a.time) - mins(b.time));
   $('#evDays').hidden = evTab !== 'week';
@@ -1327,7 +1327,7 @@ function renderEvents() {
     const pm = String(e.place || '').trim().match(/^(.*?)\s*(?:·|,|\||—|–|\s-\s)\s*(.+)$/), venue = pm ? pm[1] : String(e.place || '').trim(), town = pm ? pm[2] : '';
     const kick = venue ? `<span class="ckv">${esc(venue)}</span>` + (town ? ` <span class="ckt">· ${esc(town)}</span>` : '') : 'Event';
     return crow('ev:' + e.id, '', '', kick, esc(e.title), chips, body, thumb.replace('<span class="evth">', `<span class="evth" data-tile="${esc(tile)}">`), true);
-  }).join('') + '</div>' : `<div class="sub" style="padding:16px">${evDay ? 'Nothing added for ' + DOW(evDay) + ' 3/' + evDay + ' yet.' : 'Nothing on the calendar yet.'} Spotted a concert, race or show? Add it, or check <button type="button" class="wedit" data-goany style="font-size:inherit;text-decoration:underline">Anytime</button> for ideas.</div>`;
+  }).join('') + '</div>' : `<div class="sub" style="padding:16px">${evDay ? 'Nothing added for ' + DOW(evDay) + ' 3/' + evDay + ' yet.' : 'Nothing on the calendar yet.'} Spotted a concert, race or show? Add it, or check <button type="button" class="wedit" data-goany style="font-size:inherit;text-decoration:underline">Activities</button> for ideas.</div>`;
   bindRows($('#events'));
   $('#events').querySelectorAll('[data-goany]').forEach(b => b.onclick = () => { evTab = 'any'; renderEvents(); });
   $('#events').querySelectorAll('[data-evdel]').forEach(b => b.onclick = ev => {
