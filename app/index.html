@@ -681,7 +681,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <div class="two"><div><label for="rDay">Day</label><select id="rDay"></select></div><div><label for="rTime">Time</label><input id="rTime" placeholder="7:30 PM" maxlength="20" required></div></div>
   <div class="two"><div><label for="rParty">How many</label><input id="rParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="rUnder">Under the name</label><input id="rUnder" placeholder="e.g. Taylor" maxlength="30"></div></div>
   <div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="rCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="rCancelBy">Cancel by <span class="op">(optional)</span></label><input id="rCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div>
-  <label for="rNote">Note (optional)</label><input id="rNote" placeholder="Confirmation #, deposit, who’s coming…" maxlength="200">
+  <label for="rLink">Modify / cancel link <span class="op">(optional)</span></label><input id="rLink" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the link from the confirmation" maxlength="600">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="rCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
 </form></div>
 <div class="modal" id="eventModal"><form class="sheet" id="eventForm">
@@ -732,7 +732,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
     <div class="dbox dpick" id="dnPick" style="margin-top:6px"></div>
     <div id="dnHowWrap"><label>Getting in</label><div class="dseg" id="dnHow" style="margin-top:0"></div>
     <label id="dnTLabel">Around</label><div class="tstrip" id="dnTimes"></div>
-    <div id="dnRes"><div class="two"><div><label for="dnParty">How many</label><input id="dnParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="dnUnder">Under the name</label><input id="dnUnder" maxlength="30"></div></div><div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="dnCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="dnCancelBy">Cancel by <span class="op">(optional)</span></label><input id="dnCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div><label for="dnNote">Note <span class="op">(optional)</span></label><input id="dnNote" placeholder="Confirmation #" maxlength="200"></div></div>
+    <div id="dnRes"><div class="two"><div><label for="dnParty">How many</label><input id="dnParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="dnUnder">Under the name</label><input id="dnUnder" maxlength="30"></div></div><div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="dnCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="dnCancelBy">Cancel by <span class="op">(optional)</span></label><input id="dnCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div><label for="dnLink">Modify / cancel link <span class="op">(optional)</span></label><input id="dnLink" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the link from the confirmation" maxlength="600"></div></div>
   </div>
   <button type="button" class="pkrm" id="dnClear" hidden>Clear this night</button>
   </div>
@@ -1241,7 +1241,7 @@ function renderEat() {
       const line = [r.time ? `<span class="ekind">${esc(r.time)}</span>` : '', +r.party ? (+r.party) + (+r.party === 1 ? ' person' : ' people') : ''].filter(Boolean).join(' · ');
       const dir = spot ? `<a class="ebtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot[0] + ' ' + spot[4])}" target="_blank" rel="noopener">Directions</a>` : '';
       const meta = [+r.party ? 'Party of ' + (+r.party) : '', r.under ? 'under ' + esc(r.under) : ''].filter(Boolean).join(' · ');
-      return `<div class="tk"><div class="st"><small>${DOW(d).toUpperCase()}</small><b>${d}</b><small>MAR</small>${r.time ? `<em>${esc(String(r.time).replace(':00', ''))}</em>` : ''}</div><div class="bd"><small>${resSlot(r) === 'apres' ? 'Après' : 'Dinner'} · ✓ Booked</small><b>${esc(r.place)}</b>${meta ? `<i>${meta}</i>` : ''}${r.note ? `<i>${esc(r.note)}</i>` : ''}${resFlags(r)}${spot ? `<div class="ebtns"><button type="button" class="ebtn main" data-goto="${esc(spot[0])}">See the spot</button>${dir}</div>` : ''}<div class="tkf">${r.by ? `<span>Added by ${esc(r.by)}</span>` : ''}<span class="tkb"><button type="button" data-resedit="${esc(r.id)}">Edit</button><button type="button" data-resdel="${esc(r.id)}">Remove</button></span></div></div></div>`;
+      return `<div class="tk"><div class="st"><small>${DOW(d).toUpperCase()}</small><b>${d}</b><small>MAR</small>${r.time ? `<em>${esc(String(r.time).replace(':00', ''))}</em>` : ''}</div><div class="bd"><small>${resSlot(r) === 'apres' ? 'Après' : 'Dinner'} · ✓ Booked</small><b>${esc(r.place)}</b>${meta ? `<i>${meta}</i>` : ''}${r.note && !/^https?:\/\//i.test(r.note) ? `<i>${esc(r.note)}</i>` : ''}${resFlags(r)}${spot || resLink(r) ? `<div class="ebtns">${spot ? `<button type="button" class="ebtn main" data-goto="${esc(spot[0])}">See the spot</button>${dir}` : ''}${resLink(r) ? `<a class="ebtn" href="${esc(resLink(r))}" target="_blank" rel="noopener">Modify / cancel</a>` : ''}</div>` : ''}<div class="tkf">${r.by ? `<span>Added by ${esc(r.by)}</span>` : ''}<span class="tkb"><button type="button" data-resedit="${esc(r.id)}">Edit</button><button type="button" data-resdel="${esc(r.id)}">Remove</button></span></div></div></div>`;
     }).join('') : '<div class="sub" style="padding:14px">No reservations yet. Add the first one.</div>';
     $('#places').querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { const n = b.dataset.goto, m = C.moments.find(m => m[3].some(x => x[2].includes(n))); eatTab = m ? m[0] : 'apres'; eatOpen.add(eatTab + ':' + n); renderEat(); const r = [...document.querySelectorAll('#places .cc')].find(x => x.dataset.k === eatTab + ':' + n); r ? r.scrollIntoView({ block: 'center' }) : window.scrollTo(0, 0); });
     $('#places').querySelectorAll('[data-resedit]').forEach(b => b.onclick = () => needName(() => editRes(b.dataset.resedit)));
@@ -1308,6 +1308,7 @@ $('#sugForm').onsubmit = ev => {
   toast('Thanks! Added to ' + ((C.moments.find(m => m[0] === sugMoment(x)) || [, ''])[1]));
 };
 const CARD_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg>';
+function resLink(r) { const l = String(r.link || (/^https?:\/\//i.test(r.note || '') ? r.note : '') || '').trim(); return /^https?:\/\/\S+$/i.test(l) ? l : /^[\w.-]+\.[a-z]{2,}\/\S*$/i.test(l) ? 'https://' + l : ''; }
 function resFlags(r) {
   const card = /^(yes|true)$/i.test(String(r.card || '')), cb = String(r.cancelBy || '').trim();
   if (!card && !cb) return '';
@@ -1333,7 +1334,7 @@ function editRes(id) {
   setTimeout(() => {
     const known = [...$('#rPlace').options].some(o => o.value === r.place);
     $('#rPlace').value = known ? r.place : '__other'; $('#rOtherWrap').hidden = known; if (!known) $('#rOther').value = r.place;
-    $('#rDay').value = String(+r.day); $('#rTime').value = r.time || ''; $('#rParty').value = +r.party || ''; $('#rUnder').value = r.under || ''; $('#rNote').value = r.note || '';
+    $('#rDay').value = String(+r.day); $('#rTime').value = r.time || ''; $('#rParty').value = +r.party || ''; $('#rUnder').value = r.under || ''; $('#rLink').value = resLink(r);
     cofSet('#rCard', /^(yes|true)$/i.test(String(r.card || ''))); $('#rCancelBy').value = r.cancelBy || '';
     $('#resForm').dataset.edit = id; $('#resModal h2').textContent = 'Edit reservation'; $('#resForm button[type=submit]').textContent = 'Save';
   }, 0);
@@ -1343,12 +1344,12 @@ $('#rCancel').onclick = () => $('#resModal').classList.remove('on');
 $('#resForm').onsubmit = ev => {
   ev.preventDefault();
   const other = $('#rPlace').value === '__other';
-  const r = { place: other ? $('#rOther').value.trim() : $('#rPlace').value, day: $('#rDay').value, time: $('#rTime').value.trim(), party: $('#rParty').value.trim(), under: $('#rUnder').value.trim(), note: $('#rNote').value.trim(), card: $('#rCard').getAttribute('aria-pressed') === 'true' ? 'yes' : '', cancelBy: $('#rCancelBy').value.trim(), by: who() };
+  const r = { place: other ? $('#rOther').value.trim() : $('#rPlace').value, day: $('#rDay').value, time: $('#rTime').value.trim(), party: $('#rParty').value.trim(), under: $('#rUnder').value.trim(), note: '', link: $('#rLink').value.trim(), card: $('#rCard').getAttribute('aria-pressed') === 'true' ? 'yes' : '', cancelBy: $('#rCancelBy').value.trim(), by: who() };
   if (!r.place) { $('#rOther').focus(); return; }
   $('#resModal').classList.remove('on');
   const eid = $('#resForm').dataset.edit;
   if (eid) {
-    const old = (S.reservations || []).find(x => x.id === eid) || {}; r.by = old.by || r.by;
+    const old = (S.reservations || []).find(x => x.id === eid) || {}; r.by = old.by || r.by; if (!/^https?:\/\//i.test(old.note || '')) r.note = old.note || '';
     send(Object.assign({ action: 'updateRes', id: eid }, r), () => { S.reservations = (S.reservations || []).map(x => x.id === eid ? Object.assign({}, x, r) : x); });
     toast('Reservation updated'); return;
   }
@@ -1759,7 +1760,7 @@ function openDinner(day, preset) {
     if (preset.place && (C.book || {})[preset.place]) DN.how = 'res';
     $('#dnDish').value = (D && D.dish) || '';
     $('#dnPlace').value = DN.place;
-    $('#dnNote').value = ''; $('#dnParty').value = ''; $('#dnUnder').value = who(); cofSet('#dnCard', false); $('#dnCancelBy').value = '';
+    $('#dnLink').value = ''; $('#dnParty').value = ''; $('#dnUnder').value = who(); cofSet('#dnCard', false); $('#dnCancelBy').value = '';
     dnDraw(); dnTimeStrip();
     $('#dnModal').classList.add('on'); $('#dnBody').scrollTop = 0; dnFit();
   });
@@ -1874,7 +1875,7 @@ $('#dnForm').onsubmit = ev => {
   const drop = () => { S.dinners = (S.dinners || []).filter(x => !(+x.day === day && (x.slot || 'dinner') === slot)); };
   if (DN.mode === 'out' && DN.place && DN.how === 'res') {
     const time = DN.time; if (!time) { toast('Pick a time'); $('#dnTimes').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    const r = { place: DN.place, day: String(day), time, party: $('#dnParty').value.trim(), under: $('#dnUnder').value.trim(), note: $('#dnNote').value.trim(), card: $('#dnCard').getAttribute('aria-pressed') === 'true' ? 'yes' : '', cancelBy: $('#dnCancelBy').value.trim(), by };
+    const r = { place: DN.place, day: String(day), time, party: $('#dnParty').value.trim(), under: $('#dnUnder').value.trim(), note: '', link: $('#dnLink').value.trim(), card: $('#dnCard').getAttribute('aria-pressed') === 'true' ? 'yes' : '', cancelBy: $('#dnCancelBy').value.trim(), by };
     $('#dnModal').classList.remove('on');
     if (dinnerOf(day, slot)) send({ action: 'saveDinner', day, slot, mode: '' }, drop);
     send(Object.assign({ action: 'addRes' }, r), () => { S.reservations = (S.reservations || []).concat([Object.assign({ id: 'tmp' + Date.now() }, r)]); });
