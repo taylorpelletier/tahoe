@@ -428,6 +428,12 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .cof{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;border-radius:12px;border:1px solid #33566b;background:#13232e;color:#7f9aa8;padding:0 12px;font:600 16px 'Work Sans',sans-serif;cursor:pointer}.cof svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}.cof[aria-pressed=true]{background:#4a2c1e;border-color:#f6a877;color:#f6a877}
 .tkx{display:flex;align-items:center;gap:11px;margin:10px 0 2px;padding-top:9px;border-top:1px solid #27465a;color:#f6a877}.tkx>svg{flex:none;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.tkx small{display:block;font:700 9.5px 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f9aa8}.tkx b{display:block;font:600 14px 'Work Sans',sans-serif;color:#7f9aa8;margin-top:2px}
 .tkb{margin-left:auto;display:flex;gap:14px}.tkb button{margin-left:0!important}
+.lk{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:48px;margin:0 -8px 0 0;padding:0;border:0;background:none;color:#4f6b7a;font:700 12px 'Work Sans',sans-serif;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lk svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .15s}.lk:active svg{transform:scale(.85)}
+.lk span{margin-top:1px}.lk.some{color:#9db4bf}.lk.on{color:#f6a877}.lk.on svg{fill:#f6a877}
+.lkby{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #27465a}
+.lkby .avs{display:inline-flex;align-items:center;flex:none}.lkby .avs i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 10.5px 'Work Sans',sans-serif;font-style:normal;background:#2a4a5c;color:#fff;box-shadow:0 0 0 2px #1b3140;margin-left:-6px}.lkby .avs i:first-child{margin-left:0}.lkby .avs i.me{background:#f6a877;color:#13232e}.lkby .avs b{margin-left:5px;font:600 12px 'Work Sans',sans-serif;color:#9db4bf}
+.lkby em{font:500 12.5px 'Work Sans',sans-serif;font-style:normal;color:#9db4bf;min-width:0}
 /* Booked tab · ticket stubs */
 #places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 .tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
@@ -1128,7 +1134,11 @@ const VNAME = Object.fromEntries(VIBES);
 const SKI_ICO = '<svg class="chi sk" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 14)"><path class="b" transform="rotate(30)" d="M-1.6,-10.6Q-1.7,-13 0,-13.3Q1.7,-13 1.6,-10.6L1.3,8.4Q1.3,9 0.7,9L-0.7,9Q-1.3,9 -1.3,8.4Z"/><path class="f" transform="rotate(-30)" d="M-1.6,-10.6Q-1.7,-13 0,-13.3Q1.7,-13 1.6,-10.6L1.3,8.4Q1.3,9 0.7,9L-0.7,9Q-1.3,9 -1.3,8.4Z"/></g></svg>';
 const DRIVE_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path class="w" d="M7 12.2l1.5-3.1h6.1l2.7 3.1z"/><path d="M4.8 16.8H3.2v-3.6l2.3-5.4h9.7l3.8 4.4 2.3.7v3.9h-1.5M9.2 16.8h5.6"/><circle class="a" cx="7" cy="17" r="2"/><circle class="a" cx="17" cy="17" r="2"/></svg>';
 function bindRows(root) {
-  root.querySelectorAll('.cc').forEach(r => r.onclick = e => { const im = e.target.closest('img.cth'); if (im && r.classList.contains('open') && im.naturalWidth) { LBX = [{ src: im.currentSrc || im.src, room: r.dataset.n }]; LBI = 0; lbxShow(); $('#lbx').hidden = false; document.body.style.overflow = 'hidden'; return; } const k = r.dataset.k, o = !eatOpen.has(k); o ? eatOpen.add(k) : eatOpen.delete(k); r.classList.toggle('open', o); r.nextElementSibling.hidden = !o; });
+  root.querySelectorAll('.cc').forEach(r => r.onclick = e => {
+    const lk = e.target.closest('.lk'); if (lk) { e.stopPropagation(); const p = lk.dataset.like; needName(() => toggleLike(p)); return; }
+    const k = r.dataset.k, im = e.target.closest('img.cth');
+    if (im && im.naturalWidth) { if (!r.classList.contains('open')) { eatOpen.add(k); r.classList.add('open'); r.nextElementSibling.hidden = false; } LBX = [{ src: im.currentSrc || im.src, room: r.dataset.n }]; LBI = 0; lbxShow(); $('#lbx').hidden = false; document.body.style.overflow = 'hidden'; return; }
+    const o = !eatOpen.has(k); o ? eatOpen.add(k) : eatOpen.delete(k); r.classList.toggle('open', o); r.nextElementSibling.hidden = !o; });
 }
 const picOf = (u, own) => { if (/^(https?:\/\/|img\/)/i.test(own || '')) return own; const r = (S.imgs || []).find(x => x.url === u); return r && /^https?:\/\//i.test(r.img) ? r.img : ''; };
 const CLOCK_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="a" d="M12 7.5V12l3 2"/></svg>';
@@ -1147,10 +1157,29 @@ function sechHead(t, sub) {
   const k = /truckee/i.test(t) ? 'town' : /crawl|night out/i.test(t) ? 'glass' : /mountain|base/i.test(t) ? 'mtn' : /home|house/i.test(t) ? 'home' : /off-ski/i.test(t) ? 'tix' : /drive|way/i.test(t) ? 'car' : /truckee/i.test(t) ? 'town' : /stateline|casino/i.test(t) ? 'cards' : 'pin';
   return `<div class="sech"><i class="si"><svg viewBox="0 0 24 24" aria-hidden="true">${SEC_ICO[k]}</svg></i><b>${esc(t)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div>`;
 }
+/* ---- likes: heart on every row (Eat + Explore) ---- */
+const HEART_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+const nkey = n => String(n || '').trim().toLowerCase();
+const likesOf = p => (S.likes || []).filter(x => String(x.place) === p);
+const likedByMe = p => !!who() && likesOf(p).some(x => nkey(x.name) === nkey(who()));
+function likeBtn(p) { const n = likesOf(p).length, me = likedByMe(p); return `<button type="button" class="lk${me ? ' on' : n ? ' some' : ''}" data-like="${esc(p)}" aria-label="${me ? 'Unlike' : 'Like'}" aria-pressed="${me}">${HEART_ICO}${n ? `<span>${n}</span>` : ''}</button>`; }
+function likedBy(p) {
+  const L = likesOf(p); if (!L.length) return '';
+  const names = L.map(x => String(x.name)), me = nkey(who());
+  const faces = names.slice(0, 4).map(n => `<i class="${nkey(n) === me ? 'me' : ''}">${ini(n).slice(0, 1)}</i>`).join('') + (names.length > 4 ? `<b>+${names.length - 4}</b>` : '');
+  const list = names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  return `<div class="lkby"><span class="avs">${faces}</span><em>${esc(list)} ${names.length === 1 ? 'wants' : 'want'} to go</em></div>`;
+}
+function toggleLike(p) {
+  const me = who(), had = likedByMe(p);
+  send({ action: 'toggleLike', place: p, name: me }, () => { S.likes = had ? (S.likes || []).filter(x => !(String(x.place) === p && nkey(x.name) === nkey(me))) : (S.likes || []).concat([{ place: p, name: me }]); });
+}
+const unesc = h => { const t = document.createElement('textarea'); t.innerHTML = h; return t.value; };
 function crow(k, img, crop, kick, name, chips, body, thumb, titleFirst) {
+  const raw = unesc(name);
   const o = eatOpen.has(k);
   const th = thumb ? thumb : img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:${/^(left|right)\b|%\s/.test(crop) ? esc(crop) : 'center ' + esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
-  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" data-n="${name}" role="button" tabindex="0"><span class="cthw">${th}${thumb ? '' : '<svg class="czoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg>'}</span><div class="cm">${titleFirst ? `<div class="cn tf">${name}</div><div class="ck sub2">${kick}</div>` : `<div class="ck">${kick}</div><div class="cn">${name}</div>`}${chips ? `<div class="chips">${chips}</div>` : ''}</div><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="cx"${o ? '' : ' hidden'}>${body}</div>`;
+  return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" data-n="${name}" role="button" tabindex="0"><span class="cthw">${th}${thumb ? '' : '<svg class="czoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg>'}</span><div class="cm">${titleFirst ? `<div class="cn tf">${name}</div><div class="ck sub2">${kick}</div>` : `<div class="ck">${kick}</div><div class="cn">${name}</div>`}${chips ? `<div class="chips">${chips}</div>` : ''}</div>${likeBtn(raw)}</div><div class="cx"${o ? '' : ' hidden'}>${body}${likedBy(raw)}</div>`;
 }
 function renderEat() {
   const areas = C.moments.concat([['res', 'Booked', '']]);
