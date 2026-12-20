@@ -1583,7 +1583,7 @@ function renderHome() {
     carsBooked < C.cars.length ? { open: 1, ic: CAR_ICO, t: 'Add Rental Cars', s: carsBooked + ' of ' + C.cars.length + ' Booked', go: '#crew', cta: 'Book' }
                                : { ic: '✓', t: 'All ' + C.cars.length + ' cars booked', s: 'RNO + SFO', go: '#crew', cta: 'See' },
     parked >= needPark.length ? { ic: '✓', t: 'Sunday parking reserved', s: (needPark.length === 1 ? '1 car' : 'All ' + needPark.length + ' cars') + ' · Sun 3/7', go: '#crew', cta: 'See' }
-         : { open: 1, ic: 'P', t: 'Reserve Parking', s: parked + ' of ' + needPark.length + ' cars · ' + (new Date() < new Date('2027-02-28T00:00:00') ? 'opens the week before' : 'Sun 3/7'), go: '#crew', cta: 'Reserve' },
+         : { open: 1, ic: 'P', t: 'Reserve Parking', s: parked + ' of ' + needPark.length + ' cars · ' + (tahoeDay() < '2027-02-28' ? 'opens the week before' : 'Sun 3/7'), go: '#crew', cta: 'Reserve' },
     dinners.length ? { ic: '✓', t: dinners.length + (dinners.length === 1 ? ' dinner booked' : ' dinners booked'), s: list(dinners.map(r => String(r.place || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill)\b).*$/i, '')), 3), go: '#eat', cta: 'See', res: 1 }
                    : { open: 1, ic: PLATE_ICO, t: 'Book Dinner Reservations', s: 'Book some placeholders', go: '#eat', cta: 'Book', res: 1 },
     (S.groceries || []).length ? { ic: '✓', t: S.groceries.length + (S.groceries.length === 1 ? ' item on the list' : ' items on the list'), s: S.groceries.filter(g => !g.got).length + ' to buy · ' + S.groceries.filter(g => g.got).length + ' bought', go: '#list', cta: 'See' }
@@ -1692,7 +1692,7 @@ function renderWeek() {
   const today = tripDay() >= 6 && tripDay() <= 13 ? tripDay() : 0, fold = today > 6;
   const days = [6, 7, 8, 9, 10, 11, 12, 13];
   const row = (c, ico, t, go, extra, tm, tag) => `<a class="${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span>${tag || ''}${tm ? `<time>${esc(String(tm).replace(':00', ''))}</time>` : ''}</a>`;
-  const hot = today || 6;
+  const hot = today || (tripPhase() === 'before' ? 6 : 0);
   el.innerHTML = days.map(d => {
     let items = '', plans = '';
     if (d === 6) items += row('', PLANE, 'Land RNO · SFO', '#crew') + row('', HOUSE, 'Check in', '#house', '', C.checkIn || '4:00 PM');
