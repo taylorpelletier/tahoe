@@ -988,7 +988,7 @@ async function fetchPics() {
 }
 async function load() {
   if (demo) return render();
-  try { const r = await fetch(API_URL); const j = await r.json(); if (j.ok) { S = j.state; render(); fetchPics(); } } catch (e) { toast("Can't reach the shared list right now"); }
+  try { const r = await fetch(API_URL); const j = await r.json(); if (j.ok) { S = j.state; LS.set('state', S); render(); fetchPics(); } } catch (e) { toast("Can't reach the shared list right now"); }
 }
 async function send(body, local) {
   if (demo) { local(); LS.set('demo', S); render(); return; }
@@ -996,7 +996,7 @@ async function send(body, local) {
   try {
     const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
     const j = await r.json();
-    if (j.ok) { S = j.state; render(); } else { toast(j.error || 'Something went wrong'); load(); }
+    if (j.ok) { S = j.state; LS.set('state', S); render(); } else { toast(j.error || 'Something went wrong'); load(); }
   } catch (e) { toast("Couldn't save. Check your connection."); load(); }
 }
 
@@ -1899,6 +1899,8 @@ function route() {
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
+// Show the last copy this phone saw right away, then refresh from the Sheet in the background
+if (!demo) { const c = LS.get('state', null); if (c && typeof c === 'object') S = Object.assign(S, c); }
 route(); render(); load();
 if (!demo) setInterval(() => { if (!document.hidden) load(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
