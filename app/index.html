@@ -434,6 +434,43 @@ a.row[href="#house"]{background:#0b1820 !important;border:1px solid #27465a}
 .lkby{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #27465a}
 .lkby .avs{display:inline-flex;align-items:center;flex:none}.lkby .avs i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 10.5px 'Work Sans',sans-serif;font-style:normal;background:#2a4a5c;color:#fff;box-shadow:0 0 0 2px #1b3140;margin-left:-6px}.lkby .avs i:first-child{margin-left:0}.lkby .avs i.me{background:#f6a877;color:#13232e}.lkby .avs b{margin-left:5px;font:600 12px 'Work Sans',sans-serif;color:#9db4bf}
 .lkby em{font:500 12.5px 'Work Sans',sans-serif;font-style:normal;color:#9db4bf;min-width:0}
+/* Trip mode (home) */
+body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
+.tday{border-radius:18px;background:linear-gradient(180deg,#1f4a50,#16343a);box-shadow:inset 0 0 0 1.5px #6cb6d1;padding:16px 16px 14px;color:#fff}
+.tday-top{display:flex;justify-content:space-between;align-items:flex-start}
+.tday-k{font:700 11px 'Work Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9fd6df}
+.tday-d{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;margin-top:2px}.tday-d span{color:#9fd6df;margin-right:8px}
+.tday-pill{font:700 11px 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fd6df;border:1px solid #3f8597;border-radius:99px;padding:5px 10px;white-space:nowrap}
+.tday-wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px;padding:12px 0;border-top:1px solid #2f6a73;border-bottom:1px solid #2f6a73}
+.tday-wx b{display:flex;align-items:center;gap:3px;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:28px;line-height:1;white-space:nowrap}.tday-wx small{display:block;font:500 11px 'Work Sans',sans-serif;color:#9db4bf;margin-top:3px}
+.tday-wx svg{width:15px;height:15px;fill:none;stroke:#9fd6df;stroke-width:2;stroke-linecap:round}
+.tbtn{display:flex;align-items:center;gap:8px;justify-content:center;width:100%;min-height:44px;border:0;border-radius:12px;background:rgba(19,35,46,.4);box-shadow:inset 0 0 0 1px #3f8597;color:#9fd6df;font:600 14px 'Work Sans',sans-serif;text-decoration:none;cursor:pointer}
+.tbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dc.tcopy{margin:0}.dc.tcopy:before{display:none}.dc.tcopy .dch{display:none}.dc.tcopy .dcl{margin-top:0}
+.plan{border-radius:16px;background:#1b3140;border:1px solid #27465a;overflow:hidden}
+.plan a{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;color:#fff;font:600 15px 'Work Sans',sans-serif}
+.plan a+a{border-top:1px solid #27465a}.plan a>svg{flex:none;width:20px;height:20px;fill:none;stroke:#6cb6d1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plan a span{flex:1;min-width:0}.plan a small{display:block;font:500 12.5px 'Work Sans',sans-serif;color:#9db4bf;margin-top:2px}
+.plan time{flex:none;font:700 13px 'Work Sans',sans-serif;color:#9fd6df}
+.plan a.o,.plan a.o time{color:#f6a877}.plan a.o>svg{stroke:#f6a877}
+.plan a.dim{color:#9db4bf}.plan a.dim>svg{stroke:#5f7d8c}.plan a.dim time{color:#f6a877}
+.chk i{flex:none;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.5px #3b6175;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#13232e}
+.chk.done i{background:#9fd6df;box-shadow:none}.chk.done span{color:#7f9aa8;text-decoration:line-through;text-decoration-color:#5f7d8c}
+.out{border-radius:18px;background:#1b3140;border:1px solid #2f5266;padding:16px;color:#fff}
+.out-big{display:flex;align-items:baseline;gap:10px}.out-big b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:54px;line-height:1;color:#f6a877}.out-big span{font:600 14px 'Work Sans',sans-serif;color:#9db4bf}
+.out-bar{height:8px;border-radius:99px;background:#13232e;margin:12px 0 6px;overflow:hidden}.out-bar i{display:block;height:100%;background:linear-gradient(90deg,#f08a4b,#f6a877);border-radius:99px;transition:width .3s}
+.out-row{display:flex;justify-content:space-between;font:500 12px 'Work Sans',sans-serif;color:#9db4bf}
+.wrap{border-radius:18px;overflow:hidden;background:#1b3140;border:1px solid #2f5266;color:#fff}
+.wrap-hero{position:relative;height:150px;background:url(img/cover.jpg) center 60%/cover}
+.wrap-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,49,64,0) 30%,#1b3140)}
+.wrap-hero div{position:absolute;left:16px;bottom:10px;z-index:1}.wrap-hero b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:40px;line-height:1}.wrap-hero small{font:600 12px 'Work Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9fd6df}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#27465a;border-top:1px solid #27465a}
+.stats div{background:#1b3140;padding:12px 8px;text-align:center}.stats b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:30px;line-height:1;color:#9fd6df}.stats small{display:block;font:500 11px 'Work Sans',sans-serif;color:#9db4bf;margin-top:3px}
+.wrap-btns{padding:12px}
+.nxt{border-radius:18px;padding:16px;background:#4a2c1e;box-shadow:inset 0 0 0 1.5px #f6a877;color:#ffc39c;margin-top:16px}
+.nxt b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:30px;line-height:1;color:#ffc39c}.nxt small{display:block;font:500 13px 'Work Sans',sans-serif;color:#f3cdb3;margin-top:4px}
+.nxb{display:inline-flex;margin-top:12px;padding:9px 16px;border:0;border-radius:99px;background:#f08a4b;color:#13232e;font:700 14px 'Work Sans',sans-serif;cursor:pointer}.nxb.on{background:transparent;box-shadow:inset 0 0 0 1.5px #f6a877;color:#ffc39c}
+.wpast{display:block;width:100%;margin:0 0 12px;padding:10px;border:0;border-radius:12px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;color:#9fd6df;font:600 13px 'Work Sans',sans-serif;cursor:pointer}
 /* Booked tab · ticket stubs */
 #places.tkwrap{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 .tk{display:flex;border-radius:14px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;margin-top:12px;overflow:hidden}
@@ -728,6 +765,10 @@ const C = {
   arrive: '2027-03-06T12:00:00-08:00',
   checkIn: '4:00 PM',
   checkOut: '10:00 AM',
+  lifts: '9–4',                       // shown on the Today card during the trip
+  leaveBy: { RNO: 150, SFO: 300 },    // minutes before takeoff to leave the house (drive + airport time)
+  checkoutList: ['Strip the beds', 'Run the dishwasher', 'Clear out the fridge', 'Hot tub cover on', 'Trash to the bins', 'Thermostat to 60°', 'Windows + doors locked', 'Key back in the lockbox'],
+  album: '',                          // shared photo album link for the wrap-up card
   // Celebrations on The week: day → [who (header pill), row label, right-side note]
   celebrations: [[7, 'Sydney', 'Birthday drinks', 'Spot TBD']],
   wifi: '[NETWORK]',
@@ -912,6 +953,10 @@ const C = {
 /* ============ END OF EDIT SECTION ============ */
 
 const $ = s => document.querySelector(s);
+const ASOF = ((new URLSearchParams(location.search).get('asof') || '').match(/^\d{4}-\d{2}-\d{2}$/) || [''])[0];
+const tahoeDay = () => ASOF || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const tripDay = () => { const t = tahoeDay(); return t.slice(0, 8) === '2027-03-' ? +t.slice(8) : 0; };
+const tripPhase = () => { const t = tahoeDay(); return t < '2027-03-06' ? 'before' : t <= '2027-03-12' ? 'during' : t === '2027-03-13' ? 'last' : 'after'; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('tahoe.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tahoe.' + k, JSON.stringify(v)); } catch (e) {} } };
 var S = { groceries: [], flights: [], likes: [], cars: [], events: [], imgs: [], wifi: null, ikon: null, reservations: [], suggestions: [], parking: [], dinners: [] };
@@ -1432,12 +1477,14 @@ async function loadSnow48() {
   if (c && Date.now() - c.at < 36e5) return;
   try {
     const u = 'https://api.open-meteo.com/v1/forecast?latitude=39.197&longitude=-120.235&elevation=2400'
-      + '&hourly=snowfall&past_days=2&forecast_days=3&precipitation_unit=inch&timeformat=unixtime';
+      + '&hourly=snowfall&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles&past_days=2&forecast_days=3&precipitation_unit=inch&timeformat=unixtime';
     const j = await (await fetch(u)).json();
     const t = j.hourly.time, sf = j.hourly.snowfall, now = Date.now() / 1000;
-    let past = 0, next = 0;
-    t.forEach((x, i) => { const v = sf[i] || 0; if (x < now && x >= now - 172800) past += v; else if (x >= now && x < now + 172800) next += v; });
-    const o = { past, next, at: Date.now() }; LS.set('snow48', o); show(o);
+    let past = 0, next = 0, p24 = 0;
+    t.forEach((x, i) => { const v = sf[i] || 0; if (x < now && x >= now - 172800) past += v; else if (x >= now && x < now + 172800) next += v; if (x < now && x >= now - 86400) p24 += v; });
+    const dl = j.daily || {}, hi = (dl.temperature_2m_max || [])[2], lo = (dl.temperature_2m_min || [])[2];
+    const o = { past, next, p24, hi: hi == null ? null : Math.round(hi), lo: lo == null ? null : Math.round(lo), at: Date.now() }; LS.set('snow48', o); show(o);
+    if (tripPhase() === 'during') renderHome();
   } catch (e) {}
 }
 loadSnow48();
@@ -1479,7 +1526,6 @@ $('#wifiForm').onsubmit = e => {
 };
 
 /* ---- ikon group (one link per day, clears at midnight Tahoe time) ---- */
-const tahoeDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const ikonNow = () => { const k = S.ikon; return k && k.link && k.day === tahoeDay() ? k : null; };
 function renderIkon() {
   const k = ikonNow(), el = $('#ikonCard');
@@ -1505,12 +1551,14 @@ let ikonDay = tahoeDay();
 setInterval(() => { const d = tahoeDay(); if (d !== ikonDay) { ikonDay = d; renderIkon(); } }, 60000);
 
 
-/* ---- home: phase-based (planning phase for now) ---- */
+/* ---- home: planning phase (trip mode is renderTrip) ---- */
 const CART_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l2.5 11h10.5l2.5-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>';
 const PLATE_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"/><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M17 3c-2 2-2 6 0 8v10"/><path d="M17 3c-2 2-2 6 0 8z" fill="currentColor"/></svg>';
 const CAR_ICO = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><path d="M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 12h14"/></svg>';
 function renderHome() {
-  const days = Math.ceil((new Date(C.arrive) - new Date()) / 864e5);
+  const ph = tripPhase(); document.body.dataset.phase = ph;
+  if (ph !== 'before') return renderTrip(ph, tripDay());
+  const days = Math.round((Date.parse('2027-03-06') - Date.parse(tahoeDay())) / 864e5);
   const has = n => S.flights.some(f => String(f.name).toLowerCase() === String(n).toLowerCase());
   const inN = C.crew.filter(has).length;
   const from = [...new Set(S.flights.map(f => String(f.arrFrom || '').toUpperCase().trim()).filter(Boolean))];
@@ -1547,6 +1595,83 @@ function renderHome() {
   $('#homeTodo').querySelectorAll('[data-res]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
 }
 
+/* ---- trip mode: home switches by Tahoe date. Preview any day with ?asof=2027-03-08 ---- */
+function renderTrip(ph, td) {
+  const WDN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const wd = d => WDN[new Date(2027, 2, d).getDay()];
+  const SV = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const LINK = SV('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>');
+  const PIN = SV('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>');
+  const FLAKE = SV('<path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/>');
+  const PLANE = SV('<path d="M2 16l20-6-20-6 3 6z"/>');
+  const CAM = SV('<path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>');
+  const head = (t, s) => `<div class="hsec"><div class="bebas" style="font-size:24px">${t}</div><div class="sub" style="font-size:12px">${s || ''}</div></div>`;
+  const hm = t => { const m = mins(t); return isNaN(m) ? '' : ((Math.floor(m / 60) % 12) || 12) + (m % 60 ? ':' + String(m % 60).padStart(2, '0') : '') + ' ' + (m < 720 ? 'AM' : 'PM'); };
+  let hero = '', todo = '';
+  $('#hPhase').textContent = ph === 'during' ? 'Day ' + (td - 5) + ' of 8' : ph === 'last' ? 'Last day' : 'That’s a wrap';
+  if (ph === 'during') {
+    const w = LS.get('snow48', null), ski = td >= 7 && td <= 12, k = ikonNow();
+    const inch = v => v == null ? '—' : (v > 0 && v < 1 ? '<1' : Math.round(v)) + '″';
+    const third = ski ? `<div><b>${esc(C.lifts || '9–4')}</b><small>lifts open</small></div>` : `<div><b>${esc(hm(C.checkIn))}</b><small>check in</small></div>`;
+    const btn = ski ? (k ? `<a class="tbtn" href="${esc(k.link)}" target="_blank" rel="noopener">${LINK} Join today’s Ikon group</a>` : `<button type="button" class="tbtn" id="tIkon">+ Add today’s Ikon link</button>`)
+      : `<a class="tbtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.address)}" target="_blank" rel="noopener">${PIN} Directions to the house</a>`;
+    hero = `<div class="tday"><div class="tday-top"><div><div class="tday-k">Today</div><div class="tday-d"><span>${td}</span>${wd(td)}</div></div><span class="tday-pill">Day ${td - 5} of 8</span></div>
+      <div class="tday-wx"><div class="sn"><b>${FLAKE}${inch(w && w.p24)}</b><small>last 24 hrs</small></div><div><b>${w && w.hi != null ? w.hi + '° / ' + w.lo + '°' : '—'}</b><small>high · low</small></div>${third}</div>${btn}</div>`;
+    todo = head('Today’s plan', wd(td).slice(0, 3) + ' 3/' + td) + '<div id="homeToday"></div>' + head('Tomorrow', wd(td + 1).slice(0, 3) + ' 3/' + (td + 1)) + '<div id="homeTmrw"></div>';
+  } else if (ph === 'last') {
+    const L = C.checkoutList || [], isDone = i => (S.likes || []).some(x => String(x.place) === 'checkout:' + i);
+    const done = L.filter(isDone).length;
+    const out = mins(C.checkOut || '10:00 AM');
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    const now = ASOF ? 8 * 60 : +p.find(x => x.type === 'hour').value * 60 + +p.find(x => x.type === 'minute').value, left = out - now;
+    hero = `<div class="out"><div class="tday-k">Checkout · Sat 3/13</div><div class="out-big"><b>${esc(hm(C.checkOut || '10:00 AM'))}</b><span>${left > 0 ? 'in ' + (left >= 60 ? Math.floor(left / 60) + ' hr ' : '') + (left % 60) + ' min' : 'Time to roll'}</span></div>
+      <div class="out-bar"><i style="width:${L.length ? Math.round(done / L.length * 100) : 0}%"></i></div><div class="out-row"><span>${done} of ${L.length} done</span><span>${'Sunset Blue'}</span></div></div>`;
+    const fl = (S.flights || []).filter(f => f.depTime);
+    const groups = {};
+    fl.forEach(f => { const a = String(f.airport || ap(f.name) || 'RNO').toUpperCase(), key = f.depTime + '|' + a + '|' + String(f.depTo || '').toUpperCase(); (groups[key] = groups[key] || []).push(f.name); });
+    const home = Object.keys(groups).sort().map(key => {
+      const [t, a, to] = key.split('|'), names = groups[key], hh = String(t).split(':').map(Number), leave = hh[0] * 60 + (hh[1] || 0) - ((C.leaveBy || {})[a] || 150);
+      const who = names.length > 3 ? names.slice(0, 2).join(', ') + ' +' + (names.length - 2) : names.join(', ');
+      const lv = leave > 0 ? ((Math.floor(leave / 60) % 12) || 12) + ':' + String(leave % 60).padStart(2, '0') : '';
+      return `<a class="o" href="#crew">${PLANE}<span>${esc(who)} → ${esc(to || '?')}<small>${a !== 'RNO' ? 'From ' + esc(a) + ' · ' : ''}${lv ? 'Leave the house by ' + lv : ''}</small></span><time>${esc(((hh[0] % 12) || 12) + ':' + String(hh[1] || 0).padStart(2, '0') + (hh[0] < 12 ? ' AM' : ' PM'))}</time></a>`;
+    }).join('');
+    const none = C.crew.filter(n => !fl.some(f => String(f.name).toLowerCase() === n.toLowerCase()));
+    todo = head('Before we go', 'tap to check off') + `<div class="plan">${L.map(i => `<a href="#" class="chk${isDone(i) ? ' done' : ''}" data-chk="${esc(i)}"><i>${isDone(i) ? '✓' : ''}</i><span>${esc(i)}</span></a>`).join('')}</div>`
+      + head('Heading home', 'RNO is ~1 hr') + `<div class="plan">${home}${none.length ? `<a class="dim" href="#crew">${PLANE}<span>No flight home yet<small>${esc(none.length > 5 ? none.slice(0, 4).join(', ') + ' +' + (none.length - 4) : none.join(', '))}</small></span><time>Add ›</time></a>` : ''}</div>`;
+  } else {
+    const din = S.dinners || [], R = (S.reservations || []).filter(r => !/park/i.test(r.place || ''));
+    const homeN = din.filter(d => d.mode === 'home' && (d.slot || 'dinner') === 'dinner').length;
+    const outN = R.filter(r => resSlot(r) === 'dinner').length + din.filter(d => d.mode === 'out' && (d.slot || 'dinner') === 'dinner').length;
+    const ts = LS.get('tripSnow', null);
+    const stats = [[C.crew.length, 'of us'], [6, 'ski days'], [ts != null ? Math.round(ts) + '″' : '—', 'of new snow'], [homeN, homeN === 1 ? 'dinner in' : 'dinners in'], [outN, outN === 1 ? 'night out' : 'nights out'], [(C.celebrations || []).length, (C.celebrations || []).length === 1 ? 'birthday' : 'birthdays']];
+    hero = `<div class="wrap"><div class="wrap-hero"><div><small>Mar 6–13 · ${'Sunset Blue'}</small><b>That’s a wrap</b></div></div>
+      <div class="stats">${stats.map(([n, l]) => `<div><b>${n}</b><small>${l}</small></div>`).join('')}</div>${C.album ? `<div class="wrap-btns"><a class="tbtn" href="${esc(C.album)}" target="_blank" rel="noopener">${CAM} Trip photos</a></div>` : ''}</div>`;
+    const NX = 'trip:2028', ins = likesOf(NX), meIn = likedByMe(NX);
+    todo = `<div class="nxt"><b>Same time next year?</b><small>${ins.length ? esc(ins.map(x => x.name).join(', ')) + (ins.length === 1 ? ' is' : ' are') + ' in for 2028.' : 'Tap if you’re in for 2028 and we’ll start the hunt.'}</small><button type="button" class="nxb${meIn ? ' on' : ''}" id="tNext">${meIn ? '✓ I’m in' : 'I’m in ›'}</button></div>`;
+    const fav = Object.entries((S.likes || []).filter(x => !/^(checkout|trip):/.test(x.place)).reduce((a, x) => (a[x.place] = (a[x.place] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1])[0];
+    const hl = R.slice().sort((a, b) => +a.day - +b.day).map(r => `<a class="o" href="#eat">${DN_FORK}<span>${esc(r.place)}<small>${wd(+r.day).slice(0, 3)} 3/${+r.day}${r.party ? ' · party of ' + esc(r.party) : ''}</small></span></a>`).join('')
+      + (C.celebrations || []).map(c => `<a class="o" href="#">${DN_ICO('<path d="M4 21v-7.5a1.5 1.5 0 0 1 1.5-1.5h13a1.5 1.5 0 0 1 1.5 1.5V21"/><path d="M3 21h18"/><path d="M12 12V8.5"/>')}<span>${esc(c[1])}’s birthday<small>${wd(c[0]).slice(0, 3)} 3/${c[0]}</small></span></a>`).join('')
+      + (fav && fav[1] > 1 ? `<a class="o" href="#eat">${DN_ICO('<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>')}<span>Group favorite<small>${esc(fav[0])} · ${fav[1]} hearts</small></span></a>` : '');
+    if (hl) todo += head('Highlights', 'from the week') + `<div class="plan">${hl}</div>`;
+    loadTripSnow();
+  }
+  $('#homeHero').innerHTML = hero; $('#homeTodo').innerHTML = todo;
+  if ($('#tIkon')) $('#tIkon').onclick = () => { $('#iLink').value = ''; $('#iClear').hidden = true; $('#ikonModal').classList.add('on'); };
+  if ($('#tNext')) $('#tNext').onclick = () => needName(() => toggleLike('trip:2028'));
+  $('#homeTodo').querySelectorAll('[data-chk]').forEach(a => a.onclick = e => { e.preventDefault(); const p = 'checkout:' + a.dataset.chk, had = (S.likes || []).some(x => String(x.place) === p);
+    send({ action: 'toggleLike', place: p, name: '✓' }, () => { S.likes = had ? (S.likes || []).filter(x => String(x.place) !== p) : (S.likes || []).concat([{ place: p, name: '✓' }]); }); });
+}
+// Total snowfall Mar 6–13 for the wrap-up card (fetched once after the trip)
+async function loadTripSnow() {
+  if (LS.get('tripSnow', null) != null || tahoeDay() < '2027-03-14') return;
+  try {
+    const u = 'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=39.197&longitude=-120.235&elevation=2400&start_date=2027-03-06&end_date=2027-03-13&daily=snowfall_sum&precipitation_unit=inch&timezone=America%2FLos_Angeles';
+    const j = await (await fetch(u)).json();
+    const tot = (j.daily && j.daily.snowfall_sum || []).reduce((a, v) => a + (v || 0), 0);
+    LS.set('tripSnow', tot); renderHome();
+  } catch (e) {}
+}
+
 function renderWeek() {
   const el = $('#weekTl'); if (!el) return;
   const W = p => '<svg class="wi" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
@@ -1564,7 +1689,7 @@ function renderWeek() {
   const evs = evList();
   const needPark = C.cars.filter(c => !parkSkip(c.n)), parked = needPark.filter(c => parkOf(c.n)).length;
   const short = n => (C.nick || {})[n] || String(n || '').replace(/\s+(&|(Bistro|Restaurant|Bar|Grill|Lodge)\b).*$/i, '').replace(/\s*\(.*\)$/, '');
-  const now = new Date(), today = now.getFullYear() === 2027 && now.getMonth() === 2 ? now.getDate() : 0;
+  const today = tripDay() >= 6 && tripDay() <= 13 ? tripDay() : 0, fold = today > 6;
   const days = [6, 7, 8, 9, 10, 11, 12, 13];
   const row = (c, ico, t, go, extra, tm, tag) => `<a class="${c}" href="${go}"${extra || ''}>${ico}<span>${esc(t)}</span>${tag || ''}${tm ? `<time>${esc(String(tm).replace(':00', ''))}</time>` : ''}</a>`;
   const hot = today || 6;
@@ -1590,11 +1715,25 @@ function renderWeek() {
     if (cel) { const B = dinnerOf(d, 'drinks'); plans += row('bd', CAKE, B && B.place ? 'Bday Drinks · ' + short(B.place) : cel[2], '#', ` data-dn="${d}" data-slot="drinks"`, B && B.place ? (B.time ? '~' + B.time : '') : B && B.time ? '~' + B.time : (cel[3] || '')); }
     if (d === 13) items += row('', HOUSE, 'Check out', '#house', '', C.checkOut || '10:00 AM') + row('', PLANE, 'Fly home', '#crew');
     const wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, d).getDay()];
-    return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}" data-d="${d}"><div class="dch"><b>${d}</b><span class="wd">${wd}</span>${(C.celebrations || []).filter(x => x[0] === d).map(x => `<span class="bdpill"><svg viewBox="0 0 24 24" aria-hidden="true">${CAKEP}</svg>${esc(x[1])}</span>`).join('')}<small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl"><div class="dg">${items}</div>${plans ? `<div class="dg">${plans}</div>` : ''}</div></div>`;
+    return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}${fold && d < today ? ' past' : ''}" data-d="${d}"${fold && d < today && !weekPast ? ' hidden' : ''}><div class="dch"><b>${d}</b><span class="wd">${wd}</span>${(C.celebrations || []).filter(x => x[0] === d).map(x => `<span class="bdpill"><svg viewBox="0 0 24 24" aria-hidden="true">${CAKEP}</svg>${esc(x[1])}</span>`).join('')}<small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl"><div class="dg">${items}</div>${plans ? `<div class="dg">${plans}</div>` : ''}</div></div>`;
   }).join('');
-  el.querySelectorAll('[data-wres]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
-  el.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDinner(+a.dataset.dn, a.dataset.slot ? { slot: a.dataset.slot } : null); }));
+  const nPast = fold ? today - 6 : 0;
+  if (nPast) el.insertAdjacentHTML('afterbegin', `<button type="button" class="wpast" id="wPast">${weekPast ? 'Hide earlier days' : 'Show ' + nPast + ' earlier day' + (nPast > 1 ? 's' : '')}</button>`);
+  if ($('#wPast')) $('#wPast').onclick = () => { weekPast = !weekPast; renderWeek(); };
+  // trip mode: copy today's and tomorrow's cards onto Home
+  const copy = (id, d) => { const box = $(id), c = el.querySelector(`.dc[data-d="${d}"]`); if (!box) return; box.innerHTML = c ? `<div class="dc tcopy">${c.innerHTML}</div>` : ''; return box; };
+  const ht = copy('#homeToday', today), hm = copy('#homeTmrw', today + 1);
+  if (ht) {
+    const need = (S.groceries || []).filter(g => +g.meal === today && !g.got).length, D = dinnerOf(today);
+    const g = ht.querySelector('.dg:last-child');
+    if (need && D && D.mode === 'home' && g) g.insertAdjacentHTML('beforeend', row('h', W('<path d="M2 4h3l2.5 11h10.5l2.5-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>'), need + (need === 1 ? ' ingredient' : ' ingredients') + ' to buy', '#list', '', 'See ›'));
+  }
+  [el, ht, hm].filter(Boolean).forEach(r => {
+    r.querySelectorAll('[data-wres]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
+    r.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDinner(+a.dataset.dn, a.dataset.slot ? { slot: a.dataset.slot } : null); }));
+  });
 }
+let weekPast = false;
 
 /* ---- Dinners: house nights (cooks + ingredients), walk-ins, spot TBD. Reservations still live in S.reservations ---- */
 function dinnerOf(d, slot) { slot = slot || 'dinner'; return (S.dinners || []).find(x => +x.day === +d && (x.slot || 'dinner') === slot) || null; }
