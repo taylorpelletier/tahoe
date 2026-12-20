@@ -965,7 +965,7 @@ function parkOf(n) { return (S.parking || []).find(r => String(r.n) === String(n
 const SKIP = 'SKIP';
 function parkSkip(n) { const p = parkOf(n); return !!p && String(p.code).toUpperCase() === SKIP; }
 function carName(c) { const i = carInfo(c); return 'Car ' + c.n + ' · ' + (i.driver || 'Driver TBD'); };
-let mode = 'arr', eatTab = 'apres', pending = null, eatOpen = new Set();
+let mode = tahoeDay() >= '2027-03-07' ? 'dep' : 'arr', eatTab = 'apres', pending = null, eatOpen = new Set();
 const demo = !API_URL;
 if (demo) { $('#demo').hidden = false; S = LS.get('demo', S); }
 
