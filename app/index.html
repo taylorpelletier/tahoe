@@ -1890,7 +1890,14 @@ $('#dnForm').onsubmit = ev => {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-addwk]'); if (!b) return; const place = b.dataset.addwk, slot = dnApres(place) ? 'apres' : 'dinner'; const free = dnNights().find(n => !slotBusy(n, slot)) || 6; openDinner(free, { place, slot }); });
 
-function render() { renderHome(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
+// Until the day before travel, trust the airline's schedule over the lookup service's arrival "prediction"
+function schedTimes() {
+  const d = tahoeDay();
+  (S.flights || []).forEach(f => [['arr', '2027-03-05'], ['dep', '2027-03-12']].forEach(([k, from]) => {
+    if (d < from && f[k + 'Sched'] && f[k + 'Time'] !== f[k + 'Sched'] && !/delay|cancel/i.test(f[k + 'Status'] || '')) f[k + 'Time'] = f[k + 'Sched'];
+  }));
+}
+function render() { schedTimes(); renderHome(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
 function route() {
   const v = (location.hash || '#home').slice(1);
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
