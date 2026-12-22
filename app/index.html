@@ -1451,9 +1451,16 @@ function renderList() {
     : open.map(row).join('');
   $('#gDone').innerHTML = done.map(row).join('');
   $('#gOpenN').textContent = open.length + ' to buy'; $('#gDoneN').textContent = done.length + ' bought'; $('#gDoneCard').hidden = !done.length;
-  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; send({ action: 'toggleItem', id }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = !g.got; }); });
+  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; dogEgg(id); send({ action: 'toggleItem', id }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = !g.got; }); });
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }); });
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editItem(b.dataset.edit));
+}
+// Easter egg: checking off anything with "dog" in it plays a sound (on the phone that tapped)
+let dogSnd = null;
+function dogEgg(id) {
+  const g = S.groceries.find(x => x.id === id);
+  if (!g || g.got || !/dog/i.test(g.name || '')) return;
+  try { dogSnd = dogSnd || new Audio('sounds/dogs.mp3'); dogSnd.currentTime = 0; dogSnd.play().catch(() => {}); } catch (e) {}
 }
 // Tap an item's name to edit it (the circle still marks it bought)
 let editingItem = null;
