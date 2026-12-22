@@ -1451,15 +1451,14 @@ function renderList() {
     : open.map(row).join('');
   $('#gDone').innerHTML = done.map(row).join('');
   $('#gOpenN').textContent = open.length + ' to buy'; $('#gDoneN').textContent = done.length + ' bought'; $('#gDoneCard').hidden = !done.length;
-  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; dogEgg(id); send({ action: 'toggleItem', id }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = !g.got; }); });
+  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; send({ action: 'toggleItem', id }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = !g.got; }); });
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }); });
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editItem(b.dataset.edit));
 }
-// Easter egg: checking off anything with "dog" in it plays a sound (on the phone that tapped)
+// Easter egg: adding anything with "dog" in it to the grocery list plays a sound (on the phone that added it)
 let dogSnd = null;
-function dogEgg(id) {
-  const g = S.groceries.find(x => x.id === id);
-  if (!g || g.got || !/dog/i.test(g.name || '')) return;
+function dogEgg(name) {
+  if (!/dog/i.test(name || '')) return;
   try { dogSnd = dogSnd || new Audio('sounds/dogs.mp3'); dogSnd.currentTime = 0; dogSnd.play().catch(() => {}); } catch (e) {}
 }
 // Tap an item's name to edit it (the circle still marks it bought)
@@ -1484,7 +1483,7 @@ $('#itemForm').onsubmit = e => {
 $('#gForm').onsubmit = e => {
   e.preventDefault();
   const name = $('#gIn').value.trim(); if (!name) return;
-  needName(() => { $('#gIn').value = ''; send({ action: 'addItem', name, who: who() }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false }); }); });
+  needName(() => { $('#gIn').value = ''; dogEgg(name); send({ action: 'addItem', name, who: who() }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false }); }); });
 };
 
 /* ---- routing ---- */
@@ -1897,7 +1896,7 @@ $('#dnModal').addEventListener('keydown', e => { if (e.target.id === 'dnIngIn' &
 function dnAddIng() {
   const name = ($('#dnIngIn').value || '').trim(); if (!name) return;
   const meal = DN.day;
-  send({ action: 'addItem', name, who: who(), meal }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false, meal }); });
+  dogEgg(name); send({ action: 'addItem', name, who: who(), meal }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false, meal }); });
   $('#dnIngIn').value = ''; dnIng(); $('#dnIngIn').focus();
 }
 $('#dnPlace').addEventListener('input', () => { if ($('#dnPlace').value.trim() !== DN.place) DN.place = ''; dnPick(); $('#dnHowWrap').hidden = !DN.place; });
