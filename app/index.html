@@ -992,18 +992,37 @@ async function fetchPics() {
     const j = await r.json(); if (j.ok) { S = j.state; render(); }
   } catch (e) {}
 }
+// Saving: your change shows at once and stays put. Answers from the Sheet that are older than
+// your latest save are ignored, and changes still on their way are laid back on top of any
+// fresh copy, so nothing flickers back and forth while a save is in flight.
+let wSeq = 0, wApplied = 0, wEpoch = 0, wInFlight = 0;
+const pendingRedo = new Map();
+function applyServer(state) {
+  LS.set('state', state); S = state;
+  pendingRedo.forEach(fn => { try { fn(); } catch (e) {} });
+  render();
+}
 async function load() {
   if (demo) return render();
-  try { const r = await fetch(API_URL); const j = await r.json(); if (j.ok) { S = j.state; LS.set('state', S); render(); fetchPics(); } } catch (e) { toast("Can't reach the shared list right now"); }
+  if (wInFlight) return; // a save is on its way, and its answer brings everything up to date
+  const ep = wEpoch;
+  try {
+    const r = await fetch(API_URL); const j = await r.json();
+    if (j.ok && ep === wEpoch && !wInFlight) { applyServer(j.state); fetchPics(); }
+  } catch (e) { toast("Can't reach the shared list right now"); }
 }
-async function send(body, local) {
+// redo = true when the local change is safe to apply again (setting a value, removing by id)
+async function send(body, local, redo) {
   if (demo) { local(); LS.set('demo', S); render(); return; }
   local(); render();
+  const n = ++wSeq; wInFlight++; if (redo) pendingRedo.set(n, local);
+  const done = () => { pendingRedo.delete(n); wInFlight--; wEpoch++; };
   try {
     const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
-    const j = await r.json();
-    if (j.ok) { S = j.state; LS.set('state', S); render(); } else { toast(j.error || 'Something went wrong'); load(); }
-  } catch (e) { toast("Couldn't save. Check your connection."); load(); }
+    const j = await r.json(); done();
+    if (j.ok) { if (n > wApplied) { wApplied = n; applyServer(j.state); } }
+    else { toast(j.error || 'Something went wrong'); if (!wInFlight) load(); }
+  } catch (e) { done(); toast("Couldn't save. Check your connection."); if (!wInFlight) load(); }
 }
 
 /* ---- static fills ---- */
@@ -1451,8 +1470,8 @@ function renderList() {
     : open.map(row).join('');
   $('#gDone').innerHTML = done.map(row).join('');
   $('#gOpenN').textContent = open.length + ' to buy'; $('#gDoneN').textContent = done.length + ' bought'; $('#gDoneCard').hidden = !done.length;
-  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; send({ action: 'toggleItem', id }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = !g.got; }); });
-  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }); });
+  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id, g0 = S.groceries.find(x => x.id === id); if (!g0) return; const got = !g0.got; send({ action: 'toggleItem', id, got }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = got; }, true); });
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }, true); });
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editItem(b.dataset.edit));
 }
 // Easter egg: adding anything with "dog" in it to the grocery list plays a sound (on the phone that added it)
@@ -1478,12 +1497,12 @@ $('#itemForm').onsubmit = e => {
   const id = editingItem, name = $('#iName').value.trim(), meal = $('#iMeal').value;
   if (!id || !name) return;
   $('#itemModal').classList.remove('on');
-  send({ action: 'updateItem', id, name, meal }, () => { const g = S.groceries.find(x => x.id === id); if (g) { g.name = name; g.meal = meal ? +meal : ''; } });
+  send({ action: 'updateItem', id, name, meal }, () => { const g = S.groceries.find(x => x.id === id); if (g) { g.name = name; g.meal = meal ? +meal : ''; } }, true);
 };
 $('#gForm').onsubmit = e => {
   e.preventDefault();
   const name = $('#gIn').value.trim(); if (!name) return;
-  needName(() => { $('#gIn').value = ''; dogEgg(name); send({ action: 'addItem', name, who: who() }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false }); }); });
+  needName(() => { $('#gIn').value = ''; dogEgg(name); const tid = 'tmp' + Date.now(); send({ action: 'addItem', name, who: who() }, () => { if (!S.groceries.some(x => x.id === tid)) S.groceries.unshift({ id: tid, name, who: who(), got: false }); }, true); });
 };
 
 /* ---- routing ---- */
@@ -1896,7 +1915,7 @@ $('#dnModal').addEventListener('keydown', e => { if (e.target.id === 'dnIngIn' &
 function dnAddIng() {
   const name = ($('#dnIngIn').value || '').trim(); if (!name) return;
   const meal = DN.day;
-  dogEgg(name); send({ action: 'addItem', name, who: who(), meal }, () => { S.groceries.unshift({ id: 'tmp' + Date.now(), name, who: who(), got: false, meal }); });
+  dogEgg(name); const tid = 'tmp' + Date.now(); send({ action: 'addItem', name, who: who(), meal }, () => { if (!S.groceries.some(x => x.id === tid)) S.groceries.unshift({ id: tid, name, who: who(), got: false, meal }); }, true);
   $('#dnIngIn').value = ''; dnIng(); $('#dnIngIn').focus();
 }
 $('#dnPlace').addEventListener('input', () => { if ($('#dnPlace').value.trim() !== DN.place) DN.place = ''; dnPick(); $('#dnHowWrap').hidden = !DN.place; });
@@ -1941,7 +1960,8 @@ addEventListener('hashchange', route);
 // Show the last copy this phone saw right away, then refresh from the Sheet in the background
 if (!demo) { const c = LS.get('state', null); if (c && typeof c === 'object') S = Object.assign(S, c); }
 route(); render(); load();
-if (!demo) setInterval(() => { if (!document.hidden) load(); }, 30000);
+let pollTick = 0;
+if (!demo) setInterval(() => { if (document.hidden) return; pollTick++; if (location.hash === '#list' || pollTick % 3 === 0) load(); }, 10000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 }
 </script>
