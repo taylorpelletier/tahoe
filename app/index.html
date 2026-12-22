@@ -749,7 +749,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <h2 class="h2">Edit item</h2><div class="sub">Changes show up for everyone.</div>
   <label for="iName">Item</label><input id="iName" maxlength="80" autocomplete="off" style="font-size:16px">
   <label for="iMeal">For</label><select id="iMeal"></select>
-  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="iCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
+  <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="itCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
 <div class="modal" id="ikonModal"><form class="sheet" id="ikonForm">
   <h2 class="h2">Today’s Ikon group</h2><div class="sub">Make a group in the Ikon app, tap Share or Invite, copy the link and paste it here. Everyone sees it, and it clears at midnight.</div>
@@ -1491,7 +1491,7 @@ function editItem(id) {
   $('#iMeal').value = g.meal ? String(+g.meal) : '';
   $('#itemModal').classList.add('on');
 }
-$('#iCancel').onclick = () => $('#itemModal').classList.remove('on');
+$('#itCancel').onclick = () => $('#itemModal').classList.remove('on');
 $('#itemForm').onsubmit = e => {
   e.preventDefault();
   const id = editingItem, name = $('#iName').value.trim(), meal = $('#iMeal').value;
