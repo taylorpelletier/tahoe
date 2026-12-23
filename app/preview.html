@@ -830,7 +830,7 @@ const C = {
     [/elevation/i, 'https://www.stubhub.com/elevation-festival-tickets/grouping/150726803', 'StubHub'],
     [/skijor/i, 'https://proskijor.com/pages/2027-lake-tahoe-championship-finals#ticket-day-options', 'PRO Skijor']],
   // Thumbnail crop for events, matched by title ('left', 'right', 'top', 'bottom' or 'center')
-  evCrop: [[/skijor/i, 'left center']],
+  evCrop: [[/skijor/i, 'left center'], [/grateful shred/i, 'center top'], [/air\s*&\s*apr/i, 'center top']],
   // Pin a multi-day event to the one day we're going: [title match, day]
   evDay: [[/skijor/i, 7, '10 AM–4 PM'], [/air\s*&\s*apr/i, 6, '6:30 PM']],
   // Run of show shown inside an event's card: [title match, note, [[time, what], ...]]
@@ -1324,7 +1324,7 @@ const unesc = h => { const t = document.createElement('textarea'); t.innerHTML =
 function crow(k, img, crop, kick, name, chips, body, thumb, titleFirst) {
   const raw = unesc(name);
   const o = eatOpen.has(k);
-  const th = thumb ? thumb : img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:${/^(left|right)\b|%\s/.test(crop) ? esc(crop) : 'center ' + esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
+  const th = thumb ? thumb : img ? `<img class="cth" src="${esc(img)}"${crop ? ` style="object-position:${/^(left|right)\b|%|\s/.test(crop) ? esc(crop) : 'center ' + esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;cth none&quot;></div>'">` : '<div class="cth none"></div>';
   return `<div class="cc${o ? ' open' : ''}" data-k="${esc(k)}" data-n="${name}" role="button" tabindex="0"><span class="cthw">${th}${thumb ? '' : '<svg class="czoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg>'}</span><div class="cm">${titleFirst ? `<div class="cn tf">${name}</div><div class="ck sub2">${kick}</div>` : `<div class="ck">${kick}</div><div class="cn">${name}</div>`}${chips ? `<div class="chips">${chips}</div>` : ''}</div>${likeBtn(raw)}</div><div class="cx"${o ? '' : ' hidden'}>${body}${likedBy(raw)}</div>`;
 }
 function renderEat() {
@@ -2042,7 +2042,7 @@ const X_EXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20
 const X_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
 const X_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 const xMin = d => { const s = String(d || ''); if (/home|house/i.test(s)) return 0; if (/hr/i.test(s)) return 60 * (parseFloat(s) || 1) + (/\+/.test(s) ? 10 : 0); return parseFloat(s) || 99; };
-const xImg = (src, crop, cls) => src ? `<img class="${cls || ''}" src="${esc(src)}"${crop ? ` style="object-position:${/^(left|right)\b|%\s/.test(crop) ? esc(crop) : 'center ' + esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='${X_PH.replace(/"/g, '&quot;')}'">` : X_PH;
+const xImg = (src, crop, cls) => src ? `<img class="${cls || ''}" src="${esc(src)}"${crop ? ` style="object-position:${/^(left|right)\b|%|\s/.test(crop) ? esc(crop) : 'center ' + esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='${X_PH.replace(/"/g, '&quot;')}'">` : X_PH;
 
 // Everything in one list: curated spots, things to do, the group's suggestions and events
 function xItems() {
