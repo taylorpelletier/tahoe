@@ -1277,6 +1277,7 @@ $('#flightForm').onsubmit = e => {
 const VIBES = [['all', 'All'], ['dive', 'Dive'], ['casual', 'Casual'], ['cocktails', 'Cocktails'], ['nice', 'Nice dinner'], ['fancy', 'Fancy']];
 const VNAME = Object.fromEntries(VIBES);
 const SKI_ICO = '<svg class="chi sk" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 14)"><path class="b" transform="rotate(30)" d="M-1.6,-10.6Q-1.7,-13 0,-13.3Q1.7,-13 1.6,-10.6L1.3,8.4Q1.3,9 0.7,9L-0.7,9Q-1.3,9 -1.3,8.4Z"/><path class="f" transform="rotate(-30)" d="M-1.6,-10.6Q-1.7,-13 0,-13.3Q1.7,-13 1.6,-10.6L1.3,8.4Q1.3,9 0.7,9L-0.7,9Q-1.3,9 -1.3,8.4Z"/></g></svg>';
+const MTN_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"/><path d="M7.2 11.6l1.8 1.4 1.6-1.6"/></svg>';
 const DRIVE_ICO = '<svg class="chi" viewBox="0 0 24 24" aria-hidden="true"><path class="w" d="M7 12.2l1.5-3.1h6.1l2.7 3.1z"/><path d="M4.8 16.8H3.2v-3.6l2.3-5.4h9.7l3.8 4.4 2.3.7v3.9h-1.5M9.2 16.8h5.6"/><circle class="a" cx="7" cy="17" r="2"/><circle class="a" cx="17" cy="17" r="2"/></svg>';
 function bindRows(root) {
   root.querySelectorAll('.cc').forEach(r => r.onclick = e => {
@@ -2091,7 +2092,7 @@ const xBookedTag = it => it.res.length ? `${DOW(+it.res[0].day)} ${+it.res[0].da
 function xHeart(it, cls) { const n = xLikes(it), me = likedByMe(it.like); return `<button type="button" class="xlk ${cls || ''}${me ? ' on' : n ? ' some' : ''}" data-xlike="${esc(it.like)}" aria-label="${me ? 'Unlike' : 'Like'}" aria-pressed="${me}">${HEART_ICO}${n ? `<span>${n}</span>` : ''}</button>`; }
 function xCard(it, apres) {
   const bt = xBookedTag(it);
-  return `<div class="xc" data-xo="${esc(it.key)}" role="button" tabindex="0"><div class="xcp">${xImg(it.img, it.crop)}${xHeart(it, 'ov')}${bt ? `<span class="xbk">✓ ${esc(bt)}</span>` : ''}</div><b>${esc(it.name)}</b><span class="xk">${esc(it.sub)}</span><span class="xm">${esc(xMeta(it, apres === true))}</span></div>`;
+  return `<div class="xc" data-xo="${esc(it.key)}"${apres === true ? ' data-xctx="apres"' : ''} role="button" tabindex="0"><div class="xcp">${xImg(it.img, it.crop)}${xHeart(it, 'ov')}${bt ? `<span class="xbk">✓ ${esc(bt)}</span>` : ''}</div><b>${esc(it.name)}</b><span class="xk">${esc(it.sub)}</span><span class="xm">${esc(xMeta(it, apres === true))}</span></div>`;
 }
 function xEvCard(it) {
   return `<div class="xe" data-xo="${esc(it.key)}" role="button" tabindex="0">${xImg(it.img, it.crop)}<span class="xed"><small>${DOW(it.day).toUpperCase()}</small><b>${it.day}</b></span><span class="xet"><b>${esc(it.name)}</b><span>${esc([it.sub.split(/\s*[·,|]\s*/)[0], it.time, it.price].filter(Boolean).join(' · '))}</span></span></div>`;
@@ -2145,7 +2146,7 @@ function renderExplore() {
     if (!hits.length) h += `<div class="sub" style="padding:18px 2px">Nothing matches yet. Try fewer filters, or <button type="button" class="wedit" data-xadd="spot" style="font-size:inherit;text-decoration:underline">suggest a spot</button>.</div>`;
     root.innerHTML = h;
   }
-  root.querySelectorAll('[data-xo]').forEach(el => el.onclick = e => { if (e.target.closest('[data-xlike]')) return; xOpen(el.dataset.xo); });
+  root.querySelectorAll('[data-xo]').forEach(el => el.onclick = e => { if (e.target.closest('[data-xlike]')) return; X.ctx = el.dataset.xctx || (X.tab === 'Après' ? 'apres' : ''); xOpen(el.dataset.xo); });
   root.querySelectorAll('[data-xres]').forEach(el => el.onclick = () => { const r = (S.reservations || []).find(x => x.id === el.dataset.xres); if (!r) return; const it = items.find(i => i.kind !== 'event' && i.name === r.place); it ? xOpen(it.key) : needName(() => editRes(r.id)); });
   root.querySelectorAll('[data-xall]').forEach(b => b.onclick = () => xTab(b.dataset.xall));
   root.querySelectorAll('[data-xc]').forEach(b => b.onclick = () => { const all = new Set(XCATS.map(c => c[0])), s = new Set(X.cats || all); s.has(b.dataset.xc) ? s.delete(b.dataset.xc) : s.add(b.dataset.xc); X.cats = s.size === all.size ? null : s; renderExplore(); });
@@ -2175,7 +2176,8 @@ function xSheet(key, refresh) {
     : it.kind === 'event' ? '' : `<button type="button" class="xb main" data-xplan>${X_CAL}Plan it</button>`;
   const btns = [primary, dir, bookBtn || web].filter(Boolean);
   if (btns.length < 3 && bookBtn && web) btns.push(web);
-  const facts = [it.kind === 'event' ? `${X_CAL}${DOW(it.day)} 3/${it.day}${it.time ? ' · ' + esc(it.time) : ''}` : it.drive ? (it.home ? HOME_ICO : DRIVE_ICO) + esc(it.drive) : '', it.price ? esc(it.price) : '']
+  const loc = xApresLoc(it), onMtn = loc === 'Base area' || loc === 'Mid-mountain';
+  const facts = [it.kind === 'event' ? `${X_CAL}${DOW(it.day)} 3/${it.day}${it.time ? ' · ' + esc(it.time) : ''}` : onMtn ? MTN_ICO + esc(loc) : loc && X.ctx === 'apres' ? DRIVE_ICO + esc(loc) : it.drive ? (it.home ? HOME_ICO : DRIVE_ICO) + esc(it.drive) : '', it.price ? esc(it.price) : '']
     .filter(Boolean).map(x => `<span class="xf">${x}</span>`).join('')
     + (it.res.length ? '<span class="xf t">✓ Booked</span>' : it.entry ? `<span class="xf ${/reserve|book|call|ticket|check/i.test(it.entry) ? 'o' : 't'}">${esc(it.entry)}</span>` : '')
     + (it.kind === 'event' ? [] : it.cats).map(c => `<span class="xf">${xg(c, 12)}${esc(c)}</span>`).join('');
