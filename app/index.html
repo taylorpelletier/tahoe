@@ -665,7 +665,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="fCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
 
-<div class="lbx" id="lbx" hidden role="dialog" aria-label="Photo viewer"><div class="lbxs"><img alt=""></div><div class="lbxs"><img id="lbxImg" alt=""></div><div class="lbxs"><img alt=""></div><div class="lbx-cap" id="lbxCap"></div><button class="x" id="lbxX" aria-label="Close">✕</button><button class="pv" id="lbxP" aria-label="Previous photo">‹</button><button class="nx" id="lbxN" aria-label="Next photo">›</button></div>
+<div class="lbx" id="lbx" hidden role="dialog" aria-label="Photo viewer"><div class="lbxs"><img alt="" referrerpolicy="no-referrer"></div><div class="lbxs"><img id="lbxImg" alt="" referrerpolicy="no-referrer"></div><div class="lbxs"><img alt="" referrerpolicy="no-referrer"></div><div class="lbx-cap" id="lbxCap"></div><button class="x" id="lbxX" aria-label="Close">✕</button><button class="pv" id="lbxP" aria-label="Previous photo">‹</button><button class="nx" id="lbxN" aria-label="Next photo">›</button></div>
 
 <div class="modal" id="sugModal"><form class="sheet" id="sugForm">
   <h2 class="h2">Suggest a spot</h2><div class="sub">Shows up for everyone at the bottom of that area’s list.</div>
@@ -1054,8 +1054,9 @@ function lbxGo(d) {
 function lbxClose() { $('#lbx').hidden = true; document.body.style.overflow = ''; zReset(false); }
 $('#v-house').addEventListener('click', e => {
   const im = e.target.closest('.lb-p img, .lb-cover img'); if (!im) return;
-  const all = [...$('#v-house').querySelectorAll('.lb-cover img, .lb-p img')].filter(x => x.complete && x.naturalWidth);
-  LBX = all.map(x => ({ src: x.currentSrc || x.src, room: x.closest('.lb-p') ? x.closest('.lb-p').dataset.room : 'Sunset Blue' }));
+  // every House photo, loaded yet or not (photos further down the page load lazily); skip only ones that failed
+  const all = [...$('#v-house').querySelectorAll('.lb-cover img, .lb-p img')].filter(x => x.getAttribute('src') && !(x.complete && !x.naturalWidth));
+  LBX = all.map(x => ({ src: x.currentSrc || x.getAttribute('src'), room: x.closest('.lb-p') ? x.closest('.lb-p').dataset.room : 'Sunset Blue' }));
   LBI = Math.max(0, all.indexOf(im)); if (!LBX.length) return;
   lbxShow(); $('#lbx').hidden = false; document.body.style.overflow = 'hidden';
 });
