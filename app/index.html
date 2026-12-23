@@ -2074,9 +2074,11 @@ function xItems() {
   return out;
 }
 const xLikes = it => likesOf(it.like).length;
+// Search ignores accents, case and curly quotes: "apres" finds Après, "zas" finds Za’s
+const xNorm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’'`]/g, '').toLowerCase();
 function xPass(it) {
-  const q = X.q.trim().toLowerCase();
-  if (q && ![it.name, it.sub, it.area, it.desc, it.addr, it.cats.join(' ')].join(' ').toLowerCase().includes(q)) return false;
+  const q = xNorm(X.q.trim());
+  if (q && !xNorm([it.name, it.sub, it.area, it.desc, it.addr, it.cats.join(' ')].join(' ')).includes(q)) return false;
   if (X.cats && !it.cats.some(c => X.cats.has(c))) return false;
   for (const f of X.f) {
     if (f === 'picks' && !xLikes(it)) return false;
