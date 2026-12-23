@@ -1937,9 +1937,11 @@ function dnIng() {
   $('#dnIngL').hidden = !items.length;
   const c = $('#dnIngCount'); if (c) c.textContent = items.length ? items.length + (items.length === 1 ? ' item' : ' items') : '';
 }
+// On-mountain spots read Base area / Mid-mountain; drive-home spots show time from the base when planning après
+function dnWhere(n) { const l = xApresLoc({ kind: 'spot', name: n }); if (l === 'Base area' || l === 'Mid-mountain' || (l && DN && DN.slot === 'apres')) return l; return ((C.chips || {})[n] || [])[0]; }
 function dnSpots() {
   const area = Object.fromEntries((C.eat.areas || []).map(a => [a[0], a[1]]));
-  return C.eat.spots.map(p => ({ n: p[0], sub: [p[3], ((C.chips || {})[p[0]] || [])[0]].filter(Boolean).join(' · '), area: area[p[1]], res: !!(C.book || {})[p[0]], img: picOf(p[5], p[6]), crop: p[9] || '' }))
+  return C.eat.spots.map(p => ({ n: p[0], sub: [p[3], dnWhere(p[0])].filter(Boolean).join(' · '), area: area[p[1]], res: !!(C.book || {})[p[0]], img: picOf(p[5], p[6]), crop: p[9] || '' }))
     .concat((S.suggestions || []).map(x => ({ n: x.name, sub: x.by ? 'Suggested by ' + x.by : 'Suggested', res: false, img: picOf(x.site, ''), sug: 1 })));
 }
 function dnPick() {
