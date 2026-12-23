@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 .lb-ph{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .lb-ph .lb-p{aspect-ratio:4/3;font-size:10px}.lb-ph .lb-p.full{grid-column:span 2;aspect-ratio:3/2;font-size:12px}
 .lb-p img{cursor:zoom-in}
-.lbx{position:fixed;inset:0;z-index:5000;background:#060f14;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lbx{position:fixed;inset:0;z-index:5000;background:#060f14;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden}.lbx img{will-change:transform;transform-origin:center center}.lbx.zoomed .lbx-cap,.lbx.zoomed .pv,.lbx.zoomed .nx{opacity:0;pointer-events:none}.lbx-cap,.lbx .pv,.lbx .nx{transition:opacity .2s}
 .lbx[hidden]{display:none}
 .lbx img{max-width:100%;max-height:80vh;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
 .lbx-cap{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;color:#cfe3e8;font-size:13px;letter-spacing:.04em}
@@ -1033,9 +1033,9 @@ const tbd = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="lb-tbd">[$1]</spa
 $('#lbRooms').innerHTML = C.house.map(r => `<section class="lb-sec" id="lb-${r.id}"><div class="lb-head"><div class="lb-kick">${esc(r.kick)}</div><h2 class="lb-title">${esc(r.title)}</h2></div><div class="lb-ph">${r.photos.map((ph, k, all) => { const [src, cap, fb] = Array.isArray(ph) ? ph : [ph, '']; const full = k === 0 || (k === all.length - 1 && (all.length - 1) % 2 === 1); const ok = /^(img\/|https:\/\/)/.test(src || ''); return `<div class="lb-p${full ? ' full' : ''}" data-room="${esc(r.title)}">${CAM}<span>Photo coming${cap ? ' · ' + esc(cap) : ''}</span>${ok ? `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="${fb ? `this.onerror=function(){this.remove()};this.src='${esc(fb)}'` : 'this.remove()'}">` : ''}</div>`; }).join('')}</div></section>`).join('');
 // Photo viewer: tap any House photo to see it full size, swipe or use the arrows to move through them
 let LBX = [], LBI = 0;
-function lbxShow() { const p = LBX[LBI], one = LBX.length < 2; $('#lbxImg').src = p.src; $('#lbxCap').innerHTML = `<b>${esc(p.room)}</b>${one ? '' : `${LBI + 1} / ${LBX.length}`}`; $('#lbxP').hidden = $('#lbxN').hidden = one; }
+function lbxShow() { const p = LBX[LBI], one = LBX.length < 2; if (typeof zReset === 'function') zReset(false); $('#lbxImg').src = p.src; $('#lbxCap').innerHTML = `<b>${esc(p.room)}</b>${one ? '' : `${LBI + 1} / ${LBX.length}`}`; $('#lbxP').hidden = $('#lbxN').hidden = one; }
 function lbxGo(d) { if (!LBX.length) return; LBI = (LBI + d + LBX.length) % LBX.length; lbxShow(); }
-function lbxClose() { $('#lbx').hidden = true; document.body.style.overflow = ''; }
+function lbxClose() { $('#lbx').hidden = true; document.body.style.overflow = ''; zReset(false); }
 $('#v-house').addEventListener('click', e => {
   const im = e.target.closest('.lb-p img, .lb-cover img'); if (!im) return;
   const all = [...$('#v-house').querySelectorAll('.lb-cover img, .lb-p img')].filter(x => x.complete && x.naturalWidth);
@@ -1046,9 +1046,52 @@ $('#v-house').addEventListener('click', e => {
 $('#lbxX').onclick = lbxClose; $('#lbxP').onclick = e => { e.stopPropagation(); lbxGo(-1); }; $('#lbxN').onclick = e => { e.stopPropagation(); lbxGo(1); };
 $('#lbx').addEventListener('click', e => { if (e.target.id === 'lbx') lbxClose(); });
 document.addEventListener('keydown', e => { if ($('#lbx').hidden) return; if (e.key === 'Escape') lbxClose(); if (e.key === 'ArrowLeft') lbxGo(-1); if (e.key === 'ArrowRight') lbxGo(1); });
-let lbxX0 = null;
-$('#lbx').addEventListener('touchstart', e => { lbxX0 = e.touches[0].clientX; }, { passive: true });
-$('#lbx').addEventListener('touchend', e => { if (lbxX0 == null) return; const dx = e.changedTouches[0].clientX - lbxX0; lbxX0 = null; if (Math.abs(dx) > 40) lbxGo(dx < 0 ? 1 : -1); });
+// Pinch to zoom (up to 5x), drag to look around while zoomed, double-tap to zoom in or out.
+// Swiping to the next photo only happens when the photo isn't zoomed in.
+const Z = { s: 1, x: 0, y: 0 };
+let zg = null, zTap = 0, zTapX = 0, zTapY = 0;
+function zApply(anim) { const im = $('#lbxImg'); im.style.transition = anim ? 'transform .22s ease' : 'none'; im.style.transform = Z.s === 1 && !Z.x && !Z.y ? '' : `translate(${Z.x}px,${Z.y}px) scale(${Z.s})`; $('#lbx').classList.toggle('zoomed', Z.s > 1.01); }
+function zClamp() {
+  const im = $('#lbxImg'), mx = Math.max(0, (im.offsetWidth * Z.s - innerWidth) / 2), my = Math.max(0, (im.offsetHeight * Z.s - innerHeight) / 2);
+  Z.x = Math.min(mx, Math.max(-mx, Z.x)); Z.y = Math.min(my, Math.max(-my, Z.y));
+}
+function zReset(anim) { Z.s = 1; Z.x = 0; Z.y = 0; zApply(anim); }
+function zCenter() { const r = $('#lbxImg').getBoundingClientRect(); return { x: r.left + r.width / 2 - Z.x, y: r.top + r.height / 2 - Z.y }; }
+function zTo(s, px, py, anim) { // zoom to scale s, keeping the screen point (px, py) still
+  const c = zCenter(), qx = (px - c.x - Z.x) / Z.s, qy = (py - c.y - Z.y) / Z.s;
+  Z.s = Math.min(5, Math.max(1, s)); Z.x = px - c.x - Z.s * qx; Z.y = py - c.y - Z.s * qy; zClamp(); zApply(anim);
+}
+const zDist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+const zMid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+$('#lbx').addEventListener('touchstart', e => {
+  if (e.target.closest('button')) return;
+  const t = e.touches;
+  if (t.length === 2) { const m = zMid(t), c = zCenter(); zg = { pinch: true, d0: zDist(t), s0: Z.s, qx: (m.x - c.x - Z.x) / Z.s, qy: (m.y - c.y - Z.y) / Z.s, moved: true }; }
+  else if (t.length === 1) zg = { pinch: false, x0: t[0].clientX, y0: t[0].clientY, tx: Z.x, ty: Z.y, moved: false, was: zg && zg.pinch };
+}, { passive: false });
+$('#lbx').addEventListener('touchmove', e => {
+  if (!zg) return; const t = e.touches; e.preventDefault();
+  if (zg.pinch && t.length === 2) {
+    const m = zMid(t), c = zCenter(); Z.s = Math.min(5, Math.max(1, zg.s0 * zDist(t) / zg.d0));
+    Z.x = m.x - c.x - Z.s * zg.qx; Z.y = m.y - c.y - Z.s * zg.qy; zClamp(); zApply(false);
+  } else if (!zg.pinch && t.length === 1) {
+    const dx = t[0].clientX - zg.x0, dy = t[0].clientY - zg.y0; if (Math.abs(dx) + Math.abs(dy) > 8) zg.moved = true;
+    if (Z.s > 1.01) { Z.x = zg.tx + dx; Z.y = zg.ty + dy; zClamp(); zApply(false); }
+  }
+}, { passive: false });
+$('#lbx').addEventListener('touchend', e => {
+  if (!zg) return;
+  if (zg.pinch) { if (e.touches.length === 1) { const t = e.touches[0]; zg = { pinch: false, x0: t.clientX, y0: t.clientY, tx: Z.x, ty: Z.y, moved: true, was: true }; } else { if (Z.s < 1.05) zReset(true); zg = null; } return; }
+  if (e.touches.length) return;
+  const t = e.changedTouches[0], dx = t.clientX - zg.x0, dy = t.clientY - zg.y0, now = Date.now();
+  if (!zg.moved && !zg.was) { // a tap: two quick taps toggle zoom
+    if (now - zTap < 300 && Math.hypot(t.clientX - zTapX, t.clientY - zTapY) < 30) { e.preventDefault(); if (Z.s > 1.01) zReset(true); else zTo(2.5, t.clientX, t.clientY, true); zTap = 0; }
+    else { zTap = now; zTapX = t.clientX; zTapY = t.clientY; }
+  } else if (Z.s <= 1.01 && !zg.was && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) lbxGo(dx < 0 ? 1 : -1);
+  zg = null;
+});
+// Trackpad pinch / ctrl-scroll on a computer
+$('#lbx').addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zTo(Z.s * Math.exp(-e.deltaY / 100), e.clientX, e.clientY, false); if (Z.s < 1.02) zReset(false); }, { passive: false });
 $('#lbNotes').innerHTML = C.houseNotes.map(n => `<li>${tbd(n)}</li>`).join('');
 
 
