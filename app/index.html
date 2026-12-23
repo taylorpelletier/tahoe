@@ -871,6 +871,8 @@ const C = {
       ['Stateline', '1 hr+ · plan a driver', ['Wolf by Vanderpump', 'Community Speakeasy', 'Riva Grill on the Lake', 'Stateline Brewery', 'Himmel Haus', 'Lucky Beaver Bar & Burger', 'Sonney’s BBQ Shack']]]]],
   // On-mountain spots that aren't at the base: name → label shown instead of "At the base"
   onMountain: { 'Terrace Restaurant & Bar': 'Mid-mountain' },
+  // Après spots off the mountain: approximate drive from the Palisades base
+  fromBase: { 'Tahoe National Brewing': '20 min', 'Pete ’n Peters': '15 min', 'Bridgetender Tavern & Grill': '15 min' },
   // Eat-card chips: name → [drive from the house, price, how to get in ('' = uses the Reserve chip)]
   chips: {
     'Le Chamois & Loft Bar': ['25 min', '$', 'Walk-in'],
@@ -2082,12 +2084,14 @@ function xPass(it) {
   }
   return true;
 }
-const xMeta = it => it.kind === 'event' ? [DOW(it.day) + ' 3/' + it.day, it.time].filter(Boolean).join(' · ') : [it.drive, it.price].filter(Boolean).join(' · ');
+// Après: where it is relative to the mountain, not the house
+const xApresLoc = it => { if (it.kind !== 'spot') return ''; const b = (C.fromBase || {})[it.name]; if (b) return b + ' from base'; const g = (C.moments.find(m => m[0] === 'apres') || [, , , []])[3][0]; return g && g[2].includes(it.name) ? ((C.onMountain || {})[it.name] || 'Base area') : ''; };
+const xMeta = (it, apres) => it.kind === 'event' ? [DOW(it.day) + ' 3/' + it.day, it.time].filter(Boolean).join(' · ') : [(apres && xApresLoc(it)) || it.drive, it.price].filter(Boolean).join(' · ');
 const xBookedTag = it => it.res.length ? `${DOW(+it.res[0].day)} ${+it.res[0].day}${it.res[0].time ? ', ' + String(it.res[0].time).replace(':00', '') : ''}` : '';
 function xHeart(it, cls) { const n = xLikes(it), me = likedByMe(it.like); return `<button type="button" class="xlk ${cls || ''}${me ? ' on' : n ? ' some' : ''}" data-xlike="${esc(it.like)}" aria-label="${me ? 'Unlike' : 'Like'}" aria-pressed="${me}">${HEART_ICO}${n ? `<span>${n}</span>` : ''}</button>`; }
-function xCard(it) {
+function xCard(it, apres) {
   const bt = xBookedTag(it);
-  return `<div class="xc" data-xo="${esc(it.key)}" role="button" tabindex="0"><div class="xcp">${xImg(it.img, it.crop)}${xHeart(it, 'ov')}${bt ? `<span class="xbk">✓ ${esc(bt)}</span>` : ''}</div><b>${esc(it.name)}</b><span class="xk">${esc(it.sub)}</span><span class="xm">${esc(xMeta(it))}</span></div>`;
+  return `<div class="xc" data-xo="${esc(it.key)}" role="button" tabindex="0"><div class="xcp">${xImg(it.img, it.crop)}${xHeart(it, 'ov')}${bt ? `<span class="xbk">✓ ${esc(bt)}</span>` : ''}</div><b>${esc(it.name)}</b><span class="xk">${esc(it.sub)}</span><span class="xm">${esc(xMeta(it, apres === true))}</span></div>`;
 }
 function xEvCard(it) {
   return `<div class="xe" data-xo="${esc(it.key)}" role="button" tabindex="0">${xImg(it.img, it.crop)}<span class="xed"><small>${DOW(it.day).toUpperCase()}</small><b>${it.day}</b></span><span class="xet"><b>${esc(it.name)}</b><span>${esc([it.sub.split(/\s*[·,|]\s*/)[0], it.time, it.price].filter(Boolean).join(' · '))}</span></span></div>`;
@@ -2113,7 +2117,8 @@ function renderExplore() {
       const names = [...new Set(C.moments.find(m => m[0] === k)[3].flatMap(g => g[2]))];
       const shelf = names.map(n => items.find(i => i.key === 'sp:' + n)).filter(Boolean)
         .concat(items.filter(i => (i.kind === 'sug' && i.cats.includes(l)) || (i.kind === 'act' && i.cats.includes(l))));
-      h += xShelf(l, blurb[k] || '', shelf.map(xCard).join(''), l);
+      if (k === 'big') { C.moments.find(m => m[0] === k)[3].forEach(([gl, gs, gn]) => { const sh = gn.map(n => items.find(i => i.key === 'sp:' + n)).filter(Boolean); h += xShelf(/stateline/i.test(gl) ? 'Stateline' : /truckee/i.test(gl) ? 'Truckee' : gl, gs, sh.map(it => xCard(it)).join(''), l); }); const extra = items.filter(i => (i.kind === 'sug' || i.kind === 'act') && i.cats.includes(l)); if (extra.length) h += xShelf('Closer to home', 'no drive needed', extra.map(it => xCard(it)).join(''), l); return; }
+      h += xShelf(l, blurb[k] || '', shelf.map(it => xCard(it, k === 'apres')).join(''), l);
     });
     h += xShelf('Off-ski day', 'when legs need a break', items.filter(i => i.kind === 'act' && i.cats.includes('Things to do')).map(xCard).join(''), 'Things to do');
     root.innerHTML = h;
@@ -2126,7 +2131,7 @@ function renderExplore() {
     const row = it => {
       const bt = xBookedTag(it);
       const tags = (bt ? `<span class="xtag bk">Booked · ${esc(bt)}</span>` : '') + it.cats.map(c => `<span class="xtag">${xg(c, 11)}${esc(c)}</span>`).join('');
-      return `<div class="xr" data-xo="${esc(it.key)}" role="button" tabindex="0"><span class="xrp">${xImg(it.img, it.crop)}</span><div class="xrt"><b>${esc(it.name)}</b><span class="xk">${esc([it.sub, xMeta(it)].filter(Boolean).join(' · '))}</span><div class="xtags">${tags}</div></div>${xHeart(it)}</div>`;
+      return `<div class="xr" data-xo="${esc(it.key)}" role="button" tabindex="0"><span class="xrp">${xImg(it.img, it.crop)}</span><div class="xrt"><b>${esc(it.name)}</b><span class="xk">${esc([it.sub, xMeta(it, X.tab === 'Après')].filter(Boolean).join(' · '))}</span><div class="xtags">${tags}</div></div>${xHeart(it)}</div>`;
     };
     const bucket = m => m === 0 ? 'At the house' : m <= 15 ? 'Under 15 min' : m <= 30 ? 'Around 25 min' : m < 99 ? 'An hour or more' : 'Elsewhere';
     let h = '';
@@ -2134,7 +2139,9 @@ function renderExplore() {
     if (booked.length) h += '<div class="xgrp">Booked</div>' + booked.map(row).join('');
     if (evs.length) h += '<div class="xgrp">Events this week</div>' + evs.map(row).join('');
     if (X.sort === 'love') { if (rest.length) h += '<div class="xgrp">' + (booked.length || evs.length ? 'Everything else' : 'Most loved first') + '</div>' + rest.map(row).join(''); }
-    else { let last = ''; rest.forEach(it => { const b = bucket(xMin(it.drive)); if (b !== last) { h += `<div class="xgrp">${b}</div>`; last = b; } h += row(it); }); }
+    else { const ap = X.tab === 'Après', ak = it => { const l = xApresLoc(it); return l === 'Base area' ? 0 : l === 'Mid-mountain' ? 1 : l ? 2 + xMin(l) / 100 : 9 + xMin(it.drive) / 100; }, al = it => { const l = xApresLoc(it); return l === 'Base area' ? 'At the base' : l === 'Mid-mountain' ? 'On the mountain' : l ? 'On the way home' : bucket(xMin(it.drive)); };
+      if (ap) rest.sort((a, b) => ak(a) - ak(b) || xLikes(b) - xLikes(a));
+      let last = ''; rest.forEach(it => { const b = ap ? al(it) : bucket(xMin(it.drive)); if (b !== last) { h += `<div class="xgrp">${b}</div>`; last = b; } h += row(it); }); }
     if (!hits.length) h += `<div class="sub" style="padding:18px 2px">Nothing matches yet. Try fewer filters, or <button type="button" class="wedit" data-xadd="spot" style="font-size:inherit;text-decoration:underline">suggest a spot</button>.</div>`;
     root.innerHTML = h;
   }
