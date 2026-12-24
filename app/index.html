@@ -2177,7 +2177,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-xlik
 
 // ---- detail sheet ----
 function xOpen(key) { X.open = key; xSheet(key, false); }
-function xClose() { const d = $('#xd'); if (!d || d.hidden) return; d.classList.remove('on'); X.open = null; setTimeout(() => { if (!d.classList.contains('on')) d.hidden = true; document.body.style.overflow = ''; }, 640); }
+function xClose() { const d = $('#xd'); if (!d || d.hidden) return; clearTimeout(X.stepT); X.stepping = false; d.classList.remove('on'); X.open = null; setTimeout(() => { if (!d.classList.contains('on')) d.hidden = true; document.body.style.overflow = ''; }, 640); }
 function xSheetHTML(key, ghost) {
   const it = xItems().find(i => i.key === key); if (!it) return null;
   const q = encodeURIComponent(it.name + ' ' + it.addr);
@@ -2238,30 +2238,54 @@ function xBind(cur, it) {
     if (b.dataset.xevdel) { const id = b.dataset.xevdel; send({ action: 'deleteEvent', id }, () => { S.events = S.events.filter(x => x.id !== id); }, true); }
     else { const id = b.dataset.xsugdel; send({ action: 'deleteSug', id }, () => { S.suggestions = (S.suggestions || []).filter(x => x.id !== id); }, true); }
   });
-  // swipe down from the top to close; drag sideways and the neighbouring cards come along with it
-  const sh = cur, sc2 = cur.querySelector('.xds'), tr = d.querySelector('.xtrack'); let x0 = null, y0 = 0, t0 = 0, dx = 0, dy = 0, ax = null, down = false;
-  sh.addEventListener('touchstart', e => { if (e.touches.length > 1 || X.stepping || !sh.classList.contains('xcur')) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = dy = 0; ax = null; down = sc2.scrollTop <= 0; }, { passive: true });
-  sh.addEventListener('touchmove', e => {
+  xGestures(d);
+}
+// One set of touch handlers on the overlay. A new swipe can start while the last one is still gliding:
+// the glide is finished on the spot (the card it was heading to becomes current) and the new drag picks up from where things are
+function xGestures(d) {
+  if (d._g) return; d._g = 1;
+  let x0 = null, y0 = 0, t0 = 0, dx = 0, dy = 0, ax = null, down = false, base = 0, sh = null;
+  const tr = () => d.querySelector('.xtrack');
+  d.addEventListener('touchstart', e => {
+    if (e.touches.length > 1 || !X.open) { x0 = null; return; }
+    base = xFinishStep(); sh = d.querySelector('.xcur'); if (!sh) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = dy = 0; ax = base ? 'x' : null; down = sh.querySelector('.xds').scrollTop <= 0;
+  }, { passive: true });
+  d.addEventListener('touchmove', e => {
     if (x0 == null) return; dx = e.touches[0].clientX - x0; dy = e.touches[0].clientY - y0;
     if (!ax && Math.hypot(dx, dy) > 8) ax = Math.abs(dx) > Math.abs(dy) * 1.2 && xSeqN() > 1 ? 'x' : 'y';
-    if (ax === 'x') { if (e.cancelable) e.preventDefault(); const edge = dx > 0 ? !d.querySelector('.xgl') : !d.querySelector('.xgr'); tr.style.transition = 'none'; tr.style.transform = `translate3d(${edge ? dx * .25 : dx}px,0,0)`; }
+    if (ax === 'x') { if (e.cancelable) e.preventDefault(); const tot = base + dx, edge = tot > 0 ? !d.querySelector('.xgl') : !d.querySelector('.xgr'), t = tr(); t.style.transition = 'none'; t.style.transform = `translate3d(${edge ? tot * .25 : tot}px,0,0)`; }
     else if (ax === 'y' && down && dy > 0) { if (e.cancelable) e.preventDefault(); sh.style.transition = 'none'; sh.style.transform = `translate3d(0,${dy}px,0)`; }
   }, { passive: false });
-  sh.addEventListener('touchend', () => {
+  const end = () => {
     if (x0 == null) return; x0 = null;
-    if (ax === 'x') { const v = Math.abs(dx) / Math.max(1, Date.now() - t0), go = Math.abs(dx) > sh.offsetWidth * .25 || (v > .4 && Math.abs(dx) > 24); if (!(go && xStep(dx < 0 ? 1 : -1, v))) { tr.style.transition = 'transform .9s cubic-bezier(.2,.85,.25,1)'; tr.style.transform = ''; } return; }
+    if (ax === 'x') {
+      const tot = base + dx, v = Math.abs(dx) / Math.max(1, Date.now() - t0), w = sh.offsetWidth;
+      const go = Math.abs(dx) > 8 && (Math.abs(tot) > w * .25 || (v > .4 && Math.abs(dx) > 24 && Math.sign(dx) === Math.sign(tot)));
+      if (!(go && xStep(tot < 0 ? 1 : -1, v))) { const t = tr(); t.style.transition = 'transform .9s cubic-bezier(.2,.85,.25,1)'; t.style.transform = ''; }
+      return;
+    }
     sh.style.transition = ''; sh.style.transform = ''; if (ax === 'y' && down && dy > 110) xClose();
-  });
+  };
+  d.addEventListener('touchend', end); d.addEventListener('touchcancel', end);
+}
+// Land an in-flight glide immediately; returns where the track now sits relative to the new current card
+function xFinishStep() {
+  if (!X.stepping) return 0;
+  const d = $('#xd'), t = d.querySelector('.xtrack'), m = new DOMMatrix(getComputedStyle(t).transform).m41 || 0, w = d.querySelector('.xcur').offsetWidth + 12, dir = X.stepDir;
+  clearTimeout(X.stepT); X.stepping = false; xPromote(dir, X.stepNext);
+  const off = m + dir * w; t.style.transition = 'none'; t.style.transform = `translate3d(${off}px,0,0)`; return off;
 }
 const xSeqN = () => X.seq && X.open && X.seq.includes(X.open) ? X.seq.length : 0;
 function xStep(dir, v) {
+  if (X.stepping) xFinishStep();
   const d = $('#xd'), tr = d && d.querySelector('.xtrack'), i = X.seq ? X.seq.indexOf(X.open) : -1, next = i < 0 ? null : X.seq[i + dir];
-  if (!next || !tr || X.stepping || !d.querySelector(dir > 0 ? '.xgr' : '.xgl')) return false;
-  // glide the rest of the way: slower for gentle drags, a little quicker for flicks, always easing to a soft stop
-  const w = d.querySelector('.xcur').offsetWidth + 12, at = Math.abs(new DOMMatrix(getComputedStyle(tr).transform).m41 || 0), left = Math.max(0, w - at);
+  if (!next || !tr || !d.querySelector(dir > 0 ? '.xgr' : '.xgl')) return false;
+  // glide the rest of the way from wherever the track is now, easing to a soft stop
+  const w = d.querySelector('.xcur').offsetWidth + 12, at = new DOMMatrix(getComputedStyle(tr).transform).m41 || 0, left = Math.abs(-dir * w - at);
   const ms = Math.round(Math.max(800, Math.min(1200, left / Math.max(v || 0, .55) * 3)));
-  X.stepping = true; tr.style.transition = `transform ${ms}ms cubic-bezier(.2,.85,.25,1)`; tr.style.transform = `translate3d(${-dir * w}px,0,0)`;
-  setTimeout(() => { X.stepping = false; xPromote(dir, next); }, ms + 10); return true;
+  X.stepping = true; X.stepDir = dir; X.stepNext = next; tr.style.transition = `transform ${ms}ms cubic-bezier(.2,.85,.25,1)`; tr.style.transform = `translate3d(${-dir * w}px,0,0)`;
+  X.stepT = setTimeout(() => { X.stepping = false; xPromote(dir, next); }, ms + 10); return true;
 }
 // After a swipe lands, reuse the card already on screen instead of rebuilding it (no image reload, no flash)
 function xPromote(dir, next) {
