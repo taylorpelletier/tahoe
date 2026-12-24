@@ -2107,6 +2107,18 @@ function xTicket(r) {
 }
 const xShelf = (title, sub, inner, cat) => `<section class="xsec"><div class="xsh"><h2>${title}${sub ? `<small>${esc(sub)}</small>` : ''}</h2>${cat ? `<button type="button" class="xall" data-xall="${esc(cat)}">See all ›</button>` : ''}</div><div class="xshelf">${inner}</div></section>`;
 
+// Update the Explore list without throwing away cards that didn't change, so their photos stay decoded
+// (a full rebuild while a card is open left fresh, undecoded thumbnails that flashed grey on close)
+function xPatch(root, h) {
+  if (root._h === h) return; root._h = h;
+  const keyOf = n => (n.dataset.xo || 'r:' + n.dataset.xres) + '|' + n.outerHTML;
+  const old = new Map(); root.querySelectorAll('[data-xo],[data-xres]').forEach(n => old.set(keyOf(n), n));
+  const scroll = [...root.querySelectorAll('.xshelf')].map(x => x.scrollLeft);
+  const t = document.createElement('div'); t.innerHTML = h;
+  t.querySelectorAll('[data-xo],[data-xres]').forEach(n => { const k = keyOf(n), o = old.get(k); if (o) { old.delete(k); n.replaceWith(o); } });
+  root.replaceChildren(...t.childNodes);
+  root.querySelectorAll('.xshelf').forEach((x, i) => { if (scroll[i]) x.scrollLeft = scroll[i]; });
+}
 function renderExplore() {
   const items = xItems(), root = $('#xmain'); if (!root) return;
   $('#xchips').innerHTML = XFILTERS.map(([k, l]) => `<button type="button" class="xchip${X.f.has(k) ? ' on' : ''}" data-xf="${k}">${k === 'picks' ? HEART_ICO : ''}${esc(l)}</button>`).join('');
@@ -2126,7 +2138,7 @@ function renderExplore() {
       h += xShelf(l, blurb[k] || '', shelf.map(it => xCard(it, k === 'apres')).join(''), l);
     });
     h += xShelf('Off-ski day', 'when legs need a break', items.filter(i => i.kind === 'act' && i.cats.includes('Things to do')).map(xCard).join(''), 'Things to do');
-    root.innerHTML = h;
+    xPatch(root, h);
   } else {
     const on = X.cats || new Set(XCATS.map(c => c[0]));
     const hits = items.filter(xPass);
@@ -2148,7 +2160,7 @@ function renderExplore() {
       if (ap) rest.sort((a, b) => ak(a) - ak(b) || xLikes(b) - xLikes(a));
       let last = ''; rest.forEach(it => { const b = ap ? al(it) : bucket(xMin(it.drive)); if (b !== last) { h += `<div class="xgrp">${b}</div>`; last = b; } h += row(it); }); }
     if (!hits.length) h += `<div class="sub" style="padding:18px 2px">Nothing matches yet. Try fewer filters, or <button type="button" class="wedit" data-xadd="spot" style="font-size:inherit;text-decoration:underline">suggest a spot</button>.</div>`;
-    root.innerHTML = h;
+    xPatch(root, h);
   }
   root.querySelectorAll('[data-xo]').forEach(el => el.onclick = e => { if (e.target.closest('[data-xlike]')) return; X.ctx = el.dataset.xctx || (X.tab === 'Après' ? 'apres' : ''); const sh = el.closest('.xshelf'); X.seq = [...(sh ? sh : root).querySelectorAll(sh ? '[data-xo]' : '.xr[data-xo]')].map(x => x.dataset.xo); xOpen(el.dataset.xo); });
   root.querySelectorAll('[data-xres]').forEach(el => el.onclick = () => { X.seq = null; X.ctx = ''; const r = (S.reservations || []).find(x => x.id === el.dataset.xres); if (!r) return; const it = items.find(i => i.kind !== 'event' && i.name === r.place); it ? xOpen(it.key) : needName(() => editRes(r.id)); });
