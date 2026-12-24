@@ -23,7 +23,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Work Sa
 a{color:var(--orange);text-decoration:none}
 button{font:inherit;color:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-.view{display:none}.view.on{display:block}
+.view{display:none}html.vsl .app{overflow-x:clip}.view.on{display:block}
 .bebas{font-family:'Bebas Neue',sans-serif;font-weight:400}
 .kick{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
 .head{background:var(--navy);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 20px 18px}
@@ -2349,9 +2349,31 @@ function render() { schedTimes(); renderHome(); renderWeek(); renderCrew(); rend
 function route() {
   let v = (location.hash || '#home').slice(1); if (NEWX && v === 'eat') v = 'events';
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
-  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + id));
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === id));
-  window.scrollTo(0, 0);
+  const prev = curView; curView = id;
+  const from = prev && prev !== id ? document.getElementById('v-' + prev) : null, to = document.getElementById('v-' + id);
+  vDone();
+  if (!NEWX || !from || !to || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + id)); window.scrollTo(0, 0); return;
+  }
+  // Slide the whole page sideways: the old page leaves toward one side, the new one comes in from the other,
+  // in the direction of where the tapped tab sits in the bar relative to the current one
+  const dir = Math.sign(VIEW_ORDER.indexOf(id) - VIEW_ORDER.indexOf(prev)) || 1, r = from.getBoundingClientRect();
+  Object.assign(from.style, { position: 'fixed', top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', zIndex: 1, transition: 'none', transform: 'translate3d(0,0,0)' });
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s === to || s === from));
+  document.documentElement.classList.add('vsl'); window.scrollTo(0, 0);
+  Object.assign(to.style, { transition: 'none', transform: `translate3d(${dir * 100}%,0,0)` }); void to.offsetWidth;
+  const ease = `transform ${VIEW_MS}ms cubic-bezier(.2,.85,.25,1)`;
+  from.style.transition = to.style.transition = ease;
+  from.style.transform = `translate3d(${-dir * 100}%,0,0)`; to.style.transform = 'translate3d(0,0,0)';
+  vAnim = { from, to, t: setTimeout(vDone, VIEW_MS + 30) };
+}
+const VIEW_ORDER = ['home', 'crew', 'house', 'mountain', 'eat', 'events', 'list'], VIEW_MS = 700;
+let curView = null, vAnim = null;
+function vDone() {
+  if (!vAnim) return; const { from, to, t } = vAnim; vAnim = null; clearTimeout(t);
+  from.classList.remove('on'); from.removeAttribute('style'); to.removeAttribute('style');
+  document.documentElement.classList.remove('vsl');
 }
 addEventListener('hashchange', route);
 // Play a slide-down when any sheet closes (they all close by dropping .on)
