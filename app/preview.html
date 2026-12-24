@@ -2238,7 +2238,7 @@ function xBind(cur, it) {
   }, { passive: false });
   sh.addEventListener('touchend', () => {
     if (x0 == null) return; x0 = null;
-    if (ax === 'x') { const v = Math.abs(dx) / Math.max(1, Date.now() - t0), go = Math.abs(dx) > sh.offsetWidth * .25 || (v > .4 && Math.abs(dx) > 24); if (!(go && xStep(dx < 0 ? 1 : -1, v))) { tr.style.transition = 'transform .32s cubic-bezier(.22,1,.36,1)'; tr.style.transform = ''; } return; }
+    if (ax === 'x') { const v = Math.abs(dx) / Math.max(1, Date.now() - t0), go = Math.abs(dx) > sh.offsetWidth * .25 || (v > .4 && Math.abs(dx) > 24); if (!(go && xStep(dx < 0 ? 1 : -1, v))) { tr.style.transition = 'transform .45s cubic-bezier(.2,.85,.25,1)'; tr.style.transform = ''; } return; }
     sh.style.transition = ''; sh.style.transform = ''; if (ax === 'y' && down && dy > 110) xClose();
   });
 }
@@ -2246,8 +2246,10 @@ const xSeqN = () => X.seq && X.open && X.seq.includes(X.open) ? X.seq.length : 0
 function xStep(dir, v) {
   const d = $('#xd'), tr = d && d.querySelector('.xtrack'), i = X.seq ? X.seq.indexOf(X.open) : -1, next = i < 0 ? null : X.seq[i + dir];
   if (!next || !tr || X.stepping || !d.querySelector(dir > 0 ? '.xgr' : '.xgl')) return false;
-  const w = d.querySelector('.xcur').offsetWidth + 12, ms = Math.round(Math.max(180, Math.min(340, 300 - (v || 0) * 120)));
-  X.stepping = true; tr.style.transition = `transform ${ms}ms cubic-bezier(.25,.8,.35,1)`; tr.style.transform = `translate3d(${-dir * w}px,0,0)`;
+  // glide the rest of the way: slower for gentle drags, a little quicker for flicks, always easing to a soft stop
+  const w = d.querySelector('.xcur').offsetWidth + 12, at = Math.abs(new DOMMatrix(getComputedStyle(tr).transform).m41 || 0), left = Math.max(0, w - at);
+  const ms = Math.round(Math.max(400, Math.min(600, left / Math.max(v || 0, .55) * 1.5)));
+  X.stepping = true; tr.style.transition = `transform ${ms}ms cubic-bezier(.2,.85,.25,1)`; tr.style.transform = `translate3d(${-dir * w}px,0,0)`;
   setTimeout(() => { X.stepping = false; xPromote(dir, next); }, ms + 10); return true;
 }
 // After a swipe lands, reuse the card already on screen instead of rebuilding it (no image reload, no flash)
