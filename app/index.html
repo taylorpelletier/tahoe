@@ -2206,7 +2206,7 @@ function xSheetHTML(key, ghost) {
     : it.kind === 'sug' ? `<div class="xby">Suggested by ${esc(it.by || '?')} · <button type="button" data-xsugdel="${esc(it.id)}">Remove</button></div>` : '';
   const kick = it.kind === 'event' ? 'Event' + (it.sub ? ` · <b>${esc(it.sub.split(/\s*[·,|]\s*/).slice(-1)[0])}</b>` : '') : `${esc(it.cats[0] || '')}${it.area ? ` · <b>${esc(it.area)}</b>` : ''}`;
   const html = `<div class="xdsheet${ghost ? ' xgh ' + ghost : ' xcur'}"${ghost ? ' aria-hidden="true"' : ` role="dialog" aria-modal="true" aria-label="${esc(it.name)}"`}><div class="xds">
-    <div class="xdh${it.img ? '' : ' none'}">${it.img ? xImg(it.img, it.crop, 'xdhi') : it.kind === 'event' ? `<span class="xdhd"><small>${DOW(it.day).toUpperCase()}</small><b>${it.day}</b><small>MAR</small></span>` : X_PH}<span class="xgrab"></span><button type="button" class="xdx" data-xclose aria-label="Close">✕</button></div>
+    <div class="xdh${it.img ? '' : ' none'}">${it.img ? xImg(it.img, it.crop, 'xdhi') : it.kind === 'event' ? `<span class="xdhd"><small>${DOW(it.day).toUpperCase()}</small><b>${it.day}</b><small>MAR</small></span>` : X_PH}</div>
     <div class="xdc"><div class="xdk">${kick}</div><h2>${esc(it.name)}</h2>${it.kind !== 'event' && it.sub ? `<div class="xdsub">${esc(it.sub)}</div>` : it.sub ? `<div class="xdsub">${esc(it.sub)}</div>` : ''}<div class="xfacts">${facts}</div>${tickets}
     <div class="xwho"><span class="xav">${faces}</span><div>${whoTxt}</div><button type="button" class="xgo${me ? ' on' : ''}" data-xlike="${esc(it.like)}" aria-pressed="${me}">${HEART_ICO}${me ? 'Going' : 'I’m in'}</button></div>
     ${it.desc ? `<p class="xdd">${esc(it.desc)}</p>` : ''}${run}${it.tips.length ? `<ul class="xtips">${it.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -2228,7 +2228,7 @@ function xSheet(key, refresh) {
 // Wire up one card's buttons and gestures (once per card element, so cards can be reused when swiping)
 function xBind(cur, it) {
   const d = $('#xd'); if (!cur || !it || cur.dataset.bound) return; cur.dataset.bound = '1';
-  d.querySelector('.xdim').onclick = xClose; cur.querySelectorAll('[data-xclose]').forEach(b => b.onclick = xClose);
+  d.querySelector('.xdim').onclick = xClose; cur.querySelectorAll('[data-xclose]').forEach(b => b.onclick = xClose); const hero = cur.querySelector('.xdh'); if (hero) { hero.onclick = xClose; hero.style.cursor = 'pointer'; }
   cur.querySelectorAll('[data-xplan]').forEach(b => b.onclick = () => { xClose(); if (it.kind === 'act') return xAdd('event', { title: it.name, place: it.addr, link: it.site }); const slot = dnApres(it.name) ? 'apres' : 'dinner'; const free = dnNights().find(n => !slotBusy(n, slot)) || 6; openDinner(free, { place: it.name, slot }); });
   cur.querySelectorAll('[data-xhouse]').forEach(b => b.onclick = () => { xClose(); location.hash = '#house'; });
   cur.querySelectorAll('[data-xedit]').forEach(b => b.onclick = () => { xClose(); needName(() => editRes(b.dataset.xedit)); });
