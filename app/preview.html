@@ -1637,7 +1637,7 @@ function renderList() {
   $('#gDone').innerHTML = done.map(row).join('');
   $('#gOpenN').textContent = open.length + ' to buy'; $('#gDoneN').textContent = done.length + ' bought'; $('#gDoneCard').hidden = !done.length;
   if (NEWX) groceryFx();
-  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id, g0 = S.groceries.find(x => x.id === id); if (!g0) return; const got = !g0.got;
+  document.querySelectorAll('#v-list [data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id, g0 = S.groceries.find(x => x.id === id); if (!g0) return; const got = !g0.got;
     const commit = () => send({ action: 'toggleItem', id, got }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = got; }, true);
     if (!NEWX) return commit();
     const r0 = b.closest('.row');
@@ -1649,7 +1649,7 @@ function renderList() {
     if (GL.pend.has(id)) { clearTimeout(GL.pend.get(id)); GL.pend.delete(id); r.classList.remove('fold'); r.classList.add('unchk'); setTimeout(() => { if (GL.pend.has(id)) return; r.classList.remove('got', 'chk', 'unchk'); b.querySelector('.box').innerHTML = ''; }, 260); return; }
     r.classList.add('got', 'chk'); b.querySelector('.box').innerHTML = '<b>✓</b>';
     GL.pend.set(id, setTimeout(() => { const r2 = document.querySelector(`#v-list .row[data-gid="${CSS.escape(id)}"]`); if (r2) r2.classList.add('fold'); setTimeout(() => { GL.pend.delete(id); commit(); }, 320); }, 650)); });
-  document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editItem(b.dataset.edit));
+  document.querySelectorAll('#v-list [data-edit]').forEach(b => b.onclick = () => editItem(b.dataset.edit));
 }
 // Easter egg: adding anything with "dog" in it to the grocery list plays a sound (on the phone that added it)
 let dogSnd = null;
