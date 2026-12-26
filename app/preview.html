@@ -136,7 +136,7 @@ nav a svg{width:22px;height:22px}
 nav a.on{color:var(--sun);font-weight:600}
 #resAdd[hidden]{display:none}button.ebtn{font:inherit;font-size:13px;font-weight:600;background:none;cursor:pointer}.wbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:36px;margin-top:6px;border:0;border-radius:9px;background:var(--orange);color:#fff;font-size:13px;font-weight:600;cursor:pointer}.wedit{border:0;background:none;padding:0;color:var(--blue);font-size:11px;font-weight:600;cursor:pointer;min-height:24px}
 .modal{position:fixed;inset:0;background:rgba(13,40,54,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}
-.modal.on{display:flex;animation:mIn .3s ease-out}.modal.on>.sheet{animation:sIn .42s cubic-bezier(.22,1,.36,1)}.modal.out{display:flex;pointer-events:none;animation:mOut .26s ease-in forwards}.modal.out>.sheet{animation:sOut .26s cubic-bezier(.4,0,.8,.6) forwards}@keyframes mIn{from{background-color:rgba(13,40,54,0)}}@keyframes mOut{to{background-color:rgba(13,40,54,0)}}@keyframes sIn{from{transform:translate3d(0,100%,0)}}@keyframes sOut{to{transform:translate3d(0,100%,0)}}@media (prefers-reduced-motion:reduce){.modal.on,.modal.on>.sheet,.modal.out,.modal.out>.sheet{animation:none}.modal.out{display:none}}
+.modal.on{display:flex;animation:mIn .3s ease-out}.modal.on>.sheet{animation:sIn .42s cubic-bezier(.22,1,.36,1)}.modal.mclose{display:flex;pointer-events:none;animation:mOut .26s ease-in forwards}.modal.mclose>.sheet{animation:sOut .26s cubic-bezier(.4,0,.8,.6) forwards}@keyframes mIn{from{background-color:rgba(13,40,54,0)}}@keyframes mOut{to{background-color:rgba(13,40,54,0)}}@keyframes sIn{from{transform:translate3d(0,100%,0)}}@keyframes sOut{to{transform:translate3d(0,100%,0)}}@media (prefers-reduced-motion:reduce){.modal.on,.modal.on>.sheet,.modal.mclose,.modal.mclose>.sheet{animation:none}.modal.mclose{display:none}}
 .sheet{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
 .sheet label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -2580,6 +2580,7 @@ function sheetSwipe(m) {
   m.addEventListener('touchstart', e => { if (e.touches.length > 1 || !sh.contains(e.target) || scrolled(e.target)) { y0 = null; return; } y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); dy = 0; ax = null; drag = false; }, { passive: true });
   m.addEventListener('touchmove', e => {
     if (y0 == null) return; dy = e.touches[0].clientY - y0; const dx = e.touches[0].clientX - x0;
+    if (!ax && dy > 0 && Math.abs(dy) >= Math.abs(dx) && e.cancelable) e.preventDefault(); // no rubber-band before the sheet takes over
     if (!ax && Math.hypot(dx, dy) > 8) ax = dy > 0 && Math.abs(dy) > Math.abs(dx) * 1.2 ? 'y' : 'x';
     if (ax !== 'y') return; if (e.cancelable) e.preventDefault(); drag = true;
     sh.style.transition = 'none'; sh.style.transform = `translate3d(0,${Math.max(0, dy)}px,0)`;
@@ -2592,7 +2593,7 @@ function sheetSwipe(m) {
   m.addEventListener('touchend', end); m.addEventListener('touchcancel', end);
 }
 function mObs() { document.querySelectorAll('.modal').forEach(m => { if (NEWX) sheetSwipe(m); });
-  document.querySelectorAll('.modal').forEach(m => new MutationObserver(rs => rs.forEach(r => { const was = /(^|\s)on(\s|$)/.test(r.oldValue || ''), on = m.classList.contains('on'); if (on && m.classList.contains('out')) m.classList.remove('out'); else if (was && !on && !m.classList.contains('out')) { m.classList.add('out'); clearTimeout(m._ot); m._ot = setTimeout(() => m.classList.remove('out'), 300); } })).observe(m, { attributes: true, attributeFilter: ['class'], attributeOldValue: true })); }
+  document.querySelectorAll('.modal').forEach(m => new MutationObserver(rs => rs.forEach(r => { const was = /(^|\s)on(\s|$)/.test(r.oldValue || ''), on = m.classList.contains('on'); if (on && m.classList.contains('mclose')) m.classList.remove('mclose'); else if (was && !on && !m.classList.contains('mclose')) { m.classList.add('mclose'); clearTimeout(m._ot); m._ot = setTimeout(() => m.classList.remove('mclose'), 300); } })).observe(m, { attributes: true, attributeFilter: ['class'], attributeOldValue: true })); }
 // Show the last copy this phone saw right away, then refresh from the Sheet in the background
 if (!demo) { const c = LS.get('state', null); if (c && typeof c === 'object') S = Object.assign(S, c); }
 xMount(); mObs(); route(); render(); load();
