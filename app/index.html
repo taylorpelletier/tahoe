@@ -2597,6 +2597,23 @@ function mObs() { document.querySelectorAll('.modal').forEach(m => { if (NEWX) s
 // Show the last copy this phone saw right away, then refresh from the Sheet in the background
 if (!demo) { const c = LS.get('state', null); if (c && typeof c === 'object') S = Object.assign(S, c); }
 xMount(); mObs(); route(); render(); load();
+// Auto-update: when the app is opened or brought back to the front, check whether a newer version is up and reload into it.
+// It waits if you're in the middle of something (a sheet open, typing, a grocery item mid-check) and goes once you're done.
+(() => {
+  const tag = async () => { try { const r = await fetch(location.pathname + '?_=' + Date.now(), { method: 'HEAD', cache: 'no-store' }); return r.ok ? (r.headers.get('etag') || r.headers.get('last-modified') || '') : ''; } catch (e) { return ''; } };
+  let base = '', want = false, last = 0;
+  const busy = () => { try { const xd = document.getElementById('xd'); return !!(document.querySelector('.modal.on') || (xd && !xd.hidden) || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') || GL.pend.size || GL.unp.size); } catch (e) { return false; } };
+  const go = () => { if (busy()) { want = true; return; } want = false; try { sessionStorage.setItem('tahoe.updated', '1'); } catch (e) {} location.reload(); };
+  const check = async () => { if (document.hidden || Date.now() - last < 15000) return; last = Date.now(); const t = await tag(); if (!t) return; if (!base) { base = t; return; } if (t !== base) go(); };
+  tag().then(t => { if (!base) base = t; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (want) go(); else check(); });
+  addEventListener('pageshow', e => { if (e.persisted) check(); });
+  addEventListener('focus', check);
+  setInterval(check, 10 * 60e3);
+  document.addEventListener('click', () => { if (want) setTimeout(() => { if (want && !busy()) go(); }, 700); }, true);
+  document.addEventListener('focusout', () => { if (want) setTimeout(() => { if (want && !busy()) go(); }, 700); });
+  try { if (sessionStorage.getItem('tahoe.updated')) { sessionStorage.removeItem('tahoe.updated'); setTimeout(() => toast('App updated'), 700); } } catch (e) {}
+})();
 let pollTick = 0;
 if (!demo) setInterval(() => { if (document.hidden) return; pollTick++; if (location.hash === '#list' || pollTick % 3 === 0) load(); }, 10000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
