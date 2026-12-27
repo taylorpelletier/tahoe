@@ -191,6 +191,14 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 @keyframes xfo{from{max-height:96px}to{max-height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;border-width:0}}@keyframes xfi{from{max-height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0}to{max-height:96px;opacity:1}}
 .nx .tstrip{position:relative}
 .nx #dnDays{position:relative}
+.nx .pday{position:relative;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 2px;padding:2px 20px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent)}
+.nx .pday::-webkit-scrollbar{display:none}
+.nx .pday button,.nx .pday button.on{flex:none;position:relative;background:none;box-shadow:none}
+.nx .pday button::before{content:'';position:absolute;inset:0;border-radius:99px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;z-index:0}
+.nx .pday button span{position:relative;z-index:2}
+.nx .pday .tsel{position:absolute;z-index:1;left:0;top:0;border-radius:99px;background:#2a4a5c;box-shadow:inset 0 0 0 1.5px #6cb6d1;opacity:0;transition:transform .4s cubic-bezier(.2,.85,.25,1),width .4s cubic-bezier(.2,.85,.25,1),opacity .2s;pointer-events:none}
+.nx .ptime .oth{color:#9fd6df}
+.nx .poth{margin-top:8px}
 .nx #dnDays button,.nx #dnDays button.on{position:relative;background:none;box-shadow:none}
 .nx #dnDays button::before{content:'';position:absolute;inset:0;border-radius:99px;background:#1b3140;box-shadow:inset 0 0 0 1px #27465a;z-index:0}
 .nx #dnDays button span{position:relative;z-index:2}
@@ -2610,6 +2618,33 @@ function vDone() {
   from.classList.remove('on'); from.removeAttribute('style'); to.removeAttribute('style');
   document.documentElement.classList.remove('vsl');
 }
+// Reservation and event sheets (preview): night pills and a time strip with the sliding highlight, in place of the
+// Day dropdown and typed time. The original select and input stay in the form (hidden) and remain what gets saved.
+function pickRows(modal, selId, inId, from, to, anchor, required) {
+  const sel = $('#' + selId), inp = $('#' + inId), two = sel.closest('.two'); if (!sel || !inp || !two) return;
+  const times = []; for (let m = from * 60; m <= to * 60; m += 30) { const h = Math.floor(m / 60) % 12 || 12, half = m % 60, ap = m >= 720 ? 'PM' : 'AM'; times.push([h + ':' + (half ? '30' : '00') + ' ' + ap, half ? h + ':30' : h + ' ' + ap]); }
+  const w = document.createElement('div');
+  w.innerHTML = `<label>Day</label><div class="dchips pday"></div><label>Time</label><div class="tstrip ptime"></div><div class="poth" hidden></div><div hidden class="pstash"></div>`;
+  const days = w.querySelector('.pday'), strip = w.querySelector('.ptime'), oth = w.querySelector('.poth'), stash = w.querySelector('.pstash');
+  two.replaceWith(...w.childNodes); stash.appendChild(sel); oth.appendChild(inp); inp.required = false;
+  inp.placeholder = inId === 'rTime' ? 'e.g. 7:15 PM' : 'e.g. Doors 8, show 9';
+  const simple = v => /^\s*\d{1,2}(:\d{2})?\s*[ap]\.?m\.?\s*$/i.test(v || '');
+  const draw = () => {
+    days.innerHTML = [...sel.options].map(o => `<button type="button" data-v="${o.value}" class="${o.value === sel.value ? 'on' : ''}"><span>${esc(o.textContent)}</span></button>`).join('');
+    const v = inp.value.trim(), hit = simple(v) ? times.find(t => mins(t[0]) === mins(v)) : null, other = !!v && !hit;
+    strip.innerHTML = times.map(([tv, l]) => `<button type="button" data-t="${tv}" class="${hit && hit[0] === tv ? 'on' : ''}${l.includes(':') ? ' hf' : ''}"><span>${l}</span></button>`).join('') + `<button type="button" data-t="" class="oth${other ? ' on' : ''}"><span>Other…</span></button>`;
+    oth.hidden = !other;
+    requestAnimationFrame(() => { tSel(days, false); tSel(strip, false);
+      const d = days.querySelector('.on'); days.scrollLeft = d ? d.offsetLeft - days.clientWidth / 2 + d.offsetWidth / 2 : 0;
+      const t = strip.querySelector('.on') || strip.querySelector(`[data-t="${anchor}"]`); if (t) strip.scrollLeft = t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2; });
+  };
+  days.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel.value = b.dataset.v; sel.dispatchEvent(new Event('change', { bubbles: true })); days.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); tSel(days, true); });
+  strip.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; strip.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); tSel(strip, true);
+    if (b.dataset.t) { inp.value = b.dataset.t; oth.hidden = true; } else { if (simple(inp.value) && times.some(t => mins(t[0]) === mins(inp.value))) inp.value = ''; oth.hidden = false; inp.focus(); } });
+  new MutationObserver(() => { if ($('#' + modal).classList.contains('on')) draw(); }).observe($('#' + modal), { attributes: true, attributeFilter: ['class'] });
+  if (required) sel.form.addEventListener('submit', e => { if (!inp.value.trim()) { e.preventDefault(); e.stopImmediatePropagation(); toast('Pick a time'); } }, true);
+}
+if (NEWX) { pickRows('resModal', 'rDay', 'rTime', 11, 22, '7:00 PM', true); pickRows('eventModal', 'eDay', 'eTime', 10, 23, '8:00 PM', false); }
 addEventListener('hashchange', route);
 // Play a slide-down when any sheet closes (they all close by dropping .on)
 // Pop-up sheets (preview): pull down from the top of the sheet to close it, like the Explore cards
