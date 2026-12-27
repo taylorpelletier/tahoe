@@ -2274,7 +2274,10 @@ function xHeartSync(o, n) {
   const w1 = o.offsetWidth; if (NEWX && o.classList.contains('ov') && Math.abs(w1 - w0) > 1) o.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 300, easing: 'cubic-bezier(.2,.85,.25,1)' });
 }
 function xPatch(root, h) {
-  if (root._h === h) return; root._h = h;
+  if (root._h === h) return; const was = root._h; root._h = h;
+  // only hearts changed (the usual case after a like): update them where they stand. Moving nodes around, even to the
+  // same spot, restarts their CSS animations, which made a just-tapped heart blink out and refill
+  if (was && X_NOHEART(was) === X_NOHEART(h)) { const t = document.createElement('div'); t.innerHTML = h; const ob = root.querySelectorAll('.xlk'), nb = t.querySelectorAll('.xlk'); if (ob.length === nb.length) { ob.forEach((b, i) => xHeartSync(b, nb[i])); return; } }
   const idOf = (n, seen) => { const b = (n.dataset.xo || 'r:' + n.dataset.xres) + '|' + (n.dataset.xctx || '') + '|' + n.className, c = seen[b] = (seen[b] || 0) + 1; return b + '|' + c; };
   const old = new Map(), s1 = {}; root.querySelectorAll('[data-xo],[data-xres]').forEach(n => old.set(idOf(n, s1), n));
   const scroll = [...root.querySelectorAll('.xshelf')].map(x => x.scrollLeft);
@@ -2284,6 +2287,8 @@ function xPatch(root, h) {
     if (X_NOHEART(o.outerHTML) === X_NOHEART(n.outerHTML)) { const ob = [...o.querySelectorAll('.xlk')], nb = [...n.querySelectorAll('.xlk')]; if (ob.length === nb.length) { ob.forEach((b, i) => xHeartSync(b, nb[i])); old.delete(k); n.replaceWith(o); } } });
   root.replaceChildren(...t.childNodes);
   root.querySelectorAll('.xshelf').forEach((x, i) => { if (scroll[i]) x.scrollLeft = scroll[i]; });
+  // a heart still mid-fill picks up where it was instead of starting over
+  root.querySelectorAll('.xlk.anim').forEach(b => { if (b._a0) { const d = -(performance.now() - b._a0) + 'ms'; b.querySelectorAll('.hw svg').forEach(v => v.style.animationDelay = d); } });
 }
 // Filters and search (preview): spots that drop out fold up and the rest close the gap; spots that come back open up in place
 function xFilter(change, ms) {
@@ -2353,7 +2358,7 @@ function renderExplore() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-xlike]'); if (!b) return; e.stopPropagation(); const p = b.dataset.xlike;
   // the heart in an open card animates in place: fill rises with a small nudge (or fades out when un-liking)
-  needName(f => { if (f && likedByMe(p)) { if (X.open) xSheet(X.open, true); return render(); } if (!b.classList.contains('xgo') && NEWX) { const on = !b.classList.contains('on'); if (!b.querySelector('.hw')) { const sv = b.querySelector('svg'); if (sv) { const w = document.createElement('span'); w.className = 'hw'; w.innerHTML = HEART_ICO + HEART_ICO; sv.replaceWith(w); } } b.classList.toggle('on', on); if (on) b.classList.remove('some'); b.classList.remove('anim'); void b.offsetWidth; b.classList.add('anim'); clearTimeout(b._at); b._at = setTimeout(() => { b._at = 0; b.classList.remove('anim'); }, 600); } if (b.classList.contains('xgo')) { b.classList.toggle('on'); b.classList.remove('anim'); void b.offsetWidth; b.classList.add('anim'); clearTimeout(b._at); b._at = setTimeout(() => b.classList.remove('anim'), 600); } toggleLike(p); }); }, true);
+  needName(f => { if (f && likedByMe(p)) { if (X.open) xSheet(X.open, true); return render(); } if (!b.classList.contains('xgo') && NEWX) { const on = !b.classList.contains('on'); if (!b.querySelector('.hw')) { const sv = b.querySelector('svg'); if (sv) { const w = document.createElement('span'); w.className = 'hw'; w.innerHTML = HEART_ICO + HEART_ICO; sv.replaceWith(w); } } b.classList.toggle('on', on); if (on) b.classList.remove('some'); b.querySelectorAll('.hw svg').forEach(v => v.style.animationDelay = ''); b._a0 = performance.now(); b.classList.remove('anim'); void b.offsetWidth; b.classList.add('anim'); clearTimeout(b._at); b._at = setTimeout(() => { b._at = 0; b.classList.remove('anim'); }, 600); } if (b.classList.contains('xgo')) { b.classList.toggle('on'); b.classList.remove('anim'); void b.offsetWidth; b.classList.add('anim'); clearTimeout(b._at); b._at = setTimeout(() => b.classList.remove('anim'), 600); } toggleLike(p); }); }, true);
 
 // ---- detail sheet ----
 function xOpen(key) { X.open = key; xSheet(key, false); xPreload(); }
