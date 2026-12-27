@@ -2628,7 +2628,7 @@ xMount(); mObs(); route(); render(); load();
   setInterval(check, 10 * 60e3);
   document.addEventListener('click', () => { if (want) setTimeout(() => { if (want && !busy()) go(); }, 700); }, true);
   document.addEventListener('focusout', () => { if (want) setTimeout(() => { if (want && !busy()) go(); }, 700); });
-  try { if (sessionStorage.getItem('tahoe.updated')) { sessionStorage.removeItem('tahoe.updated'); setTimeout(() => toast('App updated'), 700); } } catch (e) {}
+  try { sessionStorage.removeItem('tahoe.updated'); } catch (e) {}
 })();
 let pollTick = 0;
 if (!demo) setInterval(() => { if (document.hidden) return; pollTick++; if (location.hash === '#list' || pollTick % 3 === 0) load(); }, 10000);
