@@ -191,6 +191,23 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 @keyframes xfo{from{max-height:96px}to{max-height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;border-width:0}}@keyframes xfi{from{max-height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0}to{max-height:96px;opacity:1}}
 .nx .tstrip{position:relative}
 .nx #dnDays{position:relative}
+.wxh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.wxh small{color:#9db4bf;font-size:12px}
+.wxb{background:#1b3140;border:1px solid #27465a;border-radius:14px;padding:12px 10px 10px}
+.wxb .g{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;align-items:end}
+.wxb .bar{margin:0 auto;width:16px;border-radius:5px 5px 2px 2px;background:linear-gradient(#bfe6ec,#6cb6d1)}.wxb .bar.nil{opacity:.25}
+.wxb .sv{font:400 15px 'Bebas Neue',sans-serif;color:#9fd6df;margin-bottom:3px;min-height:15px}
+.wxb .lab{font:700 10.5px 'Work Sans',sans-serif;letter-spacing:1px;color:#9db4bf;margin-top:6px}
+.wxb .ico{margin-top:8px;height:20px}.wxb .tt{font:600 12px 'Work Sans',sans-serif;color:#fff}.wxb .tt i{font-style:normal;color:#6f8c99;font-weight:500;display:block}
+.wxb .tbd{opacity:.45}.wxb .q{color:#6f8c99;font-size:18px;line-height:20px}
+.wxb .cap{font-size:12.5px;color:#cfe1e6;margin:10px 4px 0;border-top:1px solid #27465a;padding-top:9px}.wxb .cap b{color:#9fd6df}
+.wxc{background:#1b3140;border:1px solid #27465a;border-radius:14px;overflow:hidden}
+.wxc .top{display:flex;align-items:center;gap:12px;padding:14px;background:linear-gradient(135deg,#1f4a50,#1b3140)}
+.wxc .big{font:400 44px 'Bebas Neue',sans-serif;line-height:1;color:#fff;flex:none}.wxc .big i{font-style:normal;color:#9db4bf;font-size:24px}
+.wxc .what b{display:block;font-size:15px;color:#fff}.wxc .what span{font-size:12.5px;color:#9db4bf}
+.wxc .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px;margin-top:-4px;background:linear-gradient(135deg,#1f4a50,#1b3140)}
+.wxc .chips span{font-size:11.5px;color:#cfe1e6;background:rgba(19,35,46,.45);border-radius:99px;padding:4px 9px}
+.wxc .r{display:grid;grid-template-columns:62px 26px 1fr auto;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid #27465a;font-size:13.5px}
+.wxc .r .w{color:#9db4bf;font-weight:600}.wxc .r .n{color:#cfe1e6}.wxc .r .tt{color:#fff;font-weight:600}.wxc .r .tt i{font-style:normal;color:#6f8c99;font-weight:500}.wxc .r .n b{color:#9fd6df;font-weight:600}
 .snowrow.fresh{position:relative;padding-top:20px!important}
 .snowrow.fresh .card.stat{position:relative;overflow:visible}
 .scap{position:absolute;left:-6px;right:-6px;width:calc(100% + 12px);top:-17px;height:22px;pointer-events:none;z-index:2;transform-origin:50% 80%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
@@ -682,6 +699,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
       <div class="card stat"><div class="kick">Past 48 hrs</div><div class="n" id="snowPast">—</div><div class="sub">new snow</div></div>
       <div class="card stat"><div class="kick">Next 48 hrs</div><div class="n" id="snowNext">—</div><div class="sub">forecast</div></div>
     </div>
+    <div id="wxCard" hidden></div>
     <div class="warn" id="ikonCard"></div>
     <div><h2 class="h2">Parking this week</h2>
       <div class="sub" style="margin-bottom:8px">Reservations have been required on weekends and holidays before 1 p.m. Weekdays are first come, first served. Confirm the 2026-27 dates closer to the trip.</div>
@@ -1825,6 +1843,56 @@ function snowFx(inches) {
 }
 // arriving on the Ski tab lets the caps settle in again
 function snowCapReplay() { const row = $('.snowrow'); if (!row || !row.classList.contains('fresh')) return; row.classList.remove('grow'); void row.offsetWidth; row.classList.add('grow'); }
+// Mountain weather (preview). Hidden until 10 days before the trip (forecasts aren't worth much further out). From then
+// until the trip starts: the trip-week chart. During the trip: today's conditions plus the next few days.
+// ?asof=YYYY-MM-DD pretends it's that day, with today's real forecast standing in for it.
+const WX_START = '2027-03-06', WX_DAYS = ['2027-03-06', '2027-03-07', '2027-03-08', '2027-03-09', '2027-03-10', '2027-03-11', '2027-03-12', '2027-03-13'];
+const WX_IC = { sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  pc: '<path d="M8.5 6.2A3.6 3.6 0 0 1 15 7.7"/><path d="M7 18.5h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.3A2.9 2.9 0 0 0 7 18.5z"/>',
+  cl: '<path d="M6.5 18.5h10.5a3.8 3.8 0 0 0 .3-7.6 5.3 5.3 0 0 0-10.2 1.4 3.1 3.1 0 0 0-.6 6.2z"/>',
+  sn: '<path d="M6.5 14.5h10.5a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.7 1.3 3 3 0 0 0-1.1 5.9z"/><path d="M8.5 18v3M12 17.5v3.5M15.5 18v3" stroke-dasharray="0.1 1.6"/>',
+  rn: '<path d="M6.5 14.5h10.5a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.7 1.3 3 3 0 0 0-1.1 5.9z"/><path d="M9 17.5l-1 3M13 17.5l-1 3M17 17.5l-1 3"/>' };
+const WX_COL = { sun: '#f6c177', pc: '#cfe1e6', cl: '#9db4bf', sn: '#9fd6df', rn: '#9db4bf' };
+const wxKind = c => c <= 1 ? 'sun' : c === 2 ? 'pc' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'sn' : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? 'rn' : 'cl';
+const wxWord = { sun: 'Sunny', pc: 'Partly cloudy', cl: 'Cloudy', sn: 'Snow', rn: 'Rain' };
+const wxIco = (k, sz) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="${WX_COL[k]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WX_IC[k]}</svg>`;
+const wxDayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+function wxMode() { const f = /[?&]wx=([bc])/.exec(location.search); if (f) return f[1]; const t = tahoeDay(), d = wxDayDiff(t, WX_START); return d > 10 ? '' : d > 0 ? 'b' : t <= WX_DAYS[7] ? 'c' : ''; }
+async function loadWx() {
+  const el = $('#wxCard'); if (!NEWX || !el) return; const mode = wxMode(); if (!mode) { el.hidden = true; return; }
+  let j = LS.get('wxwk', null);
+  if (!j || Date.now() - j.at > 36e5) try {
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=39.197&longitude=-120.235&elevation=2400&timezone=America%2FLos_Angeles&forecast_days=16&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch'
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,snowfall&hourly=freezing_level_height&forecast_hours=1';
+    const r = await (await fetch(u)).json(); if (!r.daily) throw 0; j = { d: r.daily, c: r.current, fz: (r.hourly && r.hourly.freezing_level_height || [])[0], at: Date.now() }; LS.set('wxwk', j);
+  } catch (e) { if (!j) return; }
+  // which forecast row is a given trip day: by date, or (pretending with ?asof) by days from the pretend today
+  const idx = day => ASOF ? wxDayDiff(ASOF, day) : j.d.time.indexOf(day);
+  const day = dd => { const i = idx(dd); if (i < 0 || i >= j.d.time.length || j.d.temperature_2m_max[i] == null) return null; return { k: wxKind(j.d.weather_code[i]), hi: Math.round(j.d.temperature_2m_max[i]), lo: Math.round(j.d.temperature_2m_min[i]), sn: j.d.snowfall_sum[i] || 0 }; };
+  const DW = dd => ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][new Date(dd + 'T12:00').getDay()], inch = v => v >= 1 ? Math.round(v) + '″' : '';
+  const sw = (lab, ok) => { el.innerHTML = lab; el.hidden = !ok; };
+  if (mode === 'b') {
+    const ds = WX_DAYS.map(dd => ({ dd, w: day(dd) })), have = ds.filter(x => x.w); if (!have.length) return sw('', false);
+    const mx = Math.max(6, ...have.map(x => x.w.sn)), pow = have.filter(x => x.w.sn >= 6), tot = have.reduce((a, x) => a + x.w.sn, 0), sunny = have.filter(x => x.w.k === 'sun').length;
+    const name = x => ({ SUN: 'Sun', MON: 'Mon', TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat' })[DW(x.dd)];
+    const cap = pow.length ? `<b>Powder day${pow.length > 1 ? 's' : ''}: ${pow.map(name).join(' & ')}</b> · about ${Math.round(tot)}″ over the week` : tot >= 3 ? `<b>About ${Math.round(tot)}″ of new snow</b> in the forecast` : `<b>No big storms in sight</b>${sunny >= 3 ? ' · lots of sun' : ''}`;
+    const later = ds.length - have.length;
+    sw(`<div class="wxh"><h2 class="h2">Trip week</h2><small>Mar 6 – 13 · forecast</small></div><div class="wxb"><div class="g">${ds.map(x => `<div><div class="sv">${x.w ? inch(x.w.sn) : ''}</div><div class="bar${x.w && x.w.sn >= 1 ? '' : ' nil'}" style="height:${x.w ? Math.max(3, Math.round(x.w.sn / mx * 54)) : 3}px"></div></div>`).join('')}</div>
+      <div class="g">${ds.map(x => `<div class="${x.w ? '' : 'tbd'}"><div class="lab">${DW(x.dd)}</div><div class="ico">${x.w ? wxIco(x.w.k, 20) : '<span class="q">·</span>'}</div><div class="tt">${x.w ? `${x.w.hi}°<i>${x.w.lo}°</i>` : '<i>soon</i>'}</div></div>`).join('')}</div>
+      <div class="cap">${cap}${later ? ` · last ${later > 1 ? later + ' days fill' : 'day fills'} in soon` : ''}</div></div>`, true);
+  } else {
+    const t = ASOF || tahoeDay(), w = day(t), c = j.c || {}; if (!w) return sw('', false);
+    const k = c.weather_code != null ? wxKind(c.weather_code) : w.k, now = c.temperature_2m != null ? Math.round(c.temperature_2m) : w.hi;
+    const head = k === 'sn' ? (w.sn >= 1 ? `Snowing, ${Math.round(w.sn)}″ today` : 'Light snow') : w.sn >= 1 ? `${wxWord[k]}, ${Math.round(w.sn)}″ today` : wxWord[k];
+    const tag = w.sn >= 6 ? 'Powder day.' : k === 'sun' && w.k === 'sun' ? 'Bluebird day.' : '';
+    const chips = [c.wind_speed_10m != null ? `Wind ${Math.round(c.wind_speed_10m)} mph` : '', c.apparent_temperature != null ? `Feels like ${Math.round(c.apparent_temperature)}°` : '', j.fz != null ? `Freezing level ${(Math.round(j.fz * 3.281 / 100) * 100).toLocaleString()}′` : ''].filter(Boolean);
+    const next = WX_DAYS.filter(dd => dd > t).slice(0, 4).map(dd => ({ dd, w: day(dd) })).filter(x => x.w);
+    const lab = dd => DW(dd).charAt(0) + DW(dd).slice(1).toLowerCase() + ' ' + (+dd.slice(5, 7)) + '/' + (+dd.slice(8));
+    sw(`<div class="wxh"><h2 class="h2">On the mountain</h2><small>mid-mountain · now</small></div><div class="wxc"><div class="top">${wxIco(k, 40)}<div class="big">${now}°</div><div class="what"><b>${head}</b><span>High ${w.hi}° · low ${w.lo}°${tag ? ' · ' + tag.replace('.', '') : ''}</span></div></div>${chips.length ? `<div class="chips">${chips.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+      ${next.map(x => `<div class="r"><span class="w">${lab(x.dd)}</span>${wxIco(x.w.k, 20)}<span class="n">${x.w.sn >= 1 ? `<b>${Math.round(x.w.sn)}″ new</b>` : wxWord[x.w.k]}</span><span class="tt">${x.w.hi}° <i>${x.w.lo}°</i></span></div>`).join('')}</div>`, true);
+  }
+}
+loadWx(); document.addEventListener('visibilitychange', () => { if (!document.hidden) loadWx(); });
 // Snow in the past 48 hrs and forecast for the next 48 hrs (Open-Meteo, refreshed at most hourly)
 async function loadSnow48() {
   const fmt = v => (v > 0 && v < 1 ? '<1' : Math.round(v)) + '″';
