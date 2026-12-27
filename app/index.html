@@ -191,6 +191,10 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 @keyframes xfo{from{max-height:96px}to{max-height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;border-width:0}}@keyframes xfi{from{max-height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0}to{max-height:96px;opacity:1}}
 .nx .tstrip{position:relative}
 .nx #dnDays{position:relative}
+.whogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.whogrid button{font:600 15px 'Work Sans',sans-serif;color:#fff;background:#1b3140;border:0;box-shadow:inset 0 0 0 1px #27465a;border-radius:12px;height:46px;cursor:pointer}
+.whogrid button:active{background:#2a4a5c;box-shadow:inset 0 0 0 1.5px #6cb6d1}
+.whoelse{display:block;margin:14px auto 0;background:none;border:0;color:#9fd6df;font:500 14px 'Work Sans',sans-serif;padding:6px;cursor:pointer}
 .wxh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.wxh small{color:#9db4bf;font-size:12px}
 .wxb{background:#1b3140;border:1px solid #27465a;border-radius:14px;padding:12px 10px 10px}
 .wxb .g{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;align-items:end}
@@ -869,9 +873,11 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <button type="button" class="wedit" id="iClear" style="display:block;margin:14px auto 0;color:#b34a14">Remove today’s link</button>
 </form></div>
 <div class="modal" id="nameModal"><form autocomplete="off" class="sheet" id="nameForm">
-  <h2 class="h2">Who's this?</h2><div class="sub">Your name goes next to things you add. You only need to do this once.</div>
-  <label for="whoIn">First name</label><input id="whoIn" required maxlength="30" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false">
-  <button type="submit" class="btn or" style="margin-top:14px">Continue</button>
+  <h2 class="h2">Who's this?</h2><div class="sub" id="whoSub">Tap your name. It goes next to things you add, and you only need to do this once.</div>
+  <div class="whogrid" id="whoGrid"></div>
+  <button type="button" class="whoelse" id="whoElse">Not on the list?</button>
+  <div id="whoOther" hidden><label for="whoIn">First name</label><input id="whoIn" maxlength="30" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false">
+  <button type="submit" class="btn or" style="margin-top:14px">Continue</button></div>
 </form></div>
 <div class="toast" id="toast"></div>
 
@@ -1101,10 +1107,34 @@ function toast(m) { const t = $('#toast'), warn = /^(Pick |Add the |Can[’']?t|
   t.style.display = 'block'; void t.offsetWidth; t.classList.add('show'); toast.t = setTimeout(() => { t.classList.remove('show'); toast.h = setTimeout(() => t.style.display = 'none', 400); }, 2400); }
 function who() { return LS.get('name', ''); }
 // then(fresh): fresh is true when the name was only just asked for, so callers can avoid undoing something this person already did elsewhere
-function needName(then) { if (who()) return then(false); pending = then; $('#nameModal').classList.add('on'); $('#whoIn').focus(); }
+function needName(then) { if (who()) return then(false); pending = then; whoOpen(); }
+function whoOpen() {
+  $('#whoGrid').innerHTML = (C.crew || []).map(n => `<button type="button" data-who="${esc(n)}">${esc(n)}</button>`).join('');
+  $('#whoSub').textContent = ME_LINK ? `This link came from ${ME_LINK}’s phone. Tap your own name so things you add show up as yours.` : 'Tap your name. It goes next to things you add, and you only need to do this once.';
+  $('#whoOther').hidden = true; $('#whoElse').hidden = false; $('#nameModal').classList.add('on');
+}
 // "taylor", "Taylor P." -> "Taylor": snap to the crew spelling so the app always knows who you are, whatever device you set it on
-function crewName(n) { const k = nkey(n).replace(/[^a-z\s'-]/g, ''), first = k.split(/\s+/)[0]; const c = (C.crew || []).find(x => nkey(x) === k) || (C.crew || []).find(x => nkey(x) === first); return c || n; }
-$('#nameForm').onsubmit = e => { e.preventDefault(); const n = crewName($('#whoIn').value.trim()); if (!n) return; LS.set('name', n); $('#whoIn').blur(); $('#nameModal').classList.remove('on'); const p = pending; pending = null; p && p(true); render(); };
+function crewName(n) { const nk = x => String(x || '').trim().toLowerCase(), k = nk(n).replace(/[^a-z\s'-]/g, ''), first = k.split(/\s+/)[0]; const c = (C.crew || []).find(x => nk(x) === k) || (C.crew || []).find(x => nk(x) === first); return c || n; }
+// Remembering who you are. iPhone can clear a web app's storage (a full phone, a different browser, a fresh pin), so the
+// name is kept three ways (local storage, a cookie, IndexedDB) and the app asks to be spared from cleanup. It also rides
+// in the address (?me=Taylor), so a home-screen icon pinned after picking your name always knows you. A link someone
+// shares from Safari carries their name too, so in a browser that name is only a hint: you're asked to tap your own.
+const STANDALONE = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+let ME_LINK = '';
+function whoCookie() { const m = /(?:^|;\s*)tahoe_name=([^;]*)/.exec(document.cookie); return m ? decodeURIComponent(m[1]) : ''; }
+function whoIDB(n) { try { const r = indexedDB.open('tahoe', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { try { const tx = r.result.transaction('kv', n === undefined ? 'readonly' : 'readwrite'), st = tx.objectStore('kv');
+  if (n !== undefined) st.put(n, 'name'); else { const g = st.get('name'); g.onsuccess = () => { if (g.result && !who()) { setName(g.result, true); render(); } }; } } catch (e) {} }; } catch (e) {} }
+function urlMe(n) { try { const u = new URL(location.href); if (u.searchParams.get('me') === n) return; u.searchParams.set('me', n); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {} }
+function setName(n, quiet) { LS.set('name', n); try { document.cookie = 'tahoe_name=' + encodeURIComponent(n) + ';max-age=34560000;path=/;SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : ''); } catch (e) {} if (!quiet) whoIDB(n); urlMe(n); ME_LINK = ''; try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} }
+function whoDone(n) { if (!n) return; setName(n); $('#whoIn').blur(); $('#nameModal').classList.remove('on'); const p = pending; pending = null; p && p(true); render(); }
+$('#whoGrid').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (b) whoDone(b.dataset.who); });
+$('#whoElse').onclick = () => { $('#whoOther').hidden = false; $('#whoElse').hidden = true; $('#whoIn').focus(); };
+$('#nameForm').onsubmit = e => { e.preventDefault(); whoDone(crewName($('#whoIn').value.trim())); };
+(() => { const q = new URLSearchParams(location.search).get('me'), have = who() || whoCookie();
+  if (have) { if (!who()) LS.set('name', have); setName(who(), true); whoIDB(who()); }
+  else if (q) { const n = crewName(q); if (STANDALONE) setName(n); else ME_LINK = n; }
+  else whoIDB();
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} })();
 
 let picsAsked = false;
 async function fetchPics() {
