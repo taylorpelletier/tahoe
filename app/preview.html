@@ -713,7 +713,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <div class="head"><div class="kick">Shared with all <span style="color:var(--sun)">11</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Grocery List</h1><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Safeway%2C+850+N+Lake+Blvd%2C+Tahoe+City%2C+CA" class="pill" style="flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 13px;font-size:13px;font-weight:600;background:#2a4a5c;border-color:#3b6175;color:#fff" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px"><path d="M2 4h3l2.5 11h10.5l2.5-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>Safeway<span style="color:var(--teal);margin-left:5px">↗</span></a></div><div class="gp"><span class="gptr"><i id="gBar" style="width:0"></i></span><span class="gpn" id="gSum"></span></div></div>
   <div class="body">
     <div class="card" style="padding:0;overflow:hidden"><div class="gh">To buy<span class="co" id="gOpenN"></span></div>
-      <form class="add" id="gForm" style="padding:12px 14px 4px"><label for="gIn" style="position:absolute;left:-9999px">Add an item</label><input id="gIn" placeholder="Add an item…" maxlength="80" autocomplete="off"><button type="submit"><span class="plus">+</span>Add</button></form>
+      <form autocomplete="off" class="add" id="gForm" style="padding:12px 14px 4px"><label for="gIn" style="position:absolute;left:-9999px">Add an item</label><input id="gIn" placeholder="Add an item…" maxlength="80" autocomplete="off"><button type="submit"><span class="plus">+</span>Add</button></form>
       <div class="list" id="gOpen"></div></div>
     <div class="card" style="padding:0;overflow:hidden" id="gDoneCard" hidden><div class="gh">Got it<span class="cd" id="gDoneN"></span></div><div class="list" id="gDone"></div></div>
   </div>
@@ -730,63 +730,63 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Shop</a>
 </div></nav>
 
-<div class="modal" id="flightModal"><form class="sheet" id="flightForm">
+<div class="modal" id="flightModal"><form autocomplete="off" class="sheet" id="flightForm">
   <h2 class="h2" id="flightTitle">Flights</h2><div class="sub">Type a flight number and tap Look up. Times are local and update on their own.</div>
   <input id="fName" type="hidden">
   <div class="kick" style="color:var(--blue);margin-top:14px" id="kArr">Arriving Sat 3/6</div>
   <label for="fArrFlight">Flight number</label>
-  <div class="add"><input id="fArrFlight" placeholder="e.g. B6 1234" maxlength="12" autocapitalize="characters"><button type="button" data-look="arr">Look up</button></div>
+  <div class="add"><input autocomplete="off" id="fArrFlight" placeholder="e.g. B6 1234" maxlength="12" autocapitalize="characters"><button type="button" data-look="arr">Look up</button></div>
   <div class="sub" id="arrMsg" style="margin-top:6px"></div>
-  <div class="two"><div><label for="fArrFrom">From</label><input id="fArrFrom" placeholder="BOS" maxlength="8"></div><div><label for="fArrTime" id="lArr">Lands at RNO</label><input id="fArrTime" type="time"></div></div>
+  <div class="two"><div><label for="fArrFrom">From</label><input autocomplete="off" id="fArrFrom" placeholder="BOS" maxlength="8"></div><div><label for="fArrTime" id="lArr">Lands at RNO</label><input autocomplete="off" id="fArrTime" type="time"></div></div>
   <div class="kick" style="color:var(--blue);margin-top:14px">Leaving Sat 3/13</div>
   <label for="fDepFlight">Flight number</label>
-  <div class="add"><input id="fDepFlight" placeholder="e.g. B6 5678" maxlength="12" autocapitalize="characters"><button type="button" data-look="dep">Look up</button></div>
+  <div class="add"><input autocomplete="off" id="fDepFlight" placeholder="e.g. B6 5678" maxlength="12" autocapitalize="characters"><button type="button" data-look="dep">Look up</button></div>
   <div class="sub" id="depMsg" style="margin-top:6px"></div>
-  <div class="two"><div><label for="fDepTo">To</label><input id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime" id="lDep">Takes off from RNO</label><input id="fDepTime" type="time"></div></div>
+  <div class="two"><div><label for="fDepTo">To</label><input autocomplete="off" id="fDepTo" placeholder="BOS" maxlength="8"></div><div><label for="fDepTime" id="lDep">Takes off from RNO</label><input autocomplete="off" id="fDepTime" type="time"></div></div>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="fCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
 
 <div class="lbx" id="lbx" hidden role="dialog" aria-label="Photo viewer"><div class="lbxs"><img alt="" referrerpolicy="no-referrer"></div><div class="lbxs"><img id="lbxImg" alt="" referrerpolicy="no-referrer"></div><div class="lbxs"><img alt="" referrerpolicy="no-referrer"></div><div class="lbx-cap" id="lbxCap"></div><button class="x" id="lbxX" aria-label="Close">✕</button><button class="pv" id="lbxP" aria-label="Previous photo">‹</button><button class="nx" id="lbxN" aria-label="Next photo">›</button></div>
 
-<div class="modal" id="sugModal"><form class="sheet" id="sugForm">
+<div class="modal" id="sugModal"><form autocomplete="off" class="sheet" id="sugForm">
   <h2 class="h2">Suggest a spot</h2><div class="sub">Everyone sees it, in the row that matches.</div>
-  <label for="sName">Name</label><input id="sName" placeholder="e.g. Gar Woods Grill & Pier" maxlength="60" required>
+  <label for="sName">Name</label><input autocomplete="off" id="sName" placeholder="e.g. Gar Woods Grill & Pier" maxlength="60" required>
   <label>Where is it? <span class="op">(optional)</span></label><div class="stiles" id="sWhere"><button type="button" data-a="ov"><span>At the mountain</span><small>Olympic Valley · base area</small></button><button type="button" data-a="nh"><span>Near the house</span><small>Tahoe City · Kings Beach</small></button><button type="button" data-a="tr"><span>Truckee</span><small>25 min</small></button><button type="button" data-a="sl"><span>Stateline</span><small>1 hr+</small></button></div>
   <label>When would we go?</label><div class="dchips swhen" id="sWhen"><button type="button" data-w="apres"><span>Après</span></button><button type="button" data-w="dinner"><span>Dinner</span></button><button type="button" data-w="night"><span>Night out</span></button></div>
   <div class="snote" id="sNote"></div><input type="hidden" id="sArea"><input type="hidden" id="sVibe">
-  <label for="sSite">Website (optional)</label><input id="sSite" type="text" inputmode="url" placeholder="https://…" maxlength="300" autocapitalize="off" spellcheck="false">
-  <label for="sWhy">Why go (optional)</label><input id="sWhy" placeholder="What makes it worth it" maxlength="200">
+  <label for="sSite">Website (optional)</label><input autocomplete="off" id="sSite" type="text" inputmode="url" placeholder="https://…" maxlength="300" autocapitalize="off" spellcheck="false">
+  <label for="sWhy">Why go (optional)</label><input autocomplete="off" id="sWhy" placeholder="What makes it worth it" maxlength="200">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="sCancel">Cancel</button><button type="submit" class="btn or">Suggest</button></div>
 </form></div>
-<div class="modal" id="resModal"><form class="sheet" id="resForm">
+<div class="modal" id="resModal"><form autocomplete="off" class="sheet" id="resForm">
   <h2 class="h2">Add a reservation</h2><div class="sub">Everyone sees it under Reservations and on that spot’s card.</div>
   <label for="rPlace">Where</label><select id="rPlace"></select>
-  <div id="rOtherWrap" hidden><label for="rOther">Place name</label><input id="rOther" placeholder="e.g. Gar Woods" maxlength="60"></div>
-  <div class="two"><div><label for="rDay">Day</label><select id="rDay"></select></div><div><label for="rTime">Time</label><input id="rTime" placeholder="7:30 PM" maxlength="20" required></div></div>
-  <div class="two"><div><label for="rParty">How many</label><input id="rParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="rUnder">Under the name</label><input id="rUnder" placeholder="e.g. Taylor" maxlength="30"></div></div>
-  <div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="rCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="rCancelBy">Cancel by <span class="op">(optional)</span></label><input id="rCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div>
-  <label for="rLink">Modify / cancel link <span class="op">(optional)</span></label><input id="rLink" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the link from the confirmation" maxlength="2000">
+  <div id="rOtherWrap" hidden><label for="rOther">Place name</label><input autocomplete="off" id="rOther" placeholder="e.g. Gar Woods" maxlength="60"></div>
+  <div class="two"><div><label for="rDay">Day</label><select id="rDay"></select></div><div><label for="rTime">Time</label><input autocomplete="off" id="rTime" placeholder="7:30 PM" maxlength="20" required></div></div>
+  <div class="two"><div><label for="rParty">How many</label><input autocomplete="off" id="rParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="rUnder">Under the name</label><input autocomplete="off" id="rUnder" placeholder="e.g. Taylor" maxlength="30"></div></div>
+  <div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="rCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="rCancelBy">Cancel by <span class="op">(optional)</span></label><input autocomplete="off" id="rCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div>
+  <label for="rLink">Modify / cancel link <span class="op">(optional)</span></label><input autocomplete="off" id="rLink" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the link from the confirmation" maxlength="2000">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="rCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
 </form></div>
-<div class="modal" id="eventModal"><form class="sheet" id="eventForm">
+<div class="modal" id="eventModal"><form autocomplete="off" class="sheet" id="eventForm">
   <h2 class="h2">Add an event</h2><div class="sub">Everyone will see it on the Play tab.</div>
-  <label for="eTitle">What</label><input id="eTitle" placeholder="e.g. Grateful Shred" maxlength="60" required>
-  <div class="two"><div><label for="eDay">Day</label><select id="eDay"></select></div><div><label for="eTime">Time</label><input id="eTime" placeholder="8:00 PM" maxlength="30"></div></div>
-  <label for="ePlace">Where</label><input id="ePlace" placeholder="e.g. Crystal Bay Casino" maxlength="80">
-  <label for="eLink">Link (optional)</label><input id="eLink" type="url" inputmode="url" placeholder="Tickets or event page" maxlength="300">
-  <label for="eImg">Photo link (optional)</label><input id="eImg" type="url" inputmode="url" placeholder="Leave blank to use the event page's photo" maxlength="500">
-  <label for="eNote">Note (optional)</label><input id="eNote" placeholder="Anything people should know" maxlength="200">
+  <label for="eTitle">What</label><input autocomplete="off" id="eTitle" placeholder="e.g. Grateful Shred" maxlength="60" required>
+  <div class="two"><div><label for="eDay">Day</label><select id="eDay"></select></div><div><label for="eTime">Time</label><input autocomplete="off" id="eTime" placeholder="8:00 PM" maxlength="30"></div></div>
+  <label for="ePlace">Where</label><input autocomplete="off" id="ePlace" placeholder="e.g. Crystal Bay Casino" maxlength="80">
+  <label for="eLink">Link (optional)</label><input autocomplete="off" id="eLink" type="url" inputmode="url" placeholder="Tickets or event page" maxlength="300">
+  <label for="eImg">Photo link (optional)</label><input autocomplete="off" id="eImg" type="url" inputmode="url" placeholder="Leave blank to use the event page's photo" maxlength="500">
+  <label for="eNote">Note (optional)</label><input autocomplete="off" id="eNote" placeholder="Anything people should know" maxlength="200">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="eCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
 </form></div>
 
-<div class="modal" id="carModal"><form class="sheet" id="carForm">
+<div class="modal" id="carModal"><form autocomplete="off" class="sheet" id="carForm">
   <h2 class="h2" id="carTitle">Car</h2><div class="sub" id="carSub"></div>
-  <label for="cCompany">Rental company</label><input id="cCompany" placeholder="e.g. Hertz" maxlength="30">
+  <label for="cCompany">Rental company</label><input autocomplete="off" id="cCompany" placeholder="e.g. Hertz" maxlength="30">
   <label for="cDriver">Driver</label><select id="cDriver"></select>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="cCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
 
-<div class="modal" id="pkModal"><form class="sheet" id="pkForm">
+<div class="modal" id="pkModal"><form autocomplete="off" class="sheet" id="pkForm">
   <div class="pkhead"><div class="pkp no" id="pkIco">P</div><div><h2 class="h2" style="margin:0" id="pkTitle">Sunday Parking</h2><div class="sub" style="margin:2px 0 0" id="pkSub"></div></div></div>
   <div class="pknote" id="pkSkipped" hidden style="margin:16px 0 4px;font-size:14px;color:#cfe1e6">This car is skipping Sunday parking. It won't count toward the parking to-do.</div>
   <div id="pkFields">
@@ -801,7 +801,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <div id="pkDone" hidden style="margin-top:14px"><button type="button" class="btn" style="width:100%;background:#eef2f3;color:var(--ink)" id="pkClose">Close</button></div>
 </form></div>
 
-<div class="modal" id="dnModal"><form class="sheet dnsheet" id="dnForm">
+<div class="modal" id="dnModal"><form autocomplete="off" class="sheet dnsheet" id="dnForm">
   <div class="dnhead"><div class="slot" id="dnSlot"></div>
   <div class="dchips" id="dnDays"></div></div>
   <div class="dnbody" id="dnBody">
@@ -816,33 +816,33 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
     <div class="dbox dpick" id="dnPick" style="margin-top:6px"></div>
     <div id="dnHowWrap"><label>Getting in</label><div class="dseg" id="dnHow" style="margin-top:0"></div>
     <label id="dnTLabel">Around</label><div class="tstrip" id="dnTimes"></div>
-    <div id="dnRes"><div class="two"><div><label for="dnParty">How many</label><input id="dnParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="dnUnder">Under the name</label><input id="dnUnder" maxlength="30"></div></div><div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="dnCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="dnCancelBy">Cancel by <span class="op">(optional)</span></label><input id="dnCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div><label for="dnLink">Modify / cancel link <span class="op">(optional)</span></label><input id="dnLink" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the link from the confirmation" maxlength="2000"></div></div>
+    <div id="dnRes"><div class="two"><div><label for="dnParty">How many</label><input autocomplete="off" id="dnParty" type="number" inputmode="numeric" min="1" max="30" placeholder="11"></div><div><label for="dnUnder">Under the name</label><input autocomplete="off" id="dnUnder" maxlength="30"></div></div><div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="dnCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="dnCancelBy">Cancel by <span class="op">(optional)</span></label><input autocomplete="off" id="dnCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div><label for="dnLink">Modify / cancel link <span class="op">(optional)</span></label><input autocomplete="off" id="dnLink" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the link from the confirmation" maxlength="2000"></div></div>
   </div>
   <button type="button" class="pkrm" id="dnClear" hidden>Clear this night</button>
   </div>
   <div class="dnfoot"><div class="two"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="dnCancel">Cancel</button><button type="submit" class="btn or">Save</button></div></div>
 </form></div>
-<div class="modal" id="wifiModal"><form class="sheet" id="wifiForm">
+<div class="modal" id="wifiModal"><form autocomplete="off" class="sheet" id="wifiForm">
   <h2 class="h2">House Wi-Fi</h2><div class="sub">Everyone sees what you save here.</div>
   <label for="wNet">Network name</label><input id="wNet" placeholder="e.g. SunsetBlue-Guest" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false">
   <label for="wPw">Password</label><input id="wPw" placeholder="Leave blank if there isn't one" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="wCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
-<div class="modal" id="itemModal"><form class="sheet" id="itemForm">
+<div class="modal" id="itemModal"><form autocomplete="off" class="sheet" id="itemForm">
   <h2 class="h2" style="display:flex;align-items:center">Edit item<button type="button" class="btn idel itrash" id="itDel" aria-label="Delete item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button></h2><div class="sub">Changes show up for everyone.</div>
   <label for="iName">Item</label><input id="iName" maxlength="80" autocomplete="off" style="font-size:16px">
   <label for="iMeal">For</label><select id="iMeal"></select>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="itCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
-<div class="modal" id="ikonModal"><form class="sheet" id="ikonForm">
+<div class="modal" id="ikonModal"><form autocomplete="off" class="sheet" id="ikonForm">
   <h2 class="h2">Today’s Ikon group</h2><div class="sub">Make a group in the Ikon app, tap Share or Invite, copy the link and paste it here. Everyone sees it, and it clears at midnight.</div>
   <label for="iLink">Invite link</label><input id="iLink" type="text" inputmode="url" placeholder="https://…" maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="iCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
   <button type="button" class="wedit" id="iClear" style="display:block;margin:14px auto 0;color:#b34a14">Remove today’s link</button>
 </form></div>
-<div class="modal" id="nameModal"><form class="sheet" id="nameForm">
+<div class="modal" id="nameModal"><form autocomplete="off" class="sheet" id="nameForm">
   <h2 class="h2">Who's this?</h2><div class="sub">Your name goes next to things you add. You only need to do this once.</div>
-  <label for="whoIn">First name</label><input id="whoIn" required maxlength="30" autocapitalize="words" autocomplete="given-name" autocorrect="off" spellcheck="false">
+  <label for="whoIn">First name</label><input id="whoIn" required maxlength="30" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false">
   <button type="submit" class="btn or" style="margin-top:14px">Continue</button>
 </form></div>
 <div class="toast" id="toast"></div>
@@ -2705,6 +2705,8 @@ function mObs() { document.querySelectorAll('.modal').forEach(m => { if (NEWX) s
 if (!demo) { const c = LS.get('state', null); if (c && typeof c === 'object') S = Object.assign(S, c); }
 // While any sheet, open card or photo viewer is up, the page behind it stays put. Pinning the body (instead of only
 // overflow:hidden) is what stops iPhone Safari and the home-screen app from scrolling it under your finger.
+// iPhone offers contact AutoFill (your name, phone, address) on any field it isn't told otherwise about; none of ours want it
+document.addEventListener('focusin', e => { const t = e.target; if (t && /^(INPUT|TEXTAREA)$/.test(t.tagName) && t.getAttribute('autocomplete') !== 'off') t.setAttribute('autocomplete', 'off'); }, true);
 function bgLock() {
   let y = 0, locked = false;
   const open = () => { const xd = document.getElementById('xd'), lb = document.getElementById('lbx'); return !!(document.querySelector('.modal.on') || (xd && !xd.hidden) || (lb && !lb.hidden)); };
