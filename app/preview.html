@@ -2697,7 +2697,18 @@ function mObs() { document.querySelectorAll('.modal').forEach(m => { if (NEWX) s
   document.querySelectorAll('.modal').forEach(m => new MutationObserver(rs => rs.forEach(r => { const was = /(^|\s)on(\s|$)/.test(r.oldValue || ''), on = m.classList.contains('on'); if (on && m.classList.contains('mclose')) m.classList.remove('mclose'); else if (was && !on && !m.classList.contains('mclose')) { m.classList.add('mclose'); clearTimeout(m._ot); m._ot = setTimeout(() => m.classList.remove('mclose'), 300); } })).observe(m, { attributes: true, attributeFilter: ['class'], attributeOldValue: true })); }
 // Show the last copy this phone saw right away, then refresh from the Sheet in the background
 if (!demo) { const c = LS.get('state', null); if (c && typeof c === 'object') S = Object.assign(S, c); }
-xMount(); mObs(); route(); render(); load();
+// While any sheet, open card or photo viewer is up, the page behind it stays put. Pinning the body (instead of only
+// overflow:hidden) is what stops iPhone Safari and the home-screen app from scrolling it under your finger.
+function bgLock() {
+  let y = 0, locked = false;
+  const open = () => { const xd = document.getElementById('xd'), lb = document.getElementById('lbx'); return !!(document.querySelector('.modal.on') || (xd && !xd.hidden) || (lb && !lb.hidden)); };
+  const sync = () => { const o = open(), b = document.body.style; if (o === locked) return; locked = o;
+    if (o) { y = window.scrollY; Object.assign(b, { position: 'fixed', top: -y + 'px', left: '0', right: '0', width: '100%' }); }
+    else { Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); window.scrollTo(0, y); } };
+  const watch = el => el && new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] });
+  document.querySelectorAll('.modal').forEach(watch); watch(document.getElementById('xd')); watch(document.getElementById('lbx'));
+}
+xMount(); mObs(); bgLock(); route(); render(); load();
 // Auto-update: when the app is opened or brought back to the front, check whether a newer version is up and reload into it.
 // It waits if you're in the middle of something (a sheet open, typing, a grocery item mid-check) and goes once you're done.
 (() => {
