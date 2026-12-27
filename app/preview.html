@@ -2544,6 +2544,8 @@ function route() {
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === id));
   const prev = curView; curView = id;
   if (NEWX) navBar(prev && prev !== id);
+  // every visit to the Ski tab replays the snow totals counting up from zero
+  if (NEWX && id === 'mountain' && prev && prev !== id) ['#snowSeason', '#snowPast', '#snowNext'].forEach(q => { const el = $(q), m = el && /^(\d+)(″)$/.exec(el.textContent.trim()); if (m && +m[1] > 0) { el.textContent = '0' + m[2]; setTimeout(() => countUp(el, +m[1], m[2]), 120); } });
   const from = prev && prev !== id ? document.getElementById('v-' + prev) : null, to = document.getElementById('v-' + id);
   vDone();
   if (!NEWX || !from || !to || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
