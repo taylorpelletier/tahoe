@@ -234,7 +234,12 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 .demo{background:#3a2618;color:var(--sun)}.b-late{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1.5px #f6a877} .b-ok{background:#173a2b;color:#7fd1a5}
 .days .off{background:#16292f;border-color:#16292f}
 .evimg{background:#1b3140}
-.toast{background:#fff;color:#13232e}
+.toast{background:#2a4a5c;color:#fff;border-radius:22px;padding:9px 16px 9px 10px;box-shadow:0 8px 24px rgba(0,0,0,.35);width:max-content;max-width:calc(100vw - 48px);font-weight:500;line-height:1.35}
+.toast .tw{display:flex;align-items:center}
+.toast .ti{display:inline-flex;vertical-align:middle;width:22px;height:22px;margin:0 9px 0 0;border-radius:50%;background:#9fd6df;color:#13232e;align-items:center;justify-content:center;flex:none}
+.toast .ti svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.toast.warn .ti{background:#f08a4b;color:#fff;font:700 13px 'Work Sans',sans-serif}
+.toast span.tm{min-width:0}
 .gh[style*="#fff4ec"]{background:#4a2c1e !important;color:#f6a877 !important}.gh[style*="#fff4ec"] [style*="color:#b34a14"]{color:#ffc39c !important}
 [style*="background:#eef2f3"]{background:#22404f !important;color:#fff !important}
 [style*="color:#b34a14"]{color:var(--sun) !important}
@@ -1062,7 +1067,8 @@ let mode = tahoeDay() >= '2027-03-07' ? 'dep' : 'arr', eatTab = 'apres', pending
 const demo = !API_URL;
 if (demo) { $('#demo').hidden = false; S = LS.get('demo', S); }
 
-function toast(m) { const t = $('#toast'); t.textContent = m; clearTimeout(toast.t); clearTimeout(toast.h);
+function toast(m) { const t = $('#toast'), warn = /^(Pick |Add the |Can[’']?t|Couldn|Something|Password:)|error|wrong/i.test(m);
+  t.classList.toggle('warn', warn); t.innerHTML = `<span class="tw"><span class="ti">${warn ? '!' : '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}</span><span class="tm">${esc(m)}</span></span>`; clearTimeout(toast.t); clearTimeout(toast.h);
   if (!NEWX) { t.style.display = 'block'; toast.t = setTimeout(() => t.style.display = 'none', 2600); return; }
   t.style.display = 'block'; void t.offsetWidth; t.classList.add('show'); toast.t = setTimeout(() => { t.classList.remove('show'); toast.h = setTimeout(() => t.style.display = 'none', 400); }, 2400); }
 function who() { return LS.get('name', ''); }
