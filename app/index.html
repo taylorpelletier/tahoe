@@ -2264,13 +2264,24 @@ const xShelf = (title, sub, inner, cat) => `<section class="xsec"><div class="xs
 
 // Update the Explore list without throwing away cards that didn't change, so their photos stay decoded
 // (a full rebuild while a card is open left fresh, undecoded thumbnails that flashed grey on close)
+// a card that only differs in its heart keeps its node (and its decoded photo); just the heart is brought up to date
+const X_NOHEART = h => h.replace(/<button type="button" class="xlk[\s\S]*?<\/button>/g, '');
+function xHeartSync(o, n) {
+  if (!o || !n) return; const w0 = o.offsetWidth, keep = o.classList.contains('anim') && o._at;
+  o.className = n.className + (keep && !n.classList.contains('anim') ? ' anim' : ''); o.setAttribute('aria-label', n.getAttribute('aria-label')); o.setAttribute('aria-pressed', n.getAttribute('aria-pressed'));
+  const oc = o.querySelector(':scope > span:not(.hw)'), nc = n.querySelector(':scope > span:not(.hw)');
+  if (nc && oc) oc.textContent = nc.textContent; else if (nc) o.appendChild(nc.cloneNode(true)); else if (oc) oc.remove();
+  const w1 = o.offsetWidth; if (NEWX && o.classList.contains('ov') && Math.abs(w1 - w0) > 1) o.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 300, easing: 'cubic-bezier(.2,.85,.25,1)' });
+}
 function xPatch(root, h) {
   if (root._h === h) return; root._h = h;
-  const keyOf = n => (n.dataset.xo || 'r:' + n.dataset.xres) + '|' + n.outerHTML;
-  const old = new Map(); root.querySelectorAll('[data-xo],[data-xres]').forEach(n => old.set(keyOf(n), n));
+  const idOf = (n, seen) => { const b = (n.dataset.xo || 'r:' + n.dataset.xres) + '|' + (n.dataset.xctx || '') + '|' + n.className, c = seen[b] = (seen[b] || 0) + 1; return b + '|' + c; };
+  const old = new Map(), s1 = {}; root.querySelectorAll('[data-xo],[data-xres]').forEach(n => old.set(idOf(n, s1), n));
   const scroll = [...root.querySelectorAll('.xshelf')].map(x => x.scrollLeft);
-  const t = document.createElement('div'); t.innerHTML = h;
-  t.querySelectorAll('[data-xo],[data-xres]').forEach(n => { const k = keyOf(n), o = old.get(k); if (o) { old.delete(k); n.replaceWith(o); } });
+  const t = document.createElement('div'); t.innerHTML = h; const s2 = {};
+  t.querySelectorAll('[data-xo],[data-xres]').forEach(n => { const k = idOf(n, s2), o = old.get(k); if (!o) return;
+    if (o.outerHTML === n.outerHTML) { old.delete(k); n.replaceWith(o); return; }
+    if (X_NOHEART(o.outerHTML) === X_NOHEART(n.outerHTML)) { const ob = [...o.querySelectorAll('.xlk')], nb = [...n.querySelectorAll('.xlk')]; if (ob.length === nb.length) { ob.forEach((b, i) => xHeartSync(b, nb[i])); old.delete(k); n.replaceWith(o); } } });
   root.replaceChildren(...t.childNodes);
   root.querySelectorAll('.xshelf').forEach((x, i) => { if (scroll[i]) x.scrollLeft = scroll[i]; });
 }
@@ -2342,7 +2353,7 @@ function renderExplore() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-xlike]'); if (!b) return; e.stopPropagation(); const p = b.dataset.xlike;
   // the heart in an open card animates in place: fill rises with a small nudge (or fades out when un-liking)
-  needName(f => { if (f && likedByMe(p)) { if (X.open) xSheet(X.open, true); return render(); } if (!b.classList.contains('xgo')) { X.jl = p; X.jlt = Date.now() + 650; setTimeout(() => { if (X.jl === p && Date.now() >= X.jlt) render(); }, 700); } if (b.classList.contains('xgo')) { b.classList.toggle('on'); b.classList.remove('anim'); void b.offsetWidth; b.classList.add('anim'); clearTimeout(b._at); b._at = setTimeout(() => b.classList.remove('anim'), 600); } toggleLike(p); }); }, true);
+  needName(f => { if (f && likedByMe(p)) { if (X.open) xSheet(X.open, true); return render(); } if (!b.classList.contains('xgo') && NEWX) { const on = !b.classList.contains('on'); if (!b.querySelector('.hw')) { const sv = b.querySelector('svg'); if (sv) { const w = document.createElement('span'); w.className = 'hw'; w.innerHTML = HEART_ICO + HEART_ICO; sv.replaceWith(w); } } b.classList.toggle('on', on); if (on) b.classList.remove('some'); b.classList.remove('anim'); void b.offsetWidth; b.classList.add('anim'); clearTimeout(b._at); b._at = setTimeout(() => { b._at = 0; b.classList.remove('anim'); }, 600); } if (b.classList.contains('xgo')) { b.classList.toggle('on'); b.classList.remove('anim'); void b.offsetWidth; b.classList.add('anim'); clearTimeout(b._at); b._at = setTimeout(() => b.classList.remove('anim'), 600); } toggleLike(p); }); }, true);
 
 // ---- detail sheet ----
 function xOpen(key) { X.open = key; xSheet(key, false); xPreload(); }
