@@ -1190,9 +1190,13 @@ async function fetchPics() {
 // fresh copy, so nothing flickers back and forth while a save is in flight.
 let wSeq = 0, wApplied = 0, wEpoch = 0, wInFlight = 0;
 const pendingRedo = new Map();
+const TMP_DEL = [];
 function applyServer(state) {
   LS.set('state', state); S = state;
   pendingRedo.forEach(fn => { try { fn(); } catch (e) {} });
+  for (let k = TMP_DEL.length - 1; k >= 0; k--) { const d = TMP_DEL[k]; S.groceries = (S.groceries || []).filter(x => x.id !== d.tid);
+    const m = S.groceries.filter(x => !/^tmp/.test(x.id) && x.name === d.name && x.who === d.who && (x.store || '') === d.store).sort((a, b) => String(b.added || '').localeCompare(String(a.added || '')))[0];
+    if (m) { TMP_DEL.splice(k, 1); const id = m.id; setTimeout(() => send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }, true), 0); } }
   render();
 }
 async function load() {
@@ -1206,6 +1210,10 @@ async function load() {
 }
 // redo = true when the local change is safe to apply again (setting a value, removing by id)
 async function send(body, local, redo) {
+  // deleting an item that was just added and hasn't come back from the server yet: it only has a stand-in id the
+  // server doesn't know, so hold the delete until the real item arrives (see applyServer), instead of losing it
+  if (!demo && body.action === 'deleteItem' && /^tmp/.test(body.id || '')) { const g = (S.groceries || []).find(x => x.id === body.id);
+    if (g) TMP_DEL.push({ tid: g.id, name: g.name, who: g.who, store: g.store || '' }); local(); render(); return; }
   if (demo) { local(); LS.set('demo', S); render(); return; }
   local(); render();
   const n = ++wSeq; wInFlight++; if (redo) pendingRedo.set(n, local);
@@ -1897,7 +1905,7 @@ $('#itDel').onclick = () => { const id = editingItem; if (!id) return; $('#itemM
   const del = () => send({ action: 'deleteItem', id }, () => { S.groceries = S.groceries.filter(x => x.id !== id); }, true);
   if (!NEWX) return del();
   const g = S.groceries.find(x => x.id === id); if (!g) return del();
-  const keep = { name: g.name, who: g.who, meal: g.meal, got: g.got }, r = document.querySelector(`#v-list .row[data-gid="${CSS.escape(id)}"]`);
+  const keep = { name: g.name, who: g.who, meal: g.meal, got: g.got, store: g.store || '' }, r = document.querySelector(`#v-list .row[data-gid="${CSS.escape(id)}"]`);
   if (r) r.classList.add('fold');
   setTimeout(() => { del(); undoBar('Removed ' + keep.name, () => { const tid = 'tmp' + Date.now(); send({ action: 'addItem', name: keep.name, who: keep.who, meal: keep.meal || '', store: keep.store || '' }, () => { if (!S.groceries.some(x => x.id === tid)) S.groceries.unshift({ id: tid, store: keep.store || '', name: keep.name, who: keep.who, got: false, meal: keep.meal || '' }); }, true); }); }, r ? 320 : 0); };
 $('#itemForm').onsubmit = e => {
