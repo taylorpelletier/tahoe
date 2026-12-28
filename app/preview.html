@@ -285,7 +285,8 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 .nx #cars .car.undone{animation:unbook .42s cubic-bezier(.2,.85,.25,1)}@keyframes unbook{from{transform:scale(.6);opacity:.2}}
 .undo{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:488px;margin:0 auto;z-index:61;display:flex;align-items:center;justify-content:space-between;background:#fff;color:#13232e;border-radius:12px;padding:0 6px 0 14px;min-height:46px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(14px);transition:opacity .25s,transform .38s cubic-bezier(.2,.85,.25,1);pointer-events:none}
 .undo.show{opacity:1;transform:none;pointer-events:auto}
-.undo{background:#2a4a5c;color:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding-left:16px}.undo span{font-weight:500}.undo button{border:0;background:none;color:#9fd6df;font:600 14px 'Work Sans',sans-serif;min-height:44px;padding:0 12px}
+.undo{background:#2a4a5c;color:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding-left:16px}.undo span{font-weight:500}.rdel{display:block;margin:14px auto 2px;background:none;border:0;color:#9db4bf;font:500 14px 'Work Sans',sans-serif;padding:8px 12px;cursor:pointer}.rdel.sure{color:#f6a877;font-weight:600}
+.undo button{border:0;background:none;color:#9fd6df;font:600 14px 'Work Sans',sans-serif;min-height:44px;padding:0 12px}
 .xtrack{position:absolute;inset:0;will-change:transform;transform:translate3d(0,0,0)}.xd{-webkit-font-smoothing:antialiased}.xd.on .xdsheet.xcur{transform:translate3d(0,0,0)}.xd .xds{overscroll-behavior-y:contain;scrollbar-width:none}.xd .xds::-webkit-scrollbar{display:none}.xd .xdsheet.xgh{pointer-events:none;transition:none!important}.xd .xdsheet.xgl{transform:translate3d(calc(-100% - 12px),0,0)!important}.xd .xdsheet.xgr{transform:translate3d(calc(100% + 12px),0,0)!important}.xd:not(.on) .xgh{visibility:hidden}.xdn{position:absolute;top:18px;left:16px;z-index:2;height:24px;line-height:24px;padding:0 9px;border-radius:99px;background:rgba(19,35,46,.72);color:#cfe0e6;font:600 11.5px 'Work Sans',sans-serif;letter-spacing:.04em}.xgrab{position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.75);z-index:2}.xdx{position:absolute;top:16px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(19,35,46,.72);color:#fff;font-size:16px;cursor:pointer}.xdc{position:relative;z-index:1;margin-top:-34px;padding:0 20px}.xdk{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9fd6df;font-weight:600}.xdk b{color:var(--sun);font-weight:600}.xdc h2{font:400 38px/.95 'Bebas Neue',sans-serif;color:#fff;margin:6px 0 2px;letter-spacing:.01em}.xdsub{color:#9db4bf;font-size:14px}.xfacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.xf{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:10px;background:#1b3140;border:1px solid #27465a;font-size:12.5px;font-weight:600;color:#cfe0e6}.xf svg{width:15px;height:15px}.xf svg.chi{stroke:currentColor}.xf.t{color:#9fd6df;background:#16343a;border-color:#1f4a50}.xf.o{color:var(--sun);background:#2b2a26;border-color:rgba(240,138,75,.45)}.xdt{margin-top:14px}.xav{display:flex;flex:none}.xtrow{display:flex;align-items:flex-start;gap:12px}.xtrow h2{flex:1;min-width:0}
 .xgo{position:relative;flex:none;width:44px;height:44px;margin-top:-2px;border-radius:50%;border:0;background:none;box-shadow:inset 0 0 0 1.5px #6cb6d1;color:#9fd6df;display:flex;align-items:center;justify-content:center;padding:0;transition:background-color .3s ease}
 .xgo svg{position:absolute;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.xgo .f{fill:currentColor;stroke:none;opacity:0}.xgo.on{background:#1f4a50}.xgo.on .f{opacity:1}.xgo.on.anim .f{animation:hfill .5s cubic-bezier(.3,.7,.3,1) both}.xgo.anim:not(.on) .f{animation:hdrain .45s cubic-bezier(.2,.85,.25,1) both}@keyframes hdrain{from{opacity:1;clip-path:inset(0 0 0 0)}to{opacity:1;clip-path:inset(100% 0 0 0)}}@keyframes hfill{from{opacity:1;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}@keyframes hout{from{opacity:1}to{opacity:0}}
@@ -833,6 +834,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <div class="two rx"><div><label>Card on file</label><button type="button" class="cof" id="rCard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18M6.5 15h4"/></svg><span>No</span></button></div><div><label for="rCancelBy">Cancel by <span class="op">(optional)</span></label><input autocomplete="off" id="rCancelBy" placeholder="e.g. Fri 3/5, 7 PM" maxlength="40"></div></div>
   <label for="rLink">Modify / cancel link <span class="op">(optional)</span></label><input autocomplete="off" id="rLink" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the link from the confirmation" maxlength="2000">
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="rCancel">Cancel</button><button type="submit" class="btn or">Add</button></div>
+  <button type="button" class="rdel" id="rDel" hidden>Remove reservation</button>
 </form></div>
 <div class="modal" id="eventModal"><form autocomplete="off" class="sheet" id="eventForm">
   <h2 class="h2">Add an event</h2><div class="sub">Everyone will see it on the Play tab.</div>
@@ -1647,7 +1649,7 @@ function resFlags(r) {
 // "7:30 PM" -> minutes after midnight, for sorting (unknown times go last)
 function mins(t) { const m = String(t || '').match(/(\d{1,2})(?::(\d{2}))?\s*([ap])?/i); if (!m) return 9999; let h = +m[1] % 12; const ap = (m[3] || '').toLowerCase(); if (ap === 'p' || (!ap && h >= 1 && h <= 10)) h += 12; return h * 60 + (+m[2] || 0); }
 $('#resAdd').onclick = () => needName(() => {
-  $('#resForm').reset(); delete $('#resForm').dataset.edit; cofSet('#rCard', false); $('#resModal h2').textContent = 'Add a reservation'; $('#resForm button[type=submit]').textContent = 'Add';
+  $('#resForm').reset(); delete $('#resForm').dataset.edit; cofSet('#rCard', false); $('#rDel').hidden = true; delete $('#rDel').dataset.sure; $('#rDel').textContent = 'Remove reservation'; $('#resModal h2').textContent = 'Add a reservation'; $('#resForm button[type=submit]').textContent = 'Add';
   const groups = C.eat.areas.map(([k, l]) => `<optgroup label="${esc(l)}">${C.eat.spots.filter(p => p[1] === k).map(p => `<option>${esc(p[0])}</option>`).join('')}</optgroup>`).join('');
   const sg = (S.suggestions || []).map(x => `<option>${esc(x.name)}</option>`).join('');
   $('#rPlace').innerHTML = groups + (sg ? `<optgroup label="Suggested">${sg}</optgroup>` : '') + '<option value="__other">Somewhere else…</option>';
@@ -1666,11 +1668,18 @@ function editRes(id) {
     $('#rPlace').value = known ? r.place : '__other'; $('#rOtherWrap').hidden = known; if (!known) $('#rOther').value = r.place;
     $('#rDay').value = String(+r.day); $('#rTime').value = r.time || ''; $('#rParty').value = +r.party || ''; $('#rUnder').value = r.under || ''; $('#rLink').value = resLink(r);
     cofSet('#rCard', /^(yes|true)$/i.test(String(r.card || ''))); $('#rCancelBy').value = r.cancelBy || '';
-    $('#resForm').dataset.edit = id; $('#resModal h2').textContent = 'Edit reservation'; $('#resForm button[type=submit]').textContent = 'Save';
+    $('#resForm').dataset.edit = id; $('#rDel').hidden = false; $('#resModal h2').textContent = 'Edit reservation'; $('#resForm button[type=submit]').textContent = 'Save';
   }, 0);
 }
 $('#rPlace').onchange = () => { $('#rOtherWrap').hidden = $('#rPlace').value !== '__other'; };
 $('#rCancel').onclick = () => $('#resModal').classList.remove('on');
+// removing a booking from its edit sheet: tap twice, then it's gone for everyone, with Undo for a few seconds
+$('#rDel').onclick = () => { const b = $('#rDel'), id = $('#resForm').dataset.edit; if (!id) return;
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.classList.add('sure'); clearTimeout(b._t); b._t = setTimeout(() => { delete b.dataset.sure; b.textContent = 'Remove reservation'; b.classList.remove('sure'); }, 3500); return; }
+  const keep = Object.assign({}, (S.reservations || []).find(x => x.id === id) || {}); $('#resModal').classList.remove('on');
+  send({ action: 'deleteRes', id }, () => { S.reservations = (S.reservations || []).filter(x => x.id !== id); });
+  if (keep.place) undoBar('Removed ' + keep.place, () => { const r = Object.assign({}, keep); delete r.id; send(Object.assign({ action: 'addRes' }, r), () => { S.reservations = (S.reservations || []).concat([Object.assign({ id: 'tmp' + Date.now() }, r)]); }); });
+};
 $('#resForm').onsubmit = ev => {
   ev.preventDefault();
   const other = $('#rPlace').value === '__other';
