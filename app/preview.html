@@ -191,6 +191,16 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 @keyframes xfo{from{max-height:96px}to{max-height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;border-width:0}}@keyframes xfi{from{max-height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0}to{max-height:96px;opacity:1}}
 .nx .tstrip{position:relative}
 .nx #dnDays{position:relative}
+.pass-n .fb{display:inline-flex;gap:1px;align-items:flex-start;vertical-align:top;margin-top:-.05em}
+.pass-n .fsp{width:.24em}
+.pass-n .ft{position:relative;display:inline-block;height:.93em;perspective:120px}
+.pass-n .fsz{display:block;height:0;overflow:hidden;visibility:hidden;font-style:normal}
+.pass-n .ft>span{position:absolute;left:-1px;right:-1px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pass-n .ft .up,.pass-n .ft .fu{top:0;height:50%}.pass-n .ft .dn,.pass-n .ft .fd{bottom:0;height:50%}
+.pass-n .ft b{position:absolute;left:0;right:0;height:200%;padding-top:.18em;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:400;line-height:1}
+.pass-n .ft .up b,.pass-n .ft .fu b{top:0;background:linear-gradient(180deg,#f39a60 0%,#f08a4b 42%,rgba(222,124,64,.62) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pass-n .ft .dn b,.pass-n .ft .fd b{bottom:0;background:linear-gradient(180deg,rgba(190,100,52,.6) 50%,rgba(222,124,64,.9) 54%,#ea8547 60%,#f08a4b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pass-n .ft .fu{transform-origin:50% 100%;z-index:3;visibility:hidden}.pass-n .ft .fd{transform-origin:50% 0;z-index:3;visibility:hidden}
 .seat.ring,.seat.on.ring{position:relative;isolation:isolate;background:#22404f;color:#9fc3cf;box-shadow:inset 0 0 0 1.5px #3b6175}
 .seat .sfill{position:absolute;inset:0;border-radius:50%;background:#1f4a50;z-index:-1;opacity:0}
 .seat .sring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -2026,7 +2036,7 @@ function renderHome() {
   const when = days > 1 ? days + ' days' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Now';
   $('#hPhase').textContent = days > 7 ? 'Lake Tahoe' : days > 0 ? 'Final week' : 'Lake Tahoe';
   { const hh = `<a href="#crew" class="pass"><div class="pass-r"><div><div class="bebas pass-c">${origin}</div><div class="pass-s">JFK · ORD</div></div><div class="pass-pl">✈ <span class="pd">─ ─ ─</span> <svg class="pc" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.2" fill="currentColor" stroke="none"/><path d="M9 7.5V5.6c0-.9.7-1.6 1.6-1.6h2.8c.9 0 1.6.7 1.6 1.6v1.9"/></svg></div><div style="text-align:right"><div class="bebas pass-c">${dests[0]}</div><div class="pass-s">${dests.length > 1 ? dests.slice(1).join(' · ') : '&nbsp;'}</div></div></div>
-    <div class="pass-g"><div><div class="pass-l">Dates</div><b>Mar 6–13</b></div><div><div class="pass-l">Gate</div><b>Sunset Blue</b></div><div style="text-align:right"><div class="pass-l">${days > 0 ? 'Boarding in' : 'Boarding'}</div><div class="bebas pass-n">${when}</div></div></div>
+    <div class="pass-g"><div><div class="pass-l">Dates</div><b>Mar 6–13</b></div><div><div class="pass-l">Gate</div><b>Sunset Blue</b></div><div style="text-align:right"><div class="pass-l">${days > 0 ? 'Boarding in' : 'Boarding'}</div><div class="bebas pass-n">${NEWX ? flipHTML(when) : when}</div></div></div>
     <div class="pass-stub"><div class="seats">${seats}</div><div class="pass-s" style="white-space:nowrap">${inN}/${C.crew.length} checked in</div></div></a>`; const hel = $('#homeHero'); if (hel._h !== hh) { hel._h = hh; hel.innerHTML = hh; } }
   const missing = C.crew.filter(n => !has(n));
   const carsBooked = C.cars.filter(c => { const i = carInfo(c); return i.company && i.driver; }).length;
@@ -2060,7 +2070,7 @@ function bpAnim(slid) {
   // plane, route and bag are wiped in on the same clock: a bright sheen at the front and an afterglow that hugs each
   // shape's own outline, follows the tip and fades.
   const pass = $('#homeHero .pass'); if (!NEWX || !pass || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const n = pass.querySelector('.pass-n'), m = n && /^(\d+)(.*)$/.exec(n.textContent.trim()); if (m && +m[1] > 1) { n.textContent = '0' + m[2]; countUp(n, +m[1], m[2], 1300); }
+  bpFlip(pass, slid ? 300 : 0);
   const C = 2 * Math.PI * 9.75, ease = 'cubic-bezier(.45,.05,.35,1)', RD = 600, STEP = 80, T = 'scale(-1,1) translate(-21,0) rotate(-90 10.5 10.5)';
   const seats = [...pass.querySelectorAll('.seat')], base = slid ? 500 : 200, W0 = base, WD = Math.max(0, seats.length - 1) * STEP + RD;
   bpRoute(pass, W0, WD);
@@ -2079,6 +2089,30 @@ function bpAnim(slid) {
     last.onfinish = () => { s.classList.remove('ring'); s.querySelectorAll('.sfx').forEach(x => x.remove()); last.cancel(); };
   });
 }
+// Split-flap countdown (preview). Each character is drawn in two halves with a soft shaded seam where the flaps meet.
+// On arrival the digits click up from 0 to their value and each letter shuffles through a few others before landing.
+function flipHTML(txt) {
+  return `<span class="fb" role="text" aria-label="${esc(txt)}"><span aria-hidden="true" style="display:contents">${[...String(txt).toUpperCase()].map(c => c === ' ' ? '<span class="fsp"></span>' : `<span class="ft"><i class="fsz">${esc(c)}</i><span class="up"><b>${esc(c)}</b></span><span class="dn"><b>${esc(c)}</b></span><span class="fu"><b></b></span><span class="fd"><b></b></span></span>`).join('')}</span></span>`;
+}
+function bpFlip(pass, lag) {
+  const tiles = [...pass.querySelectorAll('.pass-n .ft')]; if (!tiles.length) return; T_d = 0;
+  let rs = 7; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647, AL = 'ABCDEFGHJKLNOPRSTUVXYZ';
+  let li = 0; const T = tiles.map(el => { const c = el.querySelector('.fsz').textContent;
+    if (/\d/.test(c)) { const a = []; for (let k = 0; k <= +c; k++) a.push(String(k)); const di = T_d++; return { el, seq: a, t0: lag + 150 + di * 60, step: Math.min(130, 1100 / Math.max(1, +c)) }; }
+    const a = []; for (let k = 0, n = 4 + Math.floor(rnd() * 3); k < n; k++) a.push(AL[Math.floor(rnd() * AL.length)]); a.push(c); return { el, seq: a, t0: lag + 200 + (li++) * 90, step: 110 }; });
+  const t0 = performance.now(), me = pass._flip = t0;
+  const frame = now => { if (pass._flip !== me) return; const t = now - t0; let busy = false;
+    T.forEach(o => { const [up, dn, fu, fd] = [...o.el.children].slice(1), k = (t - o.t0) / o.step, i = Math.floor(k), p = k - i;
+      const set = (el, ch) => { const b = el.firstChild; if (b.textContent !== ch) b.textContent = ch; };
+      if (k < 0 || i >= o.seq.length - 1) { const ch = o.seq[k < 0 ? 0 : o.seq.length - 1]; set(up, ch); set(dn, ch); fu.style.visibility = fd.style.visibility = 'hidden'; if (k < 0) busy = true; return; }
+      busy = true; const a = o.seq[i], b = o.seq[i + 1]; set(up, b); set(dn, a); set(fu, a); set(fd, b); fu.style.visibility = fd.style.visibility = 'visible';
+      if (p < .5) { fu.style.transform = `rotateX(${-p * 180}deg)`; fu.style.filter = `brightness(${1 - p * .8})`; fd.style.transform = 'rotateX(90deg)'; }
+      else { fu.style.transform = 'rotateX(-90deg)'; fd.style.transform = `rotateX(${(1 - (p - .5) * 2) * 90}deg)`; fd.style.filter = `brightness(${.6 + (p - .5) * .8})`; } });
+    if (busy) requestAnimationFrame(frame); };
+  T.forEach(o => { const [up, dn] = [...o.el.children].slice(1); up.firstChild.textContent = dn.firstChild.textContent = o.seq[0]; });
+  requestAnimationFrame(frame);
+}
+let T_d = 0;
 function bpRoute(pass, W0, WD) {
   const pl = pass.querySelector('.pass-pl'), row = pl && pl.parentNode; if (!pl) return;
   row.querySelectorAll('.bpw').forEach(x => x.remove()); pl.getAnimations().forEach(a => a.cancel());
