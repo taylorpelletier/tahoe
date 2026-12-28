@@ -134,7 +134,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
 .got .nm{text-decoration:line-through;color:#7a8b91}
 .x{border:0;background:transparent;color:#9db4bc;font-size:20px;min-width:36px;min-height:36px;cursor:pointer}
 .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}.bar div{height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--navy);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav{position:fixed;left:0;right:0;bottom:0;transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;background:var(--navy);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
 nav .in{display:flex;justify-content:space-around;width:100%;max-width:520px}
 nav a{flex:1;color:#cfe1e6;font-size:11px;text-align:center;padding:10px 2px 12px;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav a svg{width:22px;height:22px}
@@ -2891,6 +2891,9 @@ function bgLock() {
     else { Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); window.scrollTo(0, y); } };
   const watch = el => el && new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] });
   document.querySelectorAll('.modal').forEach(watch); watch(document.getElementById('xd')); watch(document.getElementById('lbx'));
+  // never leave the page pinned (or overflow-locked) once nothing is open: checked on tab changes, returning to the app and touches
+  const heal = () => { sync(); if (!open()) { const b = document.body.style; if (b.position === 'fixed' && !locked) Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); if (b.overflow === 'hidden') b.overflow = ''; } };
+  addEventListener('hashchange', heal); document.addEventListener('visibilitychange', heal); document.addEventListener('touchstart', heal, { passive: true });
 }
 xMount(); mObs(); bgLock(); route(); render(); load();
 // Auto-update: when the app is opened or brought back to the front, check whether a newer version is up and reload into it.
