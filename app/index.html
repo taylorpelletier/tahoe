@@ -2058,9 +2058,12 @@ function bpAnim(slid) {
   const pass = $('#homeHero .pass'); if (!NEWX || !pass || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const n = pass.querySelector('.pass-n'), m = n && /^(\d+)(.*)$/.exec(n.textContent.trim()); if (m && +m[1] > 1) { n.textContent = '0' + m[2]; countUp(n, +m[1], m[2], 1500); }
   const C = 2 * Math.PI * 9.75, ease = 'cubic-bezier(.45,.05,.35,1)', RD = 900, T = 'scale(-1,1) translate(-21,0) rotate(-90 10.5 10.5)';
-  pass.querySelectorAll('.seat.on').forEach((s, i) => {
+  // the plane, route and bag light up together: dim, then a slow glow a little past full, then settle, lasting as long as the seats take
+  const on = pass.querySelectorAll('.seat.on'), base = slid ? 560 : 260, end = base + Math.max(0, on.length - 1) * 110 + RD + 600, pl = pass.querySelector('.pass-pl');
+  if (pl) pl.animate([{ opacity: .3, filter: 'saturate(.3) brightness(.8) drop-shadow(0 0 0 rgba(0,0,0,0))' }, { opacity: 1, filter: 'saturate(1.15) brightness(1.45) drop-shadow(0 0 6px rgba(240,170,120,.55))', offset: .55 }, { opacity: 1, filter: 'saturate(1) brightness(1) drop-shadow(0 0 0 rgba(0,0,0,0))' }], { delay: Math.max(0, base - 100), duration: Math.max(1300, end - base + 100), easing: 'cubic-bezier(.4,0,.3,1)', fill: 'backwards' });
+  on.forEach((s, i) => {
     s.querySelectorAll('.sfx').forEach(x => x.remove()); s.classList.add('ring');
-    const d0 = (slid ? 560 : 260) + i * 110, fill = document.createElement('i'); fill.className = 'sfx sfill';
+    const d0 = base + i * 110, fill = document.createElement('i'); fill.className = 'sfx sfill';
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 21 21'); svg.setAttribute('class', 'sfx sring');
     svg.innerHTML = `<circle cx="10.5" cy="10.5" r="9.75" fill="none" stroke="#6cb6d1" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="${T}"/><circle cx="10.5" cy="10.5" r="9.75" fill="none" stroke="#e3f5f8" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6 ${C}" stroke-dashoffset="6" transform="${T}" style="opacity:0;filter:drop-shadow(0 0 1.5px rgba(159,214,223,.8))"/>`;
     s.append(fill, svg); const [ring, tip] = svg.querySelectorAll('circle'), o = (d, x) => Object.assign({ fill: 'both', delay: d }, x);
