@@ -2055,15 +2055,18 @@ function renderHome() {
 // Boarding pass (preview), every time you land on Home: the countdown counts up, and each checked-in seat lights its
 // ring from the top, counterclockwise, with a brighter tip on the line; then the middle fades in and the letter glows.
 function bpAnim(slid) {
+  // Every visit to Home: the countdown counts up; a reveal travels left to right at a steady pace along the seat row
+  // (about 2 s however many are checked in). Each checked-in seat draws its ring as the reveal reaches its spot, and the
+  // plane, route and bag are wiped in on the same clock: a bright sheen at the front and an afterglow that hugs each
+  // shape's own outline, follows the tip and fades.
   const pass = $('#homeHero .pass'); if (!NEWX || !pass || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const n = pass.querySelector('.pass-n'), m = n && /^(\d+)(.*)$/.exec(n.textContent.trim()); if (m && +m[1] > 1) { n.textContent = '0' + m[2]; countUp(n, +m[1], m[2], 1500); }
-  const C = 2 * Math.PI * 9.75, ease = 'cubic-bezier(.45,.05,.35,1)', RD = 900, T = 'scale(-1,1) translate(-21,0) rotate(-90 10.5 10.5)';
-  // the plane, route and bag light up together: dim, then a slow glow a little past full, then settle, lasting as long as the seats take
-  const on = pass.querySelectorAll('.seat.on'), base = slid ? 560 : 260, end = base + Math.max(0, on.length - 1) * 110 + RD + 600, pl = pass.querySelector('.pass-pl');
-  if (pl) pl.animate([{ opacity: .3, filter: 'saturate(.3) brightness(.8) drop-shadow(0 0 0 rgba(0,0,0,0))' }, { opacity: 1, filter: 'saturate(1.15) brightness(1.45) drop-shadow(0 0 6px rgba(240,170,120,.55))', offset: .55 }, { opacity: 1, filter: 'saturate(1) brightness(1) drop-shadow(0 0 0 rgba(0,0,0,0))' }], { delay: Math.max(0, base - 100), duration: Math.max(1300, end - base + 100), easing: 'cubic-bezier(.4,0,.3,1)', fill: 'backwards' });
-  on.forEach((s, i) => {
+  const n = pass.querySelector('.pass-n'), m = n && /^(\d+)(.*)$/.exec(n.textContent.trim()); if (m && +m[1] > 1) { n.textContent = '0' + m[2]; countUp(n, +m[1], m[2], 1300); }
+  const C = 2 * Math.PI * 9.75, ease = 'cubic-bezier(.45,.05,.35,1)', RD = 600, STEP = 80, T = 'scale(-1,1) translate(-21,0) rotate(-90 10.5 10.5)';
+  const seats = [...pass.querySelectorAll('.seat')], base = slid ? 500 : 200, W0 = base, WD = Math.max(0, seats.length - 1) * STEP + RD;
+  bpRoute(pass, W0, WD);
+  seats.forEach((s, i) => { if (!s.classList.contains('on')) return;
     s.querySelectorAll('.sfx').forEach(x => x.remove()); s.classList.add('ring');
-    const d0 = base + i * 110, fill = document.createElement('i'); fill.className = 'sfx sfill';
+    const d0 = base + i * STEP, fill = document.createElement('i'); fill.className = 'sfx sfill';
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 21 21'); svg.setAttribute('class', 'sfx sring');
     svg.innerHTML = `<circle cx="10.5" cy="10.5" r="9.75" fill="none" stroke="#6cb6d1" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="${T}"/><circle cx="10.5" cy="10.5" r="9.75" fill="none" stroke="#e3f5f8" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6 ${C}" stroke-dashoffset="6" transform="${T}" style="opacity:0;filter:drop-shadow(0 0 1.5px rgba(159,214,223,.8))"/>`;
     s.append(fill, svg); const [ring, tip] = svg.querySelectorAll('circle'), o = (d, x) => Object.assign({ fill: 'both', delay: d }, x);
@@ -2071,10 +2074,36 @@ function bpAnim(slid) {
     ring.animate([{ filter: 'drop-shadow(0 0 0px #6cb6d1)' }, { filter: 'drop-shadow(0 0 3px #9fd6df)', offset: .85 }, { filter: 'drop-shadow(0 0 0px #6cb6d1)' }], o(d0, { duration: RD + 400 }));
     tip.animate([{ strokeDashoffset: 6 }, { strokeDashoffset: 6 - C }], o(d0, { duration: RD, easing: ease }));
     tip.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .85 }, { opacity: 0 }], o(d0, { duration: RD }));
-    fill.animate([{ opacity: 0 }, { opacity: 1 }], o(d0 + RD * .55, { duration: 600, easing: 'ease-out' }));
-    const last = s.animate([{ color: '#9fc3cf', textShadow: '0 0 0 transparent' }, { color: '#fff', textShadow: '0 0 6px rgba(159,214,223,.9)', offset: .5 }, { color: '#9fd6df', textShadow: '0 0 0 transparent' }], o(d0 + RD - 100, { duration: 700 }));
+    fill.animate([{ opacity: 0 }, { opacity: 1 }], o(d0 + RD * .55, { duration: 500, easing: 'ease-out' }));
+    const last = s.animate([{ color: '#9fc3cf', textShadow: '0 0 0 transparent' }, { color: '#fff', textShadow: '0 0 6px rgba(159,214,223,.9)', offset: .5 }, { color: '#9fd6df', textShadow: '0 0 0 transparent' }], o(d0 + RD - 100, { duration: 500 }));
     last.onfinish = () => { s.classList.remove('ring'); s.querySelectorAll('.sfx').forEach(x => x.remove()); last.cancel(); };
   });
+}
+function bpRoute(pass, W0, WD) {
+  const pl = pass.querySelector('.pass-pl'), row = pl && pl.parentNode; if (!pl) return;
+  row.querySelectorAll('.bpw').forEach(x => x.remove()); pl.getAnimations().forEach(a => a.cancel());
+  const pd = pl.querySelector('.pd'), pc = pl.querySelector('.pc'); if (!pd || !pc) return;
+  row.style.position = 'relative';
+  const rr = row.getBoundingClientRect(), pr = pl.getBoundingClientRect(), W = pr.width;
+  // where the plane starts: the first bit of drawn content (the ✈ is plain text, so measure it with a range)
+  const rg = document.createRange(), tn = [...pl.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()); let left = pd.getBoundingClientRect().left;
+  if (tn) { rg.selectNodeContents(tn); const b = rg.getBoundingClientRect(); if (b.width) left = b.left; }
+  const xa = left - pr.left - 6, xb = pc.getBoundingClientRect().right - pr.left + 6, span = Math.max(1, xb - xa), L = span * .32;
+  const pct = px => (px / (3 * W) * 100).toFixed(2) + '%', off = x => (x - 1.47 * W) + 'px 0';
+  const layer = (z, wrapF, innerF, stops) => { const w = document.createElement('div'); w.className = 'bpw'; w.setAttribute('aria-hidden', 'true');
+    w.style.cssText = `position:absolute;left:${pr.left - rr.left}px;top:${pr.top - rr.top}px;width:${W}px;height:${pr.height}px;pointer-events:none;z-index:${z};filter:${wrapF}`;
+    const c = pl.cloneNode(true); c.style.cssText = `margin:0;width:${W}px;height:${pr.height}px;filter:${innerF};-webkit-mask-image:linear-gradient(90deg,${stops});mask-image:linear-gradient(90deg,${stops});-webkit-mask-size:${3 * W}px 100%;mask-size:${3 * W}px 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:${off(xa)};mask-position:${off(xa)}`;
+    w.appendChild(c); row.appendChild(w); return c; };
+  const go = (c, to, dur) => c.animate([{ webkitMaskPosition: off(xa), maskPosition: off(xa) }, { webkitMaskPosition: off(to), maskPosition: off(to) }], { delay: W0, duration: dur, easing: 'linear', fill: 'both' });
+  const lit = layer(2, 'none', 'none', '#000 0%,#000 47%,transparent 51%,transparent 100%');
+  const glow = layer(3, 'drop-shadow(0 0 2.5px rgba(255,205,160,.85)) drop-shadow(0 0 6px rgba(240,150,90,.45))', 'saturate(1.2) brightness(1.3)', `transparent 0%,transparent calc(48% - ${pct(L)}),rgba(0,0,0,.35) calc(48% - ${pct(L * .55)}),#000 47.4%,rgba(0,0,0,.5) 48.6%,transparent 50.4%,transparent 100%`);
+  const tip = layer(4, 'drop-shadow(0 0 2px rgba(255,236,214,.95))', 'brightness(1.7) saturate(1.1)', 'transparent 0%,transparent 45.6%,rgba(0,0,0,.45) 46.9%,#000 48%,rgba(0,0,0,.45) 49.1%,transparent 50.4%,transparent 100%');
+  go(lit, xb, WD); const gd = WD * (xb + L - xa) / span, ga = go(glow, xb + L, gd); go(tip, xb, WD);
+  tip.parentNode.animate([{ opacity: 0 }, { opacity: 1, offset: .05 }, { opacity: 1, offset: .92 }, { opacity: 0 }], { delay: W0, duration: WD, fill: 'both' });
+  // the real row waits dim underneath until the wipe has passed, then takes over and the copies go away
+  const dim = pl.animate([{ opacity: .3, filter: 'saturate(.3) brightness(.8)' }, { opacity: .3, filter: 'saturate(.3) brightness(.8)' }], { duration: W0 + WD, fill: 'none' });
+  ga.onfinish = () => row.querySelectorAll('.bpw').forEach(x => x.remove());
+  dim.onfinish = () => { lit.parentNode.style.opacity = '1'; };
 }
 
 /* ---- trip mode: home switches by Tahoe date. Preview any day with ?asof=2027-03-08 ---- */
