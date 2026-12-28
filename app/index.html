@@ -246,11 +246,9 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 .wxc .chips span{font-size:11.5px;color:#cfe1e6;background:rgba(19,35,46,.45);border-radius:99px;padding:4px 9px}
 .wxc .r{display:grid;grid-template-columns:62px 26px 1fr auto;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid #27465a;font-size:13.5px}
 .wxc .r .w{color:#9db4bf;font-weight:600}.wxc .r .n{color:#cfe1e6}.wxc .r .tt{color:#fff;font-weight:600}.wxc .r .tt i{font-style:normal;color:#6f8c99;font-weight:500}.wxc .r .n b{color:#9fd6df;font-weight:600}
-.snowrow.fresh{position:relative;padding-top:20px!important}
+.snowrow.fresh{position:relative;padding-top:24px!important}
 .snowrow.fresh .card.stat{position:relative;overflow:visible}
-.scap{position:absolute;left:-6px;right:-6px;width:calc(100% + 12px);top:-17px;height:25px;pointer-events:none;z-index:2;transform-origin:50% 80%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.snowrow[data-lvl="2"] .scap{top:-21px;height:29.5px}
-.snowrow[data-lvl="3"] .scap{top:-25px;height:34px}
+.scap{position:absolute;pointer-events:none;z-index:2;overflow:visible;transform-origin:50% 90%}
 .snowrow.grow .scap{animation:scapgrow 2.4s cubic-bezier(.3,.7,.3,1) both}
 .snowrow.grow .card.stat:nth-child(2) .scap{animation-delay:.15s}
 .snowrow.grow .card.stat:nth-child(3) .scap{animation-delay:.3s}
@@ -1942,32 +1940,17 @@ async function loadSnow() {
 loadSnow();
 // Fresh snow (preview): when it has snowed 1″+ in the past 48 hrs, the snow tiles wear a cap of snow that builds up as
 // you arrive on the Ski tab, and flakes drift down over them. More snow = thicker caps and more flakes. ?snowfx=8 fakes 8″.
-const SFX = { lvl: 0, raf: 0, fl: [], cv: null, last: 0 };
+const SFX = { capW: 0, lvl: 0, raf: 0, fl: [], cv: null, last: 0 };
 function snowFx(inches) {
   if (!NEWX) return; const f = /[?&]snowfx=(\d+)/.exec(location.search); if (f) inches = +f[1];
   const lvl = inches >= 12 ? 3 : inches >= 4 ? 2 : inches >= 1 ? 1 : 0, row = $('.snowrow'); if (!row) return;
   if (lvl === SFX.lvl) return; SFX.lvl = lvl;
   row.querySelectorAll('.scap').forEach(x => x.remove()); if (SFX.cv) { SFX.cv.remove(); SFX.cv = null; } cancelAnimationFrame(SFX.raf); SFX.raf = 0;
   row.classList.toggle('fresh', !!lvl); row.dataset.lvl = lvl || ''; if (!lvl) return;
-  // a soft drift per tile: smooth uneven top, rounded lips that hang just past the edges, shaded underside
-  row.querySelectorAll('.card.stat').forEach((c, i) => {
-    const rnd = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(1234 + i * 977 + lvl * 31);
-    const H = [0, 12, 17, 22][lvl], top = [], n = 10, ph = [rnd() * 6.3, rnd() * 6.3, 0.35 + rnd() * 0.3];
-    // the top: a broad main mound somewhere along the tile with smaller rolls on it, easing down toward the ends
-    for (let k = 1; k < n; k++) { const u = k / n, x = 1 + u * 98, env = 0.35 + 0.65 * Math.pow(Math.sin(Math.PI * u), 0.6);
-      const mound = Math.exp(-Math.pow((u - ph[2]) / 0.26, 2)), roll = 0.5 + 0.5 * Math.sin(u * 9 + ph[0]) * Math.sin(u * 4.3 + ph[1]);
-      top.push([x, 23.4 - env * H * (0.42 + 0.45 * mound + 0.22 * roll)]); }
-    // the underside: a soft, gently uneven edge resting a few pixels down over the tile's top
-    const bot = []; for (let k = 1; k < 8; k++) { const u = k / 8; bot.push([99 - u * 98, 29.4 + Math.sin(u * 9 + ph[1]) * 0.7 + Math.sin(u * 4.1 + ph[0]) * 0.6]); }
-    // one closed, smooth outline all the way round (rounded ends, no corners), like a pillow resting on the tile
-    const yl = top[0][1], yr = top[top.length - 1][1];
-    const P = [...top, [102.6, yr + 2.2], [104.4, 26.8], [101.8, 30.3], ...bot, [-1.8, 30.3], [-4.4, 26.8], [-2.6, yl + 2.2]];
-    const L = P.length, f = v => v.toFixed(1); let d = `M${f(P[0][0])},${f(P[0][1])} `;
-    for (let k = 0; k < L; k++) { const p0 = P[(k - 1 + L) % L], p1 = P[k], p2 = P[(k + 1) % L], p3 = P[(k + 2) % L];
-      d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])} `; }
-    d += 'Z';
-    const id = 'sg' + i;
-    c.insertAdjacentHTML('afterbegin', `<svg class="scap" viewBox="-5 0 110 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f9fb"/><stop offset=".82" stop-color="#dbe8ee"/><stop offset="1" stop-color="#bcd1db"/></linearGradient></defs><path d="${d}" fill="url(#${id})"/></svg>`); });
+  // Snow caps traced from Taylor's reference: light (1–3″), medium (4–11″), heavy (12″+). Each outline is in units of the
+  // tile's width with 0,0 at the tile's top-left, so it scales with the tile. Shading: bright top, cool underside that
+  // darkens toward the lower edge and the rolled-over ends, a soft shadow on the tile.
+  SFX.capW = 0; snowCaps();
   snowCapReplay();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = SFX.cv = document.createElement('canvas'); cv.className = 'sflakes'; row.appendChild(cv);
@@ -1985,7 +1968,34 @@ function snowFx(inches) {
   SFX.raf = requestAnimationFrame(tick);
 }
 // arriving on the Ski tab lets the caps settle in again
-function snowCapReplay() { const row = $('.snowrow'); if (!row || !row.classList.contains('fresh')) return; row.classList.remove('grow'); void row.offsetWidth; row.classList.add('grow'); }
+const SNOW = [[[-0.007,0.034],[-0.0,0.005],[0.007,0.0],[0.036,-0.033],[0.079,-0.053],[0.122,-0.061],[0.165,-0.064],[0.208,-0.062],[0.25,-0.059],[0.293,-0.055],[0.336,-0.053],[0.379,-0.051],[0.422,-0.05],[0.465,-0.048],[0.508,-0.049],[0.551,-0.051],[0.594,-0.054],[0.637,-0.057],[0.68,-0.062],[0.723,-0.066],[0.766,-0.069],[0.809,-0.07],[0.852,-0.069],[0.894,-0.065],[0.937,-0.057],[0.98,-0.031],[0.987,-0.023],[0.995,-0.018],[1.002,0.0],[0.995,0.032],[0.987,0.028],[0.923,-0.01],[0.852,-0.019],[0.78,-0.018],[0.708,-0.018],[0.637,-0.016],[0.565,-0.014],[0.494,-0.014],[0.422,-0.013],[0.351,-0.015],[0.279,-0.016],[0.208,-0.016],[0.136,-0.014],[0.064,-0.004],[0.007,0.035],[-0.0,0.039]],[[-0.014,0.004],[-0.007,-0.023],[0.0,-0.029],[0.029,-0.064],[0.072,-0.09],[0.114,-0.106],[0.157,-0.116],[0.2,-0.121],[0.243,-0.122],[0.286,-0.121],[0.329,-0.117],[0.372,-0.115],[0.415,-0.114],[0.458,-0.117],[0.501,-0.123],[0.544,-0.131],[0.587,-0.139],[0.63,-0.144],[0.673,-0.147],[0.716,-0.147],[0.758,-0.146],[0.801,-0.141],[0.844,-0.132],[0.887,-0.118],[0.93,-0.096],[0.973,-0.054],[0.987,-0.026],[0.995,-0.018],[1.002,0.018],[0.995,0.05],[0.987,0.047],[0.916,0.005],[0.844,-0.008],[0.773,-0.012],[0.701,-0.01],[0.63,-0.006],[0.558,-0.001],[0.487,0.002],[0.415,0.001],[0.344,-0.003],[0.272,-0.002],[0.2,0.0],[0.129,0.0],[0.057,0.011],[0.0,0.048],[-0.007,0.052]],[[-0.029,-0.03],[-0.022,-0.064],[-0.014,-0.072],[0.014,-0.118],[0.057,-0.152],[0.1,-0.171],[0.143,-0.182],[0.186,-0.189],[0.229,-0.191],[0.272,-0.193],[0.315,-0.197],[0.358,-0.206],[0.401,-0.215],[0.444,-0.225],[0.487,-0.234],[0.53,-0.241],[0.572,-0.246],[0.615,-0.248],[0.658,-0.248],[0.701,-0.245],[0.744,-0.239],[0.787,-0.229],[0.83,-0.217],[0.873,-0.199],[0.916,-0.174],[0.959,-0.133],[0.995,-0.062],[1.002,-0.052],[1.009,-0.002],[1.002,0.049],[0.995,0.049],[0.973,0.045],[0.902,0.011],[0.83,-0.001],[0.758,-0.003],[0.687,0.001],[0.615,0.005],[0.544,0.009],[0.472,0.007],[0.401,0.005],[0.329,0.006],[0.258,0.011],[0.186,0.013],[0.114,0.013],[0.043,0.029],[-0.014,0.053],[-0.022,0.054]]];
+function snowCaps() {
+  const row = $('.snowrow'), lvl = SFX.lvl; if (!row || !lvl) return; const cs = row.querySelectorAll('.card.stat'); if (!cs.length || !cs[0].offsetWidth) return;
+  if (SFX.capW === cs[0].offsetWidth && row.querySelector('.scap')) return; SFX.capW = cs[0].offsetWidth; row.querySelectorAll('.scap').forEach(x => x.remove());
+  cs.forEach((c, i) => {
+    const W = c.offsetWidth; let P = SNOW[lvl - 1].map(([x, y]) => [x, y]); if (i % 2) P = P.map(([x, y]) => [1 - x, y]);
+    const amp = [1, .93, 1.06][i % 3]; P = P.map(([x, y]) => [x * W, (y < 0 ? y * amp : y) * W]);
+    const xs = P.map(p => p[0]), ys = P.map(p => p[1]), pad = 6, x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad + 3;
+    const L = P.length, f = v => (+v).toFixed(2); let d = `M${f(P[0][0])},${f(P[0][1])} `;
+    for (let k = 0; k < L; k++) { const p0 = P[(k - 1 + L) % L], p1 = P[k], p2 = P[(k + 1) % L], p3 = P[(k + 2) % L];
+      d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])} `; }
+    d += 'Z';
+    // thickness at the middle sets how deep the cool shading reaches up from the underside
+    const mid = P.filter(p => Math.abs(p[0] - W / 2) < W * .1), th = mid.length ? Math.max(...mid.map(p => p[1])) - Math.min(...mid.map(p => p[1])) : W * .05;
+    const k = th * .42, bl = Math.max(.9, th * .17), id = 'sn' + i;
+    c.insertAdjacentHTML('afterbegin', `<svg class="scap" width="${f(w)}" height="${f(h)}" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" style="left:${f(x0)}px;top:${f(y0)}px" aria-hidden="true"><defs>
+      <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fd"/><stop offset=".5" stop-color="#ecf2f9"/><stop offset="1" stop-color="#dbe5ef"/></linearGradient>
+      <filter id="${id}f" x="-10%" y="-60%" width="120%" height="240%" color-interpolation-filters="sRGB">
+        <feOffset in="SourceAlpha" dy="${f(-k)}" result="up"/><feGaussianBlur in="up" stdDeviation="${f(bl)}" result="upb"/>
+        <feComposite in="SourceAlpha" in2="upb" operator="out" result="rim"/>
+        <feFlood flood-color="#4f6a85" flood-opacity=".95"/><feComposite in2="rim" operator="in" result="shade"/>
+        <feDropShadow in="SourceAlpha" dx="0" dy="${f(Math.max(1, th * .08))}" stdDeviation="${f(Math.max(.8, th * .1))}" flood-color="#000" flood-opacity=".3" result="ds"/>
+        <feMerge><feMergeNode in="ds"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge></filter></defs>
+      <path d="${d}" fill="url(#${id}g)" filter="url(#${id}f)"/></svg>`);
+  });
+}
+addEventListener('resize', () => snowCaps());
+function snowCapReplay() { snowCaps(); const row = $('.snowrow'); if (!row || !row.classList.contains('fresh')) return; row.classList.remove('grow'); void row.offsetWidth; row.classList.add('grow'); }
 // Mountain weather (preview). Hidden until 10 days before the trip (forecasts aren't worth much further out). From then
 // until the trip starts: the trip-week chart. During the trip: today's conditions plus the next few days.
 // ?asof=YYYY-MM-DD pretends it's that day, with today's real forecast standing in for it.
@@ -2961,6 +2971,7 @@ function route() {
   if (NEWX) navBar(prev && prev !== id);
   // every visit to the Ski tab replays the snow totals counting up from zero
   if (NEWX && id === 'mountain' && prev && prev !== id) snowCapReplay();
+  if (NEWX && id === 'mountain') requestAnimationFrame(snowCaps);
   if (NEWX && id === 'home' && prev !== id) setTimeout(() => bpAnim(!!prev), 0);
   if (NEWX && id === 'crew') { crewBar(); requestAnimationFrame(crewBar); }
   if (NEWX && id === 'list') requestAnimationFrame(() => { const bar = document.querySelector('#gTabs .gti'); if (bar && !bar.offsetWidth) bar.style.width = ''; gTabBar(); });
