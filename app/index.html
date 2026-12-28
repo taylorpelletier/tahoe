@@ -152,6 +152,8 @@ nav a.on{color:var(--sun);font-weight:600}
 /* ===== DARK THEME (Dec 2026) — delete this whole block to go back to the light look ===== */
 :root{--ink:#e9f1f3;--muted:#9db4bf;--line:#27465a;--bg:#13232e;--blue:#6cb6d1}
 html,body,.app{background:#13232e}
+/* no page scroll indicator on the right edge (iPhone draws its own unless told not to) */
+html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .head{background:#0b1820}
 nav{background:#0b1820;border-top:1px solid #27465a}
 .card,.sheet,.days div,.lb-jump button{background:#1b3140;border-color:#27465a}
