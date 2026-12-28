@@ -194,11 +194,11 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 .nx .tstrip{position:relative}
 .nx #dnDays{position:relative}
 .gsn b{font-weight:600;white-space:nowrap}.nx .gsn{position:relative;display:inline-block;height:20px;flex:none}.nx .gsn b{position:absolute;left:0;right:0;top:0;line-height:20px;text-align:center}
-#gTabs{display:flex;margin:-8px 0 -4px}
+#gTabs{display:flex;margin:-8px 0 -4px;position:relative}#gTabs .gti{position:absolute;left:0;bottom:0;height:2.5px;width:0;background:var(--sun);border-radius:2px;transition:transform .38s cubic-bezier(.3,.7,.2,1),width .38s cubic-bezier(.3,.7,.2,1);pointer-events:none}
 #gTabs button{flex:1;background:none;border:0;padding:0;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;font:400 14px 'Work Sans',sans-serif;color:#9db4bf;cursor:pointer}
 #gTabs button svg{width:17px;height:17px;fill:none;stroke:#7f9aa8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #gTabs button i{font-style:normal;font-size:11.5px;font-weight:500;color:#7f9aa8}
-#gTabs button.on{color:#fff;font-weight:600;box-shadow:inset 0 -2.5px var(--sun)}#gTabs button.on svg{stroke:#9fd6df}#gTabs button.on i{color:#f6a877}
+#gTabs button{transition:color .25s}#gTabs button.on{color:#fff;font-weight:600}#gTabs button.on svg{stroke:#9fd6df}#gTabs button.on i{color:#f6a877}
 /* Explore: each row starts with a hairline that runs from its label to See all */
 .nx #v-events .xsh{position:relative;align-items:center}
 /* each label sits midway between the row above and its own cards (same overall spacing as before) */
@@ -1780,6 +1780,23 @@ const SHOPS = { g: { n: 'Grocery', store: 'Safeway', go: 'https://www.google.com
 const SHOP_IC = { g: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2h11l2-8H6.3"/></svg>',
   c: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>',
   b: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 2.5h3"/><path d="M11 2.5v4.2c0 .8-.4 1.5-1 2.1-.9.8-1.5 1.9-1.5 3.1V20a1.5 1.5 0 0 0 1.5 1.5h4a1.5 1.5 0 0 0 1.5-1.5v-8.1c0-1.2-.6-2.3-1.5-3.1-.6-.6-1-1.3-1-2.1V2.5"/><path d="M8.5 13.5h7"/></svg>' };
+// the orange underline glides to the tab you pick
+function gTabBar() { const T = $('#gTabs'), a = T && T.querySelector('button.on'), bar = T && T.querySelector('.gti'); if (!a || !bar || !a.offsetWidth) return;
+  const first = !bar.style.width; if (first) bar.style.transition = 'none';
+  bar.style.width = a.offsetWidth + 'px'; bar.style.transform = `translateX(${a.offsetLeft}px)`;
+  if (first) { void bar.offsetWidth; bar.style.transition = ''; } }
+// switching lists: the cards ease to their new height while the new items fade in, like a card opening or closing
+function gSwitch(k) {
+  const cards = [$('#gOpen').closest('.card'), $('#gDoneCard')], before = cards.map(c => c.hidden ? 0 : c.offsetHeight), wasHidden = cards.map(c => c.hidden);
+  shopTab = k; LS.set('shopTab', k); renderList();
+  if (!NEWX || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cards.forEach((c, i) => { const hideAfter = c.hidden && !wasHidden[i]; if (hideAfter) c.hidden = false; const after = hideAfter ? 0 : c.offsetHeight;
+    c.getAnimations().forEach(a => a.cancel());
+    if (before[i] !== after) { c.style.overflow = 'hidden'; const an = c.animate([{ height: before[i] + 'px', opacity: before[i] ? 1 : 0 }, { height: after + 'px', opacity: after ? 1 : 0 }], { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+      an.onfinish = () => { c.style.overflow = ''; if (hideAfter) c.hidden = true; }; }
+    else if (hideAfter) c.hidden = true;
+    const l = c.querySelector('.list'); if (l && after) l.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 60, easing: 'ease-out', fill: 'backwards' }); });
+}
 // the directions button keeps one width (the longest store name); only the name changes, blurring from one to the next
 function gStoreName(name) {
   const box = $('#gStoreN'); if (!box) return; const cur = box.querySelector('b:not(.out)');
@@ -1789,8 +1806,9 @@ function gStoreName(name) {
   const n = document.createElement('b'); n.textContent = name; box.appendChild(n);
   if (!cur || !NEWX || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (cur) cur.remove(); return; }
   cur.classList.add('out'); const o = { duration: 460, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' };
-  cur.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(6px)' }], o).onfinish = () => cur.remove();
-  n.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], o);
+  // soft blur drawn with text-shadow rather than a blur filter: filters on this little button flickered on iPhone
+  cur.animate([{ color: 'rgba(255,255,255,1)', textShadow: '0 0 0 rgba(255,255,255,0)' }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 7px rgba(255,255,255,.55)', offset: .5 }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 9px rgba(255,255,255,0)' }], o).onfinish = () => cur.remove();
+  n.animate([{ color: 'rgba(255,255,255,0)', textShadow: '0 0 9px rgba(255,255,255,0)' }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 7px rgba(255,255,255,.55)', offset: .5 }, { color: 'rgba(255,255,255,1)', textShadow: '0 0 0 rgba(255,255,255,0)' }], o);
 }
 let shopTab = NEWX ? (LS.get('shopTab', 'g') || 'g') : 'g';
 const shopOf = g => (g.store === 'c' || g.store === 'b') ? g.store : 'g';
@@ -1800,7 +1818,10 @@ function renderList() {
   $('#gSum').innerHTML = mine.length ? `<b>${done.length}</b> of ${mine.length} bought` : 'Nothing yet';
   $('#gBar').style.width = (mine.length ? done.length / mine.length * 100 : 0) + '%';
   if (NEWX) { const T = $('#gTabs'), sh = SHOPS[shopTab], cnt = k => S.groceries.filter(g => shopOf(g) === k && !g.got).length;
-    T.hidden = false; T.innerHTML = Object.keys(SHOPS).map(k => `<button type="button" data-shop="${k}" class="${k === shopTab ? 'on' : ''}">${SHOP_IC[k]}${SHOPS[k].n} <i>${cnt(k)}</i></button>`).join('');
+    T.hidden = false;
+    if (!T.querySelector('button')) T.innerHTML = Object.keys(SHOPS).map(k => `<button type="button" data-shop="${k}">${SHOP_IC[k]}${SHOPS[k].n} <i></i></button>`).join('') + '<span class="gti" aria-hidden="true"></span>';
+    T.querySelectorAll('button').forEach(b => { const k = b.dataset.shop; b.classList.toggle('on', k === shopTab); b.setAttribute('aria-pressed', k === shopTab); const i = b.querySelector('i'), c = String(cnt(k)); if (i.textContent !== c) i.textContent = c; });
+    gTabBar();
     $('#gTitle').textContent = 'Shopping'; $('#gIn').placeholder = sh.ph;
     const st = $('#gStore'); st.style.display = sh.go ? 'inline-flex' : 'none'; if (sh.go) { st.href = sh.go; st.setAttribute('aria-label', 'Directions to ' + sh.store); gStoreName(sh.store); } }
   const pend = id => GL.pend.has(id), unp = id => GL.unp.has(id);
@@ -1865,7 +1886,7 @@ $('#gForm').onsubmit = e => {
   const name = $('#gIn').value.trim(); if (!name) return;
   needName(() => { $('#gIn').value = ''; dogEgg(name); const tid = 'tmp' + Date.now(), store = NEWX && shopTab !== 'g' ? shopTab : ''; send({ action: 'addItem', name, who: who(), store }, () => { if (!S.groceries.some(x => x.id === tid)) S.groceries.unshift({ id: tid, name, who: who(), got: false, store }); }, true); });
 };
-document.addEventListener('click', e => { const b = e.target.closest('#gTabs [data-shop]'); if (!b || b.dataset.shop === shopTab) return; shopTab = b.dataset.shop; LS.set('shopTab', shopTab); renderList(); });
+document.addEventListener('click', e => { const b = e.target.closest('#gTabs [data-shop]'); if (!b || b.dataset.shop === shopTab) return; gSwitch(b.dataset.shop); });
 
 /* ---- routing ---- */
 // Season snowfall at Palisades (Open-Meteo weather model, refreshed at most once a day)
@@ -2899,6 +2920,7 @@ function route() {
   // every visit to the Ski tab replays the snow totals counting up from zero
   if (NEWX && id === 'mountain' && prev && prev !== id) snowCapReplay();
   if (NEWX && id === 'home' && prev !== id) setTimeout(() => bpAnim(!!prev), 0);
+  if (NEWX && id === 'list') requestAnimationFrame(() => { const bar = document.querySelector('#gTabs .gti'); if (bar && !bar.offsetWidth) bar.style.width = ''; gTabBar(); });
   if (NEWX && id === 'mountain' && prev && prev !== id) ['#snowSeason', '#snowPast', '#snowNext'].forEach(q => { const el = $(q), m = el && /^(\d+)(″)$/.exec(el.textContent.trim()); if (m && +m[1] > 0) { el.textContent = '0' + m[2]; setTimeout(() => countUp(el, +m[1], m[2]), 120); } });
   const from = prev && prev !== id ? document.getElementById('v-' + prev) : null, to = document.getElementById('v-' + id);
   vDone();
@@ -2924,7 +2946,7 @@ function navBar(bounce) {
   b.style.transform = `translateX(${a.offsetLeft + a.offsetWidth / 2 - 13}px)`; if (b.style.transition) { void b.offsetWidth; b.style.transition = ''; }
   if (bounce) { a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); }
 }
-addEventListener('resize', () => { if (NEWX) { const b = document.querySelector('nav .nbar'); if (b) b.style.transition = 'none'; navBar(false); requestAnimationFrame(() => { if (b) b.style.transition = ''; }); } });
+addEventListener('resize', () => { if (NEWX) { const gb = document.querySelector('#gTabs .gti'); if (gb) { gb.style.width = ''; gTabBar(); } const b = document.querySelector('nav .nbar'); if (b) b.style.transition = 'none'; navBar(false); requestAnimationFrame(() => { if (b) b.style.transition = ''; }); } });
 const VIEW_ORDER = ['home', 'crew', 'house', 'mountain', 'eat', 'events', 'list'], VIEW_MS = 700;
 let curView = null, vAnim = null;
 // Photos that arrive after they're on screen sharpen into place (blur-up) instead of popping in
