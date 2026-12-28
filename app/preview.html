@@ -1825,13 +1825,13 @@ function gSwitch(k) {
 }
 // the directions button keeps one width (the longest store name); only the name changes, blurring from one to the next
 function gStoreName(name) {
-  const box = $('#gStoreN'); if (!box) return; const cur = box.querySelector('b:not(.out)');
+  const box = $('#gStoreN'); if (!box) return; const cur = box.querySelector('b:not(.gout)');
   if (!box.style.width) { const m = document.createElement('b'); m.style.cssText = 'position:absolute;left:auto;right:auto;visibility:hidden;white-space:nowrap'; box.appendChild(m);
     box.style.width = Math.ceil(Math.max(...Object.values(SHOPS).map(x => { m.textContent = x.store; return m.getBoundingClientRect().width; }))) + 'px'; m.remove(); }
   if (cur && cur.textContent === name) return;
   const n = document.createElement('b'); n.textContent = name; box.appendChild(n);
   if (!cur || !NEWX || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (cur) cur.remove(); return; }
-  cur.classList.add('out'); const o = { duration: 460, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' };
+  cur.classList.add('gout'); const o = { duration: 460, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' };
   // soft blur drawn with text-shadow rather than a blur filter: filters on this little button flickered on iPhone
   cur.animate([{ color: 'rgba(255,255,255,1)', textShadow: '0 0 0 rgba(255,255,255,0)' }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 7px rgba(255,255,255,.55)', offset: .5 }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 9px rgba(255,255,255,0)' }], o).onfinish = () => cur.remove();
   n.animate([{ color: 'rgba(255,255,255,0)', textShadow: '0 0 9px rgba(255,255,255,0)' }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 7px rgba(255,255,255,.55)', offset: .5 }, { color: 'rgba(255,255,255,1)', textShadow: '0 0 0 rgba(255,255,255,0)' }], o);
