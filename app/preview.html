@@ -153,7 +153,7 @@ nav a.on{color:var(--sun);font-weight:600}
 :root{--ink:#e9f1f3;--muted:#9db4bf;--line:#27465a;--bg:#13232e;--blue:#6cb6d1}
 html,body,.app{background:#13232e}
 /* no page scroll indicator on the right edge (iPhone draws its own unless told not to) */
-html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+html,body{scrollbar-width:none;-ms-overflow-style:none}html.bglock,html.bglock body{overflow:hidden;overscroll-behavior:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .head{background:#0b1820}
 nav{background:#0b1820;border-top:1px solid #27465a}
 .card,.sheet,.days div,.lb-jump button{background:#1b3140;border-color:#27465a}
@@ -2963,15 +2963,18 @@ if (!demo) { const c = LS.get('state', null); if (c && typeof c === 'object') S 
 // iPhone offers contact AutoFill (your name, phone, address) on any field it isn't told otherwise about; none of ours want it
 document.addEventListener('focusin', e => { const t = e.target; if (t && /^(INPUT|TEXTAREA)$/.test(t.tagName) && t.getAttribute('autocomplete') !== 'off') t.setAttribute('autocomplete', 'off'); }, true);
 function bgLock() {
-  let y = 0, locked = false;
+  // While a sheet, open card or photo viewer is up, the page behind it can't scroll. This only turns off page scrolling
+  // (no pinning the page in place: on iPhone that shrank full-screen layers and left a gap under their buttons).
+  let locked = false; const H = document.documentElement;
   const open = () => { const xd = document.getElementById('xd'), lb = document.getElementById('lbx'); return !!(document.querySelector('.modal.on') || (xd && !xd.hidden) || (lb && !lb.hidden)); };
-  const sync = () => { const o = open(), b = document.body.style; if (o === locked) return; locked = o;
-    if (o) { y = window.scrollY; Object.assign(b, { position: 'fixed', top: -y + 'px', left: '0', right: '0', width: '100%' }); }
-    else { Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); window.scrollTo(0, y); } };
+  const sync = () => { const o = open(); if (o === locked) return; locked = o; H.classList.toggle('bglock', o); };
+  // a drag that isn't inside something scrollable in the layer on top does nothing (instead of moving the page)
+  const canScroll = el => { for (; el && el !== document.body; el = el.parentElement) { const c = getComputedStyle(el); if (/(auto|scroll)/.test(c.overflowY) && el.scrollHeight > el.clientHeight + 1) return true; } return false; };
+  document.addEventListener('touchmove', e => { if (locked && e.cancelable && e.touches.length === 1 && !canScroll(e.target)) e.preventDefault(); }, { passive: false });
   const watch = el => el && new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] });
   document.querySelectorAll('.modal').forEach(watch); watch(document.getElementById('xd')); watch(document.getElementById('lbx'));
-  // never leave the page pinned (or overflow-locked) once nothing is open: checked on tab changes, returning to the app and touches
-  const heal = () => { sync(); if (!open()) { const b = document.body.style; if (b.position === 'fixed' && !locked) Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); if (b.overflow === 'hidden') b.overflow = ''; } };
+  // never leave the page locked once nothing is open: checked on tab changes, returning to the app and touches
+  const heal = () => { sync(); if (!open()) { H.classList.remove('bglock'); locked = false; const b = document.body.style; if (b.position === 'fixed') Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); if (b.overflow === 'hidden') b.overflow = ''; } };
   addEventListener('hashchange', heal); document.addEventListener('visibilitychange', heal); document.addEventListener('touchstart', heal, { passive: true });
 }
 xMount(); mObs(); bgLock(); route(); render(); load();
