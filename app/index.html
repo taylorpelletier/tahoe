@@ -1973,38 +1973,25 @@ function snowCaps() {
   const row = $('.snowrow'), lvl = SFX.lvl; if (!row || !lvl) return; const cs = row.querySelectorAll('.card.stat'); if (!cs.length || !cs[0].offsetWidth) return;
   if (SFX.capW === cs[0].offsetWidth && row.querySelector('.scap')) return; SFX.capW = cs[0].offsetWidth; row.querySelectorAll('.scap').forEach(x => x.remove());
   cs.forEach((c, i) => {
-    // Outline built in the tile's border-box coordinates, then shifted by the 1px border. The underside hugs the tile's
-    // top edge and rounded corners (tucked ov px over the border, so nothing hovers); the ends wrap down around the
-    // corners with round tips; the top follows the traced mound, blended smoothly into an even layer at the corners.
-    const W = c.offsetWidth, R = parseFloat(getComputedStyle(c).borderTopLeftRadius) || 14, u = W / 115;
-    let T = SNOW[lvl - 1], nT = T.findIndex((p, k) => k > 0 && p[0] < T[k - 1][0]); T = T.slice(0, nT < 0 ? T.length : nT);
-    const amp = [1, .93, 1.06][i % 3]; T = T.map(([x, y]) => [(i % 2 ? 1 - x : x) * W, Math.min(0, y) * amp * W]).sort((a, b) => a[0] - b[0]);
-    const tr = x => { if (x <= T[0][0] || x >= T[T.length - 1][0]) return 1e3; let k = 1; while (T[k][0] < x) k++; const a = T[k - 1], b = T[k], t = (x - a[0]) / (b[0] - a[0]), e = t * t * (3 - 2 * t); return a[1] + (b[1] - a[1]) * e; };
-    const Hm = -Math.min(...T.map(p => p[1])), Rr = Hm * .85, tr0 = tr, trr = x => { const y = tr0(x); if (y > 900) return y; const t = Math.min(1, Math.max(0, Math.min(x, W - x) + 2) / Rr); return y * Math.sqrt(1 - (1 - t) * (1 - t)); };
-    const smin = (a, b, k) => { const hh = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - hh * hh * k / 4; };
-    const tE = [3.6, 4.6, 5.8][lvl - 1] * u, ov = 2.6, D = R * [.24, .3, .36][lvl - 1], cy = R, Ro = R + tE, Ri = R - ov;
-     // angle (from +x, y up) where the underside reaches depth D on the left
-    const P = [];
-    // left outer arc, from the drape tip up to the top of the corner
-    const phO = Math.PI - Math.asin(Math.min(1, (R - D) / Ro)), phD = phO;
-    for (let n = 0; n <= 10; n++) { const ph = phO + (Math.PI / 2 - phO) * n / 10, x = R + Ro * Math.cos(ph), y = cy - Ro * Math.sin(ph); P.push([x, x > 1 ? smin(y, trr(x), 3) : y]); }
-    // top run across the tile
-    for (let x = R + 3 * u; x < W - R - 1; x += 3 * u) P.push([x, smin(-tE, trr(x), 3)]);
-    // right outer arc, top of the corner down to the tip
-    for (let n = 0; n <= 10; n++) { const ph = Math.PI / 2 - (Math.PI / 2 - (Math.PI - phO)) * n / 10, x = W - R + Ro * Math.cos(ph), y = cy - Ro * Math.sin(ph); P.push([x, x < W - 1 ? smin(y, trr(x), 3) : y]); }
-    // round tip on the right: half circle from the outer arc to the inner arc
-    { const ph = Math.PI - phO, rm = (Ro + Ri) / 2, rr = (Ro - Ri) / 2, mx = W - R + rm * Math.cos(ph), my = cy - rm * Math.sin(ph);
-      for (let n = 1; n < 6; n++) { const a = -Math.PI * n / 6; // rotate the outward radial vector toward the inside, passing below
-        const vx = Math.cos(ph), vy = -Math.sin(ph), wx = vy, wy = -vx; // w points along the arc, downward side
-        P.push([mx + rr * (vx * Math.cos(Math.PI * n / 6) - wx * Math.sin(Math.PI * n / 6)), my + rr * (vy * Math.cos(Math.PI * n / 6) - wy * Math.sin(Math.PI * n / 6))]); } }
-    // underside: right inner arc up, along the top edge with a faint wobble, left inner arc down
-    for (let n = 0; n <= 8; n++) { const ph = (Math.PI - phD) + (Math.PI / 2 - (Math.PI - phD)) * n / 8; P.push([W - R + Ri * Math.cos(ph), cy - Ri * Math.sin(ph)]); }
-    for (let x = W - R - 6 * u; x > R + 1; x -= 6 * u) P.push([x, ov + .5 * Math.sin(x / W * 9 + i)]);
-    for (let n = 0; n <= 8; n++) { const ph = Math.PI / 2 + (phD - Math.PI / 2) * n / 8; P.push([R + Ri * Math.cos(ph), cy - Ri * Math.sin(ph)]); }
-    { const ph = phO, rm = (Ro + Ri) / 2, rr = (Ro - Ri) / 2, mx = R + rm * Math.cos(ph), my = cy - rm * Math.sin(ph);
-      for (let n = 1; n < 6; n++) { const vx = -Math.cos(ph), vy = Math.sin(ph), wx = -vy, wy = vx; // from inner side around the bottom to outer
-        P.push([mx + rr * (vx * Math.cos(Math.PI * n / 6) + wx * Math.sin(Math.PI * n / 6)), my + rr * (vy * Math.cos(Math.PI * n / 6) + wy * Math.sin(Math.PI * n / 6))]); } }
-    P.forEach(p => { p[0] -= 1; p[1] -= 1; });
+    const W = c.offsetWidth; let P = SNOW[lvl - 1].map(([x, y]) => [x, y]);
+    { // give each end a minimum thickness and a round tip, so it doesn't taper to a point
+      const nT = P.findIndex((p, k) => k > 0 && p[0] < P[k - 1][0]), T = P.slice(0, nT), B = P.slice(nT).reverse(), mt = [3.4, 4.4, 5.4][lvl - 1] / W;
+      const at = (A, x) => { let k = 1; while (k < A.length - 1 && A[k][0] < x) k++; const a = A[k - 1], b = A[k], t = Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0] || 1))); return a[1] + (b[1] - a[1]) * t; };
+      const xL = Math.max(T[0][0], B[0][0]) + .012, xR = Math.min(T[T.length - 1][0], B[B.length - 1][0]) - .012, top = [], bot = [];
+      for (let x = xL; x <= xR + 1e-9; x += (xR - xL) / 60) { const bb = at(B, x); bot.push([x, bb]); top.push([x, Math.min(at(T, x), bb - mt)]); }
+      const cap = (pT, pB, dir) => { const cx = pT[0], cy = (pT[1] + pB[1]) / 2, r = (pB[1] - pT[1]) / 2, o = []; for (let n = 1; n < 8; n++) { const a = Math.PI * n / 8; o.push([cx + dir * r * Math.sin(a), cy + (dir > 0 ? -1 : 1) * r * Math.cos(a)]); } return o; };
+      P = [...top, ...cap(top[top.length - 1], bot[bot.length - 1], 1), ...bot.reverse(), ...cap(top[0], bot[bot.length - 1], -1)]; }
+    if (i % 2) P = P.map(([x, y]) => [1 - x, y]);
+    const amp = [1, .93, 1.06][i % 3]; P = P.map(([x, y]) => [x * W, (y < 0 ? y * amp : y) * W]);
+    // Drape: bend the traced cap around the tile's outline, so the ends follow the rounded corners down instead of
+    // sticking out flat (x along the outline, y as height off it), then round any sharp tips with corner cutting.
+    { const R = parseFloat(getComputedStyle(c).borderTopLeftRadius) || 14, Q = Math.PI / 2 * R;
+      const along = (s, side) => { // s = distance from the start of the corner (x = R) out along the outline
+        if (s <= 0) return null; let px, py, nx, ny; if (s < Q) { const t = s / R; px = R - R * Math.sin(t); py = R - R * Math.cos(t); nx = -Math.sin(t); ny = -Math.cos(t); } else { px = 0; py = R + (s - Q); nx = -1; ny = 0; }
+        return side ? [W - px, py, -nx, ny] : [px, py, nx, ny]; };
+      P = P.map(([x, y]) => { const h = -y, o = x < R ? along(R - x, 0) : x > W - R ? along(x - (W - R), 1) : null; if (!o) return [x, y]; const hn = Math.min(h, 4.5), hu = h - hn; return [o[0] + o[2] * hn, o[1] + o[3] * hn - hu]; });
+      for (let it = 0; it < 5; it++) { const N = []; for (let k = 0; k < P.length; k++) { const a = P[k], b = P[(k + 1) % P.length]; N.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } P = N; }
+      P = P.map(([x, y]) => [x - 1, y]); }
     const xs = P.map(p => p[0]), ys = P.map(p => p[1]), pad = 6, x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad + 3;
     const L = P.length, f = v => (+v).toFixed(2); let d = `M${f(P[0][0])},${f(P[0][1])} `;
     for (let k = 0; k < L; k++) { const p0 = P[(k - 1 + L) % L], p1 = P[k], p2 = P[(k + 1) % L], p3 = P[(k + 2) % L];
