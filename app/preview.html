@@ -3035,7 +3035,8 @@ function bgLock() {
   const open = () => { const xd = document.getElementById('xd'), lb = document.getElementById('lbx'); return !!(document.querySelector('.modal.on') || (xd && !xd.hidden) || (lb && !lb.hidden)); };
   const sync = () => { const o = open(); if (o === locked) return; locked = o; H.classList.toggle('bglock', o); };
   // a drag that isn't inside something scrollable in the layer on top does nothing (instead of moving the page)
-  const canScroll = el => { for (; el && el !== document.body; el = el.parentElement) { const c = getComputedStyle(el); if (/(auto|scroll)/.test(c.overflowY) && el.scrollHeight > el.clientHeight + 1) return true; } return false; };
+  // sideways strips (time and date pickers, photo rows) count too, or they couldn't be dragged inside a sheet
+  const canScroll = el => { for (; el && el !== document.body; el = el.parentElement) { const c = getComputedStyle(el); if ((/(auto|scroll)/.test(c.overflowY) && el.scrollHeight > el.clientHeight + 1) || (/(auto|scroll)/.test(c.overflowX) && el.scrollWidth > el.clientWidth + 1)) return true; } return false; };
   document.addEventListener('touchmove', e => { if (locked && e.cancelable && e.touches.length === 1 && !canScroll(e.target)) e.preventDefault(); }, { passive: false });
   const watch = el => el && new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] });
   document.querySelectorAll('.modal').forEach(watch); watch(document.getElementById('xd')); watch(document.getElementById('lbx'));
