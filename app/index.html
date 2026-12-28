@@ -197,7 +197,7 @@ nav{background:#0b1820;border-top:1px solid #27465a}
 .nx #dnModal .dseg .tsel{position:absolute;z-index:0;left:0;top:0;border-radius:10px;background:#2a4a5c;box-shadow:inset 0 0 0 1.5px #6cb6d1;opacity:0;transition:transform .55s cubic-bezier(.45,0,.2,1),width .55s cubic-bezier(.45,0,.2,1),opacity .2s;pointer-events:none}
 .nx #dnSlot{position:relative}.nx #dnSlot button.on{border-bottom-color:transparent}.nx #dnSlot button{transition:color .35s}
 .nx #dnSlot .sbar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--sun);opacity:0;transition:transform .55s cubic-bezier(.45,0,.2,1),width .55s cubic-bezier(.45,0,.2,1),opacity .2s;pointer-events:none}
-.gsn b{font-weight:600;white-space:nowrap}.nx .gsn{position:relative;display:inline-block;height:20px;flex:none}.nx .gsn b{position:absolute;left:0;right:0;top:0;line-height:20px;text-align:center}
+.gsn b{font-weight:600;white-space:nowrap}.gsn{display:inline-grid;flex:none}.gsn>*{grid-area:1/1;line-height:20px;text-align:center;white-space:nowrap;font-weight:600}.gsn i{visibility:hidden;font-style:normal}
 #gTabs{display:flex;margin:-8px 0 -4px;position:relative}#gTabs .gti{position:absolute;left:0;bottom:0;height:2.5px;width:0;background:var(--sun);border-radius:2px;transition:transform .38s cubic-bezier(.3,.7,.2,1),width .38s cubic-bezier(.3,.7,.2,1);pointer-events:none}
 #gTabs button{flex:1;background:none;border:0;padding:0;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;font:400 14px 'Work Sans',sans-serif;color:#9db4bf;cursor:pointer}
 #gTabs button svg{width:17px;height:17px;fill:none;stroke:#7f9aa8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -1833,11 +1833,14 @@ function gSwitch(k) {
 }
 // the directions button keeps one width (the longest store name); only the name changes, blurring from one to the next
 function gStoreName(name) {
-  const box = $('#gStoreN'); if (!box) return; const cur = box.querySelector('b:not(.gout)');
-  if (!box.style.width) { const m = document.createElement('b'); m.style.cssText = 'position:absolute;left:auto;right:auto;visibility:hidden;white-space:nowrap'; box.appendChild(m);
-    box.style.width = Math.ceil(Math.max(...Object.values(SHOPS).map(x => { m.textContent = x.store; return m.getBoundingClientRect().width; }))) + 'px'; m.remove(); }
+  // every store name sits invisibly in the same grid cell, so the button is always exactly as wide as the longest one,
+  // whatever font has loaded (no measuring); the visible name crossfades on top
+  const box = $('#gStoreN'); if (!box) return;
+  if (!box.querySelector('i')) box.insertAdjacentHTML('afterbegin', Object.values(SHOPS).map(x => `<i aria-hidden="true">${esc(x.store)}</i>`).join(''));
+  const cur = box.querySelector('b:not(.gout)');
   if (cur && cur.textContent === name) return;
   const n = document.createElement('b'); n.textContent = name; box.appendChild(n);
+  box.querySelectorAll('b.gout').forEach(x => x.remove());
   if (!cur || !NEWX || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (cur) cur.remove(); return; }
   cur.classList.add('gout'); const o = { duration: 460, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' };
   // soft blur drawn with text-shadow rather than a blur filter: filters on this little button flickered on iPhone
