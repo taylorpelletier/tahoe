@@ -156,6 +156,7 @@ html,body,.app{background:#13232e}
 html,body{scrollbar-width:none;-ms-overflow-style:none}html.bglock,html.bglock body{overflow:hidden;overscroll-behavior:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .head{background:#0b1820}
 nav{background:#0b1820;border-top:1px solid #27465a}
+html.kbd nav{visibility:hidden;pointer-events:none}
 .card,.sheet,.days div,.lb-jump button{background:#1b3140;border-color:#27465a}
 .list>*{border-color:#27465a}
 .tile{color:#fff}
@@ -1227,6 +1228,11 @@ async function send(body, local, redo) {
   } catch (e) { done(); toast("Couldn't save. Check your connection."); if (!wInFlight) load(); }
 }
 
+// While typing, iPhone Safari lets the fixed nav float up above the keyboard when the page scrolls; hide it until the
+// field loses focus (keyboard closed)
+{ const typing = el => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range|color|file)$/i.test(el.type)) || el.isContentEditable);
+  document.addEventListener('focusin', e => { if (typing(e.target)) document.documentElement.classList.add('kbd'); });
+  document.addEventListener('focusout', () => setTimeout(() => { if (!typing(document.activeElement)) document.documentElement.classList.remove('kbd'); }, 50)); }
 /* ---- static fills ---- */
 document.querySelectorAll('[data-c]').forEach(el => el.textContent = C[el.dataset.c]);
 $('#mapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.address);
