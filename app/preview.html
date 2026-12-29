@@ -1429,6 +1429,8 @@ async function kBoardBar() { // 5 · a little plane flies the dotted route, then
   await kan(bar.querySelector('.ktxt'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: kOUT });
   await kwait(450); gateClose();
 }
+// ?checkin=1 replays the check-in on a phone that's already in (for trying the animations again)
+if (!demo && /[?&]checkin=1/.test(location.search)) { try { const u = new URL(location.href); u.searchParams.delete('checkin'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {} gateOpen(); }
 // first visit with nothing stored: show the gate right away (it closes by itself if the trip has no password)
 if (!demo && !KEY && !LS.get('state', null)) gateOpen(KEY_LINK ? 'names' : undefined);
 if (!demo && !KEY && KEY_LINK) { // an invite link: check its password, then go straight to the names
