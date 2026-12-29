@@ -1526,6 +1526,9 @@ function newsList() {
   // groceries: one line per person
   const g = {}; (S.groceries || []).forEach(x => { const w = by(x.who), a = t(x.added); if (!w || mine(w) || !(a > SEEN0) || /^tmp/.test(x.id)) return; (g[w] = g[w] || []).push(a); });
   Object.keys(g).forEach(w => { const n = g[w].length; add(w, Math.max(...g[w]), `<b>${esc(crewName(w))}</b> added ${n === 1 ? 'a grocery item' : n + ' groceries'}`, 'list'); });
+  // a grocery run: one line per shopper ("Jordan bought 17 items")
+  const bt = {}; (S.groceries || []).forEach(x => { const w = by(x.gotBy), a = t(x.gotAt); if (!x.got || !w || mine(w) || !(a > SEEN0)) return; (bt[w] = bt[w] || []).push([a, x.name]); });
+  Object.keys(bt).forEach(w => { const L = bt[w], n = L.length; add(w, Math.max(...L.map(z => z[0])), `<b>${esc(crewName(w))}</b> bought ${n === 1 ? esc(L[0][1]) : n + ' items'}`, 'list'); });
   return out.sort((a, b) => b.when - a.when);
 }
 function ago(ms) { const m = Math.max(1, Math.round((Date.now() - ms) / 6e4)); if (m < 60) return m + 'm'; const h = Math.round(m / 60); if (h < 24) return h + 'h'; const d = Math.round(h / 24); return d === 1 ? 'yest.' : d + 'd'; }
@@ -2194,7 +2197,7 @@ function renderList() {
   $('#gOpenN').textContent = open.length + ' to buy'; $('#gDoneN').textContent = done.length + ' bought'; $('#gDoneCard').hidden = !done.length;
   if (NEWX) groceryFx();
   document.querySelectorAll('#v-list [data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id, g0 = S.groceries.find(x => x.id === id); if (!g0) return; const got = !g0.got;
-    const commit = () => send({ action: 'toggleItem', id, got }, () => { const g = S.groceries.find(x => x.id === id); if (g) g.got = got; }, true);
+    const commit = () => send({ action: 'toggleItem', id, got, who: who() }, () => { const g = S.groceries.find(x => x.id === id); if (g) { g.got = got; g.gotBy = got ? who() : ''; g.gotAt = got ? new Date().toISOString() : ''; } }, true);
     if (!NEWX) return commit();
     const r0 = b.closest('.row');
     if (!got) { // un-check: the check erases and the strike fades, a beat later the row folds away and opens back in To buy
