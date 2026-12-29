@@ -2968,11 +2968,11 @@ function renderWeek() {
     if (d === 7) items += parked >= needPark.length ? row('ok', PK, 'Parking set', '#crew') : row('o', PK, 'Parking ' + parked + ' of ' + needPark.length, '#crew');
     const cel = (C.celebrations || []).find(x => x[0] === d);
     const ap = res.filter(r => +r.day === d && resSlot(r) === 'apres'), A = dinnerOf(d, 'apres'), at = ` data-dn="${d}" data-slot="apres"`;
-    ap.forEach(r => { plans += row('ap', GLASS, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
+    ap.forEach(r => { plans += row('ap', GLASS, short(r.place), '#eat', ` data-wres="${esc(r.id)}"`, r.time, '<i class="tg bk">✓ Booked</i>'); });
     if (!ap.length && A) plans += A.place ? row('ap', GLASS, short(A.place), '#', at, A.time ? '~' + A.time : '', '<i class="tg wlk">Après</i>') : row('tbd', GLASS, 'Après', '#', at, 'Spot TBD');
-    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', (C.evMtn || []).some(re => re.test(e.title || '')) ? MTN : TIX, ((C.evShort || []).find(([re]) => re.test(e.title || '')) || [0, e.title])[1], '#events', '', e.time && (/[ap]m/i.test(e.time) || !/-|–/.test(e.time)) ? e.time : ''); });
+    evs.filter(e => +e.day === d).sort((a, b) => mins(a.time) - mins(b.time)).forEach(e => { plans += row('r', (C.evMtn || []).some(re => re.test(e.title || '')) ? MTN : TIX, ((C.evShort || []).find(([re]) => re.test(e.title || '')) || [0, e.title])[1], '#events', ` data-wev="${esc(e.id)}"`, e.time && (/[ap]m/i.test(e.time) || !/-|–/.test(e.time)) ? e.time : ''); });
     const dn = res.filter(r => +r.day === d && resSlot(r) === 'dinner');
-    dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ' data-wres="1"', r.time, '<i class="tg bk">✓ Booked</i>'); });
+    dn.forEach(r => { plans += row('r', FORK, short(r.place), '#eat', ` data-wres="${esc(r.id)}"`, r.time, '<i class="tg bk">✓ Booked</i>'); });
     const D = dinnerOf(d), dt = ` data-dn="${d}"`;
     if (!dn.length && d >= 6 && d <= 12) {
       if (D && D.mode === 'home') plans += row('h', FORK, D.dish || 'Dinner', '#', dt, 'At the house');
@@ -2997,11 +2997,19 @@ function renderWeek() {
     if (need && D && D.mode === 'home' && g) g.insertAdjacentHTML('beforeend', row('h', W('<path d="M2 4h3l2.5 11h10.5l2.5-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>'), need + (need === 1 ? ' ingredient' : ' ingredients') + ' to buy', '#list', '', 'See ›'));
   }
   [el, ht, hm].filter(Boolean).forEach(r => {
-    r.querySelectorAll('[data-wres]').forEach(a => a.addEventListener('click', () => { eatTab = 'res'; renderEat(); }));
+    r.querySelectorAll('[data-wres]').forEach(a => a.addEventListener('click', e => { if (!NEWX) { eatTab = 'res'; renderEat(); return; }
+      e.preventDefault(); const rv = (S.reservations || []).find(x => x.id === a.dataset.wres), it = rv && xItems().find(i => i.kind !== 'event' && i.name === rv.place);
+      weekOpen(it ? () => xOpen(it.key) : rv ? () => needName(() => editRes(rv.id)) : null); }));
+    if (NEWX) r.querySelectorAll('[data-wev]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k = 'ev:' + a.dataset.wev; weekOpen(xItems().some(i => i.key === k) ? () => xOpen(k) : null); }));
     r.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDinner(+a.dataset.dn, a.dataset.slot ? { slot: a.dataset.slot } : null); }));
   });
 }
 let weekPast = false;
+// (preview) tapping a booking or event on the timeline goes to Explore and opens that card once the page has slid in
+function weekOpen(open) {
+  X.seq = null; X.ctx = ''; const on = $('#v-events') && $('#v-events').classList.contains('on');
+  if (!on) location.hash = '#events'; if (open) setTimeout(open, on ? 0 : VIEW_MS - 250);
+}
 
 /* ---- Dinners: house nights (cooks + ingredients), walk-ins, spot TBD. Reservations still live in S.reservations ---- */
 function dinnerOf(d, slot) { slot = slot || 'dinner'; return (S.dinners || []).find(x => +x.day === +d && (x.slot || 'dinner') === slot) || null; }
