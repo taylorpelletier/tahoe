@@ -709,38 +709,42 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
 #kGate[hidden]{display:none}
 #kGate .kin{max-width:440px;margin:0 auto;padding:calc(64px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom))}
 #kGate .kkick{font:600 12px 'Work Sans',sans-serif;letter-spacing:.22em;color:#6cb6d1}
-#kGate .kbig{font:400 56px/1 'Bebas Neue';margin:8px 0 22px;color:#fff}
-.kpass{position:relative;background:#1b3140;border-radius:20px;box-shadow:inset 0 0 0 1px #27465a;overflow:hidden;color:#fff}
-.kpass small{display:block;font:600 10.5px 'Work Sans',sans-serif;letter-spacing:.18em;color:#6cb6d1}
-.kpr{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 6px}
-.kpr b{font:400 48px/1 'Bebas Neue';font-weight:400}.kpl{color:#f08a4b;font-size:24px}
-.kpr2{display:flex;justify-content:space-between;padding:4px 18px 16px}.kpr2 span{font-weight:600;font-size:15px}
-.kperf{height:2px;background:repeating-linear-gradient(90deg,#2f5266 0 9px,transparent 9px 16px)}
+#kGate .kbig{font:400 54px/1 'Bebas Neue';margin:6px 0 8px;color:#fff}
+#kGate .kin{background:radial-gradient(120% 50% at 50% 0%,#1e3a4a 0%,transparent 70%)}
+.kwire{position:relative;height:44px;margin-bottom:-6px}.kwire:before{content:"";position:absolute;left:50%;top:4px;width:2px;height:40px;background:#6f8794;margin-left:-1px}
+.kwire:after{content:"";position:absolute;left:50%;top:0;width:46px;height:10px;margin-left:-23px;border-radius:5px;border:2px solid #6f8794;border-bottom:0}
+.kpass{position:relative;margin:0 auto;max-width:330px;background:#1f4a50;color:#e9f4f5;border-radius:14px;padding:30px 0 0;box-shadow:inset 0 0 0 1px #2f6670,0 18px 40px rgba(0,0,0,.4);transform:rotate(-2deg);transform-origin:50% -40px}
+.kpass small{display:block;font:600 10.5px 'Work Sans',sans-serif;letter-spacing:.18em;color:#f6a877;margin-bottom:6px}
+.khole{position:absolute;left:50%;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#13232e;box-shadow:inset 0 0 0 2px #2f6670}
+.ktop{display:flex;justify-content:space-between;font:700 11px 'Work Sans',sans-serif;letter-spacing:.16em;color:#f6a877;padding:0 18px}
+.kday{font:400 68px/1 'Bebas Neue';margin-top:4px;padding:0 18px}.ksub{font:600 12px 'Work Sans',sans-serif;letter-spacing:.08em;color:#9fc9cf;padding:0 18px}
+.kbars{display:flex;gap:2px;height:26px;margin:12px 18px 2px;opacity:.85}.kbars i{display:block;background:#cde6e9}
+.kstamp{position:absolute;right:16px;top:46px;border:3px solid #f6a877;color:#f6a877;font:400 30px/1 'Bebas Neue';letter-spacing:.14em;padding:6px 10px;border-radius:8px;transform:rotate(12deg);opacity:0;pointer-events:none}
 .kstub{position:relative;overflow:hidden;perspective:900px}
-.ksv{padding:16px 18px 18px}
-.kfld{position:relative;margin:8px 0 12px;height:50px;border-radius:12px;background:#13232e;box-shadow:inset 0 0 0 2px #6cb6d1;overflow:hidden;transition:box-shadow .25s}
+.ksv{padding:12px 18px 18px}
+.kfld{position:relative;margin:0 0 12px;height:48px;border-radius:11px;background:#163a3f;box-shadow:inset 0 0 0 2px #9fd6df;overflow:hidden;transition:box-shadow .25s}
 .kfld.bad{box-shadow:inset 0 0 0 2px #f6a877}
 .kfld input{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#fff;font:500 20px 'Work Sans',sans-serif;letter-spacing:.12em;padding:0 16px;outline:none;-webkit-text-security:disc;border-radius:12px}
 .kfld input::placeholder{color:#5f7d8c;letter-spacing:0;font-size:16px;-webkit-text-security:none}
 .kdots{position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;gap:7px;pointer-events:none}.kdots i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
 .kck{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;opacity:0;pointer-events:none}
 .kck path{fill:none;stroke:#9fd6df;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
-.kbtn{position:relative;height:50px;border-radius:14px;background:#f08a4b;color:#13232e;font:700 16px 'Work Sans',sans-serif;display:flex;align-items:center;justify-content:center;width:100%;border:0;overflow:hidden}
-.kbtn:disabled{opacity:.45}
-.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.kchip{position:relative;height:42px;border-radius:12px;background:#13232e;box-shadow:inset 0 0 0 1px #27465a;font:600 14px 'Work Sans',sans-serif;color:#fff;border:0;transition:background .3s,color .3s,box-shadow .3s}
-.kchip.on{background:#1f4a50;box-shadow:inset 0 0 0 2px #6cb6d1;color:#9fd6df}
+.kbtn{position:relative;height:50px;border-radius:13px;background:#f6a877;color:#13232e;font:700 16px 'Work Sans',sans-serif;display:flex;align-items:center;justify-content:center;width:100%;border:0;overflow:hidden}
+.kbtn:disabled{background:#163a3f;color:#7fa9b0;box-shadow:inset 0 0 0 1px #2f6670}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kchip{position:relative;height:38px;border-radius:10px;background:#163a3f;box-shadow:inset 0 0 0 1px #2f6670;font:600 13.5px 'Work Sans',sans-serif;color:#e9f4f5;border:0;transition:background .3s,color .3s,box-shadow .3s}
+.kchip.on{background:#9fd6df;box-shadow:none;color:#13323a}
 .kpax{display:flex;justify-content:space-between;align-items:flex-end}
-.kpax b{font:400 44px/1.05 'Bebas Neue';display:block;min-height:46px;font-weight:400}
-.kbar{position:relative;margin-top:14px;height:50px;border-radius:14px;background:#13232e;box-shadow:inset 0 0 0 2px #6cb6d1;overflow:hidden}
-.kbar .kfill{position:absolute;inset:0;background:#1f4a50;opacity:0}
-.kbar .ktxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 24px 'Bebas Neue';letter-spacing:.14em;color:#9fd6df}
-.kbar .kroute{position:absolute;left:44px;right:44px;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,#2f5366 0 5px,transparent 5px 10px)}
+.kpax b{font:400 44px/1.05 'Bebas Neue';color:#e9f4f5;display:block;min-height:46px;font-weight:400}
+.kbar{position:relative;margin-top:14px;height:50px;border-radius:13px;background:#163a3f;box-shadow:inset 0 0 0 2px #9fd6df;overflow:hidden}
+.kbar .kfill{position:absolute;inset:0;background:#9fd6df;opacity:0}
+.kbar .ktxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 24px 'Bebas Neue';letter-spacing:.14em;color:#13323a}
+.kbar .kroute{position:absolute;left:44px;right:44px;top:13px;height:2px;background:repeating-linear-gradient(90deg,#2f6670 0 5px,transparent 5px 10px)}
 .kbar .kroute i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#9fd6df 0 5px,transparent 5px 10px);clip-path:inset(0 100% 0 0)}
-.kbar .kplane{position:absolute;top:50%;left:30px;width:24px;height:24px;margin-top:-12px;color:#f08a4b}
+.kbar .kplane{position:absolute;top:8px;left:30px;width:26px;height:32px;color:#f6a877}
 .knote{color:#7f9aa8;font-size:14px;text-align:center;margin-top:14px;min-height:20px}
 .knote.ok{color:#9fd6df}.knote.bad{color:#f6a877}
-.kfly{position:fixed;z-index:95;pointer-events:none;font:600 14px 'Work Sans',sans-serif;color:#9fd6df;transform-origin:0 0;white-space:nowrap}
+.kfly{position:fixed;z-index:95;pointer-events:none;font:600 14px 'Work Sans',sans-serif;color:#13323a;transform-origin:0 0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -846,12 +850,15 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
 
 <div id="kGate" hidden aria-modal="true" role="dialog">
   <div class="kin">
-    <div class="kkick">RENO · MAR 6–13</div>
-    <div class="kbig" id="kTtl">Check in</div>
+    <div class="kkick" id="kKick">STEP 1 OF 2</div>
+    <div class="kbig" id="kTtl">Grab your ticket</div>
+    <div class="kwire"></div>
     <div class="kpass" id="kPass">
-      <div class="kpr"><div><small>FROM</small><b id="kFrom">BOS</b></div><div class="kpl">✈</div><div style="text-align:right"><small>TO</small><b>RNO</b></div></div>
-      <div class="kpr2"><div><small>TRIP</small><span>Tahoe '27</span></div><div><small>DATES</small><span>Mar 6–13</span></div><div><small>CREW</small><span id="kCrew">11</span></div></div>
-      <div class="kperf"></div>
+      <div class="khole" id="kHole"></div>
+      <div class="ktop"><span>PALISADES TAHOE</span><span>2027</span></div>
+      <div class="kday">7-DAY</div><div class="ksub">MAR 6 – MAR 13 · TAHOE '27</div>
+      <div class="kbars"><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i></div>
+      <div class="kstamp" id="kStamp">VALID</div>
       <div class="kstub" id="kStub"></div>
     </div>
     <div class="knote" id="kNote"></div>
@@ -1324,19 +1331,17 @@ function locked(k0) { // the backend turned us away: the password is missing or 
 const kEZ = 'cubic-bezier(.45,0,.2,1)', kOUT = 'cubic-bezier(.2,.8,.2,1)';
 const kan = (el, kf, o) => el ? el.animate(kf, Object.assign({ duration: 400, easing: kEZ, fill: 'both' }, o)).finished.catch(() => {}) : Promise.resolve();
 const kwait = ms => new Promise(r => setTimeout(r, ms));
-const kPW = () => `<form class="ksv" id="kSv" autocomplete="off"><small>TRIP PASSWORD</small><div class="kfld" id="kFld"><input id="kPw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ask Taylor for it" aria-label="Trip password"><div class="kdots" id="kDots"></div><svg class="kck" id="kCk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><button class="kbtn" id="kGo" type="submit">Check in</button></form>`;
-const kNAMES = () => `<div class="ksv" id="kSv"><small>PASSENGER</small><div class="kgrid" id="kGrid">${(C.crew || []).map(n => `<button type="button" class="kchip" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div><button class="kbtn" id="kBoard" type="button" disabled style="margin-top:14px">Board</button></div>`;
-const kPAX = n => `<div class="ksv" id="kSv"><div class="kpax"><div><small>PASSENGER</small><b id="kPn">${esc(n)}</b></div><div style="text-align:right"><small>SEAT</small><b id="kSeat">${Math.max(1, (C.crew || []).indexOf(n) + 1)}</b></div></div><div class="kbar" id="kBar"></div></div>`;
+const kPW = () => `<form class="ksv" id="kSv" autocomplete="off"><small>TRIP PASSWORD</small><div class="kfld" id="kFld"><input id="kPw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ask Taylor for it" aria-label="Trip password"><div class="kdots" id="kDots"></div><svg class="kck" id="kCk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><button class="kbtn" id="kGo" type="submit">Validate</button></form>`;
+const kNAMES = () => `<div class="ksv" id="kSv"><small>PASSHOLDER</small><div class="kgrid" id="kGrid">${(C.crew || []).map(n => `<button type="button" class="kchip" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div><button class="kbtn" id="kBoard" type="button" disabled style="margin-top:12px">Head up the hill</button></div>`;
+const kPAX = n => `<div class="ksv" id="kSv"><div class="kpax"><div><small>PASSHOLDER</small><b id="kPn">${esc(n)}</b></div><div style="text-align:right"><small>NO.</small><b id="kSeat">${Math.max(1, (C.crew || []).indexOf(n) + 1)}</b></div></div><div class="kbar" id="kBar"></div></div>`;
 function kNote(t, cls) { const n = $('#kNote'); n.textContent = t; n.className = 'knote' + (cls ? ' ' + cls : ''); }
 function kTitle(t) { const tt = $('#kTtl'); if (tt.textContent === t) return; kan(tt, [{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).then(() => { tt.textContent = t; kan(tt, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: kOUT }); }); }
-function kFrom(n) { // the pass shows where this person flies from, once we know who they are
-  const f = (S.flights || []).find(x => crewName(x.name) === n), code = f && String(f.arrFrom || '').trim().toUpperCase().slice(0, 4);
-  if (!code || code === $('#kFrom').textContent) return; const el = $('#kFrom'); kan(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).then(() => { el.textContent = code; kan(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); });
-}
+function kFrom() {} // the lift ticket has no airports
+function kKick(t) { const k = $('#kKick'); if (k.textContent === t) return; kan(k, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).then(() => { k.textContent = t; kan(k, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); }); }
 let kBusy = false;
 function gateOpen(step) {
   const g = $('#kGate'); if (!g.hidden) return; g.hidden = false; kBusy = false;
-  $('#kCrew').textContent = (C.crew || []).length || 11; $('#kTtl').textContent = step === 'names' ? "Who's flying?" : 'Check in'; $('#kFrom').textContent = 'BOS';
+  $('#kTtl').textContent = step === 'names' ? 'Whose ticket?' : 'Grab your ticket'; $('#kKick').textContent = step === 'names' ? 'STEP 2 OF 2' : 'STEP 1 OF 2'; $('#kStamp').style.opacity = step === 'names' ? '.85' : '0'; $('#kHole').style.transform = step === 'names' ? 'scale(1.3)' : '';
   $('#kStub').innerHTML = step === 'names' ? kNAMES() : kPW(); kWire();
   kNote(step === 'names' ? 'Tap your name to get in' : "You'll only do this once on this phone");
 }
@@ -1344,7 +1349,7 @@ function gateClose(quiet) { const g = $('#kGate'); if (g.hidden) return; if (qui
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   render(); scrollTo(0, 0); document.querySelectorAll('.view').forEach(v => { if (v.scrollTop) v.scrollTop = 0; });
   if (curView === 'home') setTimeout(() => bpAnim(false), 380); // the countdown and rings play as the pass lifts away
-  kan($('#kPass'), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-16px) scale(.98)', opacity: 0 }], { duration: 400 });
+  kan($('#kPass'), [{ transform: 'rotate(-2deg)', opacity: 1 }, { transform: 'rotate(6deg) translateY(-30px)', opacity: 0 }], { duration: 420 });
   kan(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 160 }).then(() => { g.hidden = true; g.getAnimations().forEach(a => a.cancel()); $('#kPass').getAnimations().forEach(a => a.cancel()); }); }
 function kWire() {
   const f = $('#kSv');
@@ -1357,9 +1362,9 @@ function kWire() {
 async function kCheck() {
   if (kBusy) return; const inp = $('#kPw'), val = inp.value.trim(); if (!val) { inp.focus(); return; }
   kBusy = true; const btn = $('#kGo'); btn.textContent = 'Checking…'; $('#kFld').classList.remove('bad');
-  let good = false; try { const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'check', k: val }) }); const j = await r.json(); good = !!(j.ok && (j.valid || !j.gate)); } catch (e) { btn.textContent = 'Check in'; kBusy = false; kNote("Can't reach the trip right now. Try again in a moment.", 'bad'); return; }
+  let good = false; try { const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'check', k: val }) }); const j = await r.json(); good = !!(j.ok && (j.valid || !j.gate)); } catch (e) { btn.textContent = 'Validate'; kBusy = false; kNote("Can't reach the trip right now. Try again in a moment.", 'bad'); return; }
   if (!good) { // wrong: a little shake and a peach ring
-    btn.textContent = 'Check in'; $('#kFld').classList.add('bad'); kNote("That's not it. Ask Taylor for the trip password.", 'bad');
+    btn.textContent = 'Validate'; $('#kFld').classList.add('bad'); kNote("That's not it. Ask Taylor for the trip password.", 'bad');
     await kan($('#kFld'), [{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(3px)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out', fill: 'none' });
     kBusy = false; inp.select(); return;
   }
@@ -1371,13 +1376,17 @@ async function kCheck() {
   await kwait(260); const ck = $('#kCk');
   kan(ck, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 260, easing: kOUT });
   kan(ck.querySelector('path'), [{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 380, delay: 80, easing: kOUT });
-  kan(btn, [{ background: '#f08a4b', color: '#13232e' }, { background: '#1f4a50', color: '#9fd6df' }], { duration: 380 });
-  btn.textContent = '✓  Checked in'; kNote('✓ Password accepted', 'ok');
-  await kwait(520);
+  kan(btn, [{ background: '#f6a877', color: '#13232e' }, { background: '#9fd6df', color: '#13323a' }], { duration: 380 });
+  btn.textContent = '✓  Validated'; kNote('✓ Password accepted', 'ok');
+  // the ticket gets punched and stamped
+  kan($('#kHole'), [{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1.3)' }], { duration: 320, easing: 'ease-out' });
+  setTimeout(() => { kan($('#kStamp'), [{ opacity: 0, transform: 'rotate(12deg) scale(1.9)' }, { opacity: .85, transform: 'rotate(12deg) scale(.94)', offset: .75 }, { opacity: .85, transform: 'rotate(12deg) scale(1)' }], { duration: 380, easing: 'cubic-bezier(.3,0,.2,1)' });
+    setTimeout(() => kan($('#kPass'), [{ transform: 'rotate(-2deg)' }, { transform: 'rotate(-2deg) translateY(3px)' }, { transform: 'rotate(-2deg)' }], { duration: 220, easing: 'ease-out', fill: 'none' }), 300); }, 250);
+  await kwait(820);
   const me = who();
-  if (me) { kTitle("You're on"); kFrom(me); await kFlip(kPAX(me)); kBoardBar(); return; } // already know who this is
+  if (me) { kKick('VALIDATED'); kTitle('See you up there'); await kFlip(kPAX(me)); kBoardBar(); return; } // already know who this is
   // 2 · the stub flips over to show the names
-  kTitle("Who's flying?"); await kFlip(kNAMES()); kWire(); kNote('Tap your name'); kBusy = false;
+  kKick('STEP 2 OF 2'); kTitle('Whose ticket?'); await kFlip(kNAMES()); kWire(); kNote('Tap your name'); kBusy = false;
 }
 async function kFlip(html) {
   const st = $('#kStub');
@@ -1392,10 +1401,10 @@ async function kPick(c) { // 3 · pop + glow
   kan(c, [{ transform: 'scale(1)' }, { transform: 'scale(.93)' }, { transform: 'scale(1.06)', offset: .55 }, { transform: 'scale(1)' }], { duration: 560, easing: 'ease-out', fill: 'none' });
   await kwait(110); c.classList.add('on');
   kan(c, [{ boxShadow: 'inset 0 0 0 2px #6cb6d1, 0 0 0 rgba(108,182,209,0)' }, { boxShadow: 'inset 0 0 0 2px #6cb6d1, 0 0 18px rgba(108,182,209,.55)', offset: .4 }, { boxShadow: 'inset 0 0 0 2px #6cb6d1, 0 0 0 rgba(108,182,209,0)' }], { duration: 520, easing: 'ease-out', fill: 'none' });
-  const b = $('#kBoard'); b.disabled = false; b.textContent = 'Board as ' + c.dataset.n; kFrom(c.dataset.n);
+  const b = $('#kBoard'); b.disabled = false; b.textContent = 'Head up the hill';
 }
 async function kBoard(n) { // 4 · the name glides up into the passenger spot, all in one motion
-  kBusy = true; setName(n); kTitle("You're on"); kNote('Remembered on this phone');
+  kBusy = true; setName(n); kKick('VALIDATED'); kTitle('See you up there'); kNote('Remembered on this phone');
   const st = $('#kStub'), old = $('#kSv'), c = old.querySelector(`.kchip[data-n="${CSS.escape(n)}"]`), r0 = c.getBoundingClientRect(), h0 = st.offsetHeight;
   // the name list stays on top as a fading layer while the passenger panel takes its place underneath
   old.id = ''; Object.assign(old.style, { position: 'absolute', left: '0', right: '0', top: '0', zIndex: '2' });
@@ -1403,15 +1412,16 @@ async function kBoard(n) { // 4 · the name glides up into the passenger spot, a
   const bar = $('#kBar'), slab = seat.previousElementSibling; [pn, seat, lab, bar, slab].forEach(x => x.style.opacity = '0');
   const r1 = pn.getBoundingClientRect();
   // a copy of the big passenger name starts small, over the tapped name, and grows into place: no swap at the end
-  const fly = pn.cloneNode(true); fly.removeAttribute('id'); fly.className = 'kfly'; Object.assign(fly.style, { opacity: '1', font: getComputedStyle(pn).font, color: '#9fd6df', left: r1.left + 'px', top: r1.top + 'px', margin: '0' });
+  const fly = pn.cloneNode(true); fly.removeAttribute('id'); fly.className = 'kfly';
+  Object.assign(fly.style, { opacity: '1', font: getComputedStyle(pn).font, color: '#13323a', left: r1.left + 'px', top: r1.top + 'px', margin: '0', transformOrigin: '0 0' });
   document.body.appendChild(fly);
-  const s0 = 15 / r1.height, fw = fly.getBoundingClientRect().width, x0 = r0.left + r0.width / 2 - (fw * s0) / 2 - r1.left, y0 = r0.top + r0.height / 2 - (r1.height * s0) / 2 - r1.top;
+  const fb = fly.getBoundingClientRect(), s0 = 15 / fb.height, x0 = r0.left + r0.width / 2 - (fb.width * s0) / 2 - r1.left, y0 = r0.top + r0.height / 2 - (fb.height * s0) / 2 - r1.top;
   const D = 560;
   c.style.transition = 'none'; c.style.color = 'transparent';
   kan(old, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
   kan(st, [{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: D, fill: 'none' });
   kan(lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200 });
-  await kan(fly, [{ transform: `translate(${x0}px,${y0}px) scale(${s0})`, color: '#9fd6df' }, { transform: 'none', color: '#ffffff' }], { duration: D, easing: 'cubic-bezier(.5,0,.15,1)' });
+  await kan(fly, [{ transform: `translate(${x0}px,${y0}px) scale(${s0}) rotate(-2deg)`, color: '#13323a' }, { transform: 'rotate(-2deg)', color: '#e9f4f5' }], { duration: D, easing: 'cubic-bezier(.5,0,.15,1)' });
   pn.style.opacity = ''; fly.remove(); old.remove();
   [seat, slab].forEach(x => { x.style.opacity = ''; kan(x, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: kOUT }); });
   bar.style.opacity = ''; kan(bar, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: kOUT });
@@ -1419,12 +1429,12 @@ async function kBoard(n) { // 4 · the name glides up into the passenger spot, a
 }
 async function kBoardBar() { // 5 · a little plane flies the dotted route, then welcome aboard
   kBusy = true; const bar = $('#kBar');
-  bar.innerHTML = '<div class="kroute"><i></i></div><svg class="kplane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 15.5v-1.7L13.5 9V4.2a1.5 1.5 0 0 0-3 0V9L3 13.8v1.7l7.5-2.3v4.9L8.6 19.6V21l3.4-1 3.4 1v-1.4l-1.9-1.5v-4.9z" transform="rotate(90 12 12)"/></svg>';
+  bar.innerHTML = '<div class="kroute"><i></i></div><svg class="kplane" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 0v9"/><path d="M7 9h12"/><path d="M8 9v13h12v-5"/><path d="M8 22l-1 5"/></svg>';
   const W = bar.offsetWidth - 60 - 24;
   kan(bar.querySelector('.kroute i'), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1200, easing: 'cubic-bezier(.45,0,.3,1)' });
   await kan(bar.querySelector('.kplane'), [{ transform: 'translateX(0)' }, { transform: `translateX(${W}px)` }], { duration: 1200, easing: 'cubic-bezier(.45,0,.3,1)' });
   kan(bar.querySelector('.kroute'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }); await kan(bar.querySelector('.kplane'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
-  bar.insertAdjacentHTML('beforeend', '<div class="kfill"></div><div class="ktxt">Welcome aboard</div>');
+  bar.insertAdjacentHTML('beforeend', '<div class="kfill"></div><div class="ktxt">Lifts are open</div>');
   kan(bar.querySelector('.kfill'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
   await kan(bar.querySelector('.ktxt'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: kOUT });
   await kwait(450); gateClose();
@@ -1436,7 +1446,7 @@ if (!demo && !KEY && !LS.get('state', null)) gateOpen(KEY_LINK ? 'names' : undef
 if (!demo && !KEY && KEY_LINK) { // an invite link: check its password, then go straight to the names
   fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'check', k: KEY_LINK }) }).then(r => r.json()).then(j => {
     if (j.ok && j.valid) { setKey(KEY_LINK); load(); if (who() && !$('#kGate').hidden) gateClose(true); }
-    else if (j.ok && j.gate && !$('#kGate').hidden) { $('#kStub').innerHTML = kPW(); $('#kTtl').textContent = 'Check in'; kWire(); kNote('That invite link has an old password. Ask Taylor for the new one.', 'bad'); }
+    else if (j.ok && j.gate && !$('#kGate').hidden) { $('#kStub').innerHTML = kPW(); $('#kTtl').textContent = 'Grab your ticket'; $('#kKick').textContent = 'STEP 1 OF 2'; $('#kStamp').style.opacity = '0'; $('#kHole').style.transform = ''; kWire(); kNote('That invite link has an old password. Ask Taylor for the new one.', 'bad'); }
   }).catch(() => {});
 }
 // While typing, iPhone Safari lets the fixed nav float up above the keyboard when the page scrolls; hide it until the
