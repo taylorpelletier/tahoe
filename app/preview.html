@@ -703,6 +703,44 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
 .wkb{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;margin-top:8px;border:0;border-radius:10px;background:#16343a;box-shadow:inset 0 0 0 1px #6cb6d1;color:#9fd6df;font:600 13px 'Work Sans',sans-serif;cursor:pointer}
 .gsub{display:flex;align-items:center;gap:8px;padding:12px 14px 6px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.05em;color:#fff;border-top:1px solid #27465a}
 .gsub:first-child{border-top:0}.gsub .wi{width:15px;height:15px;color:#6cb6d1}.gsub small{margin-left:auto;font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#9fd6df}
+
+/* ---- check-in gate (trip password + who are you) ---- */
+#kGate{position:fixed;inset:0;z-index:90;background:#13232e;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#kGate[hidden]{display:none}
+#kGate .kin{max-width:440px;margin:0 auto;padding:calc(64px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom))}
+#kGate .kkick{font:600 12px 'Work Sans',sans-serif;letter-spacing:.22em;color:#6cb6d1}
+#kGate .kbig{font:400 56px/1 'Bebas Neue';margin:8px 0 22px;color:#fff}
+.kpass{position:relative;background:#1b3140;border-radius:20px;box-shadow:inset 0 0 0 1px #27465a;overflow:hidden;color:#fff}
+.kpass small{display:block;font:600 10.5px 'Work Sans',sans-serif;letter-spacing:.18em;color:#6cb6d1}
+.kpr{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 6px}
+.kpr b{font:400 48px/1 'Bebas Neue';font-weight:400}.kpl{color:#f08a4b;font-size:24px}
+.kpr2{display:flex;justify-content:space-between;padding:4px 18px 16px}.kpr2 span{font-weight:600;font-size:15px}
+.kperf{height:2px;background:repeating-linear-gradient(90deg,#2f5266 0 9px,transparent 9px 16px)}
+.kstub{position:relative;overflow:hidden;perspective:900px}
+.ksv{padding:16px 18px 18px}
+.kfld{position:relative;margin:8px 0 12px;height:50px;border-radius:12px;background:#13232e;box-shadow:inset 0 0 0 2px #6cb6d1;overflow:hidden;transition:box-shadow .25s}
+.kfld.bad{box-shadow:inset 0 0 0 2px #f6a877}
+.kfld input{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#fff;font:500 20px 'Work Sans',sans-serif;letter-spacing:.12em;padding:0 16px;outline:none;-webkit-text-security:disc;border-radius:12px}
+.kfld input::placeholder{color:#5f7d8c;letter-spacing:0;font-size:16px;-webkit-text-security:none}
+.kdots{position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;gap:7px;pointer-events:none}.kdots i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
+.kck{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;opacity:0;pointer-events:none}
+.kck path{fill:none;stroke:#9fd6df;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.kbtn{position:relative;height:50px;border-radius:14px;background:#f08a4b;color:#13232e;font:700 16px 'Work Sans',sans-serif;display:flex;align-items:center;justify-content:center;width:100%;border:0;overflow:hidden}
+.kbtn:disabled{opacity:.45}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kchip{position:relative;height:42px;border-radius:12px;background:#13232e;box-shadow:inset 0 0 0 1px #27465a;font:600 14px 'Work Sans',sans-serif;color:#fff;border:0;transition:background .3s,color .3s,box-shadow .3s}
+.kchip.on{background:#1f4a50;box-shadow:inset 0 0 0 2px #6cb6d1;color:#9fd6df}
+.kpax{display:flex;justify-content:space-between;align-items:flex-end}
+.kpax b{font:400 44px/1.05 'Bebas Neue';display:block;min-height:46px;font-weight:400}
+.kbar{position:relative;margin-top:14px;height:50px;border-radius:14px;background:#13232e;box-shadow:inset 0 0 0 2px #6cb6d1;overflow:hidden}
+.kbar .kfill{position:absolute;inset:0;background:#1f4a50;opacity:0}
+.kbar .ktxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 24px 'Bebas Neue';letter-spacing:.14em;color:#9fd6df}
+.kbar .kroute{position:absolute;left:44px;right:44px;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,#2f5366 0 5px,transparent 5px 10px)}
+.kbar .kroute i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#9fd6df 0 5px,transparent 5px 10px);clip-path:inset(0 100% 0 0)}
+.kbar .kplane{position:absolute;top:50%;left:30px;width:24px;height:24px;margin-top:-12px;color:#f08a4b}
+.knote{color:#7f9aa8;font-size:14px;text-align:center;margin-top:14px;min-height:20px}
+.knote.ok{color:#9fd6df}.knote.bad{color:#f6a877}
+.kfly{position:fixed;z-index:95;pointer-events:none;font:600 14px 'Work Sans',sans-serif;color:#9fd6df;transform-origin:0 0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -805,6 +843,20 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
 </section>
 </div>
 
+
+<div id="kGate" hidden aria-modal="true" role="dialog">
+  <div class="kin">
+    <div class="kkick">RENO · MAR 6–13</div>
+    <div class="kbig" id="kTtl">Check in</div>
+    <div class="kpass" id="kPass">
+      <div class="kpr"><div><small>FROM</small><b id="kFrom">BOS</b></div><div class="kpl">✈</div><div style="text-align:right"><small>TO</small><b>RNO</b></div></div>
+      <div class="kpr2"><div><small>TRIP</small><span>Tahoe '27</span></div><div><small>DATES</small><span>Mar 6–13</span></div><div><small>CREW</small><span id="kCrew">11</span></div></div>
+      <div class="kperf"></div>
+      <div class="kstub" id="kStub"></div>
+    </div>
+    <div class="knote" id="kNote"></div>
+  </div>
+</div>
 <nav><div class="in">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
   <a href="#crew" data-v="crew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-5-5-2 1 3 6-5 2-2-2-1 1z"/></svg>Flights</a>
@@ -1199,7 +1251,7 @@ async function fetchPics() {
   const urls = C.eat.spots.filter(p => p[5] && !p[6] && !have.has(p[5])).map(p => p[5]).concat(C.anytime.flatMap(x => x[2]).filter(x => x[3] && !x[4] && !have.has(x[3])).map(x => x[3])).concat((S.suggestions || []).map(x => x.site).filter(u => /^https?:\/\//i.test(u || '') && !have.has(u)));
   if (!urls.length) return;
   try {
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'images', urls }) });
+    const r = await apiFetch({ action: 'images', urls });
     const j = await r.json(); if (j.ok) { S = j.state; render(); }
   } catch (e) {}
 }
@@ -1222,7 +1274,9 @@ async function load() {
   if (wInFlight) return; // a save is on its way, and its answer brings everything up to date
   const ep = wEpoch;
   try {
-    const r = await fetch(API_URL); const j = await r.json();
+    const k0 = KEY, r = await apiFetch(); const j = await r.json();
+    if (j.locked) return locked(k0);
+    if (j.ok && !j.gate) gateClose(true);
     if (j.ok && ep === wEpoch && !wInFlight) { applyServer(j.state); fetchPics(); }
   } catch (e) { toast("Can't reach the shared list right now"); }
 }
@@ -1237,13 +1291,143 @@ async function send(body, local, redo) {
   const n = ++wSeq; wInFlight++; if (redo) pendingRedo.set(n, local);
   const done = () => { pendingRedo.delete(n); wInFlight--; wEpoch++; };
   try {
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    const k0 = KEY, r = await apiFetch(body);
     const j = await r.json(); done();
+    if (j.locked) return locked(k0);
     if (j.ok) { if (n > wApplied) { wApplied = n; applyServer(j.state); } }
     else { toast(j.error || 'Something went wrong'); if (!wInFlight) load(); }
   } catch (e) { done(); toast("Couldn't save. Check your connection."); if (!wInFlight) load(); }
 }
 
+/* ---- check-in gate ----
+   The backend can require a trip password (TRIP_PASSWORD in Code.gs's script properties). Each phone enters it once on a
+   boarding-pass screen, then picks its name; both are remembered (local storage, a cookie, IndexedDB and the address, the
+   same way the name is). A link with ?k=password skips the password and goes straight to the names. */
+let KEY = '';
+function keyCookie() { const m = /(?:^|;\s*)tahoe_key=([^;]*)/.exec(document.cookie); return m ? decodeURIComponent(m[1]) : ''; }
+function keyIDB(k) { try { const r = indexedDB.open('tahoe', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { try { const tx = r.result.transaction('kv', k === undefined ? 'readonly' : 'readwrite'), st = tx.objectStore('kv');
+  if (k !== undefined) st.put(k, 'key'); else { const g = st.get('key'); g.onsuccess = () => { if (g.result && !KEY) { KEY = g.result; LS.set('key', KEY); if (!$('#kGate').hidden) { gateClose(true); load(); } } }; } } catch (e) {} }; } catch (e) {} }
+function urlKey(k) { try { const u = new URL(location.href); if ((u.searchParams.get('k') || '') === k) return; if (k) u.searchParams.set('k', k); else u.searchParams.delete('k'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {} }
+function setKey(k) { KEY = k; LS.set('key', k); try { document.cookie = 'tahoe_key=' + encodeURIComponent(k) + ';max-age=' + (k ? 34560000 : 0) + ';path=/;SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : ''); } catch (e) {} keyIDB(k); urlKey(k); }
+const KEY_LINK = new URLSearchParams(location.search).get('k') || '';
+KEY = LS.get('key', '') || keyCookie() || '';
+if (!KEY && KEY_LINK && STANDALONE) KEY = KEY_LINK; // a pinned home-screen icon keeps the password in its address
+if (KEY) { LS.set('key', KEY); keyIDB(KEY); urlKey(KEY); } else keyIDB();
+function apiFetch(body) { // every call to the backend carries the trip password
+  if (!body) return fetch(API_URL + (KEY ? (API_URL.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(KEY) : ''));
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ k: KEY }, body)) });
+}
+function locked(k0) { // the backend turned us away: the password is missing or changed
+  if (k0 !== KEY) { if (KEY) load(); return; } // that request went out before this phone checked in; try again with the password
+  if (KEY) setKey(''); LS.set('state', null); gateOpen();
+}
+const kEZ = 'cubic-bezier(.45,0,.2,1)', kOUT = 'cubic-bezier(.2,.8,.2,1)';
+const kan = (el, kf, o) => el ? el.animate(kf, Object.assign({ duration: 400, easing: kEZ, fill: 'both' }, o)).finished.catch(() => {}) : Promise.resolve();
+const kwait = ms => new Promise(r => setTimeout(r, ms));
+const kPW = () => `<form class="ksv" id="kSv" autocomplete="off"><small>TRIP PASSWORD</small><div class="kfld" id="kFld"><input id="kPw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ask Taylor for it" aria-label="Trip password"><div class="kdots" id="kDots"></div><svg class="kck" id="kCk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><button class="kbtn" id="kGo" type="submit">Check in</button></form>`;
+const kNAMES = () => `<div class="ksv" id="kSv"><small>PASSENGER</small><div class="kgrid" id="kGrid">${(C.crew || []).map(n => `<button type="button" class="kchip" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div><button class="kbtn" id="kBoard" type="button" disabled style="margin-top:14px">Board</button></div>`;
+const kPAX = n => `<div class="ksv" id="kSv"><div class="kpax"><div><small>PASSENGER</small><b id="kPn">${esc(n)}</b></div><div style="text-align:right"><small>SEAT</small><b id="kSeat">${Math.max(1, (C.crew || []).indexOf(n) + 1)}</b></div></div><div class="kbar" id="kBar"></div></div>`;
+function kNote(t, cls) { const n = $('#kNote'); n.textContent = t; n.className = 'knote' + (cls ? ' ' + cls : ''); }
+function kTitle(t) { const tt = $('#kTtl'); if (tt.textContent === t) return; kan(tt, [{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).then(() => { tt.textContent = t; kan(tt, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: kOUT }); }); }
+function kFrom(n) { // the pass shows where this person flies from, once we know who they are
+  const f = (S.flights || []).find(x => crewName(x.name) === n), code = f && String(f.arrFrom || '').trim().toUpperCase().slice(0, 4);
+  if (!code || code === $('#kFrom').textContent) return; const el = $('#kFrom'); kan(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).then(() => { el.textContent = code; kan(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); });
+}
+let kBusy = false;
+function gateOpen(step) {
+  const g = $('#kGate'); if (!g.hidden) return; g.hidden = false; kBusy = false;
+  $('#kCrew').textContent = (C.crew || []).length || 11; $('#kTtl').textContent = step === 'names' ? "Who's flying?" : 'Check in'; $('#kFrom').textContent = 'BOS';
+  $('#kStub').innerHTML = step === 'names' ? kNAMES() : kPW(); kWire();
+  kNote(step === 'names' ? 'Tap your name to get in' : "You'll only do this once on this phone");
+}
+function gateClose(quiet) { const g = $('#kGate'); if (g.hidden) return; if (quiet) { g.hidden = true; return; }
+  kan($('#kPass'), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-16px) scale(.98)', opacity: 0 }], { duration: 480 });
+  kan(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260 }).then(() => { g.hidden = true; g.getAnimations().forEach(a => a.cancel()); $('#kPass').getAnimations().forEach(a => a.cancel()); }); }
+function kWire() {
+  const f = $('#kSv');
+  if (f && f.tagName === 'FORM') f.onsubmit = e => { e.preventDefault(); kCheck(); };
+  const grid = $('#kGrid'); if (grid) {
+    grid.onclick = e => { const c = e.target.closest('.kchip'); if (!c || kBusy) return; kPick(c); };
+    $('#kBoard').onclick = () => { const c = grid.querySelector('.kchip.on'); if (c && !kBusy) kBoard(c.dataset.n); };
+  }
+}
+async function kCheck() {
+  if (kBusy) return; const inp = $('#kPw'), val = inp.value.trim(); if (!val) { inp.focus(); return; }
+  kBusy = true; const btn = $('#kGo'); btn.textContent = 'Checking…'; $('#kFld').classList.remove('bad');
+  let good = false; try { const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'check', k: val }) }); const j = await r.json(); good = !!(j.ok && (j.valid || !j.gate)); } catch (e) { btn.textContent = 'Check in'; kBusy = false; kNote("Can't reach the trip right now. Try again in a moment.", 'bad'); return; }
+  if (!good) { // wrong: a little shake and a peach ring
+    btn.textContent = 'Check in'; $('#kFld').classList.add('bad'); kNote("That's not it. Ask Taylor for the trip password.", 'bad');
+    await kan($('#kFld'), [{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(3px)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out', fill: 'none' });
+    kBusy = false; inp.select(); return;
+  }
+  setKey(val); inp.blur(); load();
+  // 1 · accepted: the dots sweep into a check, the button turns teal
+  const n = Math.min(10, val.length), dots = $('#kDots'); inp.style.color = 'transparent'; inp.style.webkitTextFillColor = 'transparent'; inp.style.caretColor = 'transparent';
+  dots.innerHTML = '<i></i>'.repeat(n); const fw = $('#kFld').offsetWidth;
+  [...dots.children].forEach((d, i) => kan(d, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${fw / 2 - 16 - i * 16}px) scale(.3)`, opacity: 0 }], { duration: 380, delay: i * 25 }));
+  await kwait(260); const ck = $('#kCk');
+  kan(ck, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 260, easing: kOUT });
+  kan(ck.querySelector('path'), [{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 380, delay: 80, easing: kOUT });
+  kan(btn, [{ background: '#f08a4b', color: '#13232e' }, { background: '#1f4a50', color: '#9fd6df' }], { duration: 380 });
+  btn.textContent = '✓  Checked in'; kNote('✓ Password accepted', 'ok');
+  await kwait(900);
+  const me = who();
+  if (me) { kTitle("You're on"); kFrom(me); await kFlip(kPAX(me)); kBoardBar(); return; } // already know who this is
+  // 2 · the stub flips over to show the names
+  kTitle("Who's flying?"); await kFlip(kNAMES()); kWire(); kNote('Tap your name'); kBusy = false;
+}
+async function kFlip(html) {
+  const st = $('#kStub');
+  await kan($('#kSv'), [{ transform: 'rotateX(0)' }, { transform: 'rotateX(90deg)' }], { duration: 260, easing: 'cubic-bezier(.5,0,1,.6)' });
+  const h0 = st.offsetHeight; st.innerHTML = html; const h1 = st.scrollHeight;
+  kan(st, [{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 420, easing: kEZ, fill: 'none' });
+  await kan($('#kSv'), [{ transform: 'rotateX(-90deg)' }, { transform: 'rotateX(0)' }], { duration: 420, easing: kOUT });
+}
+async function kPick(c) { // 3 · pop + glow
+  $('#kGrid').querySelectorAll('.kchip.on').forEach(x => { if (x !== c) x.classList.remove('on'); });
+  if (c.classList.contains('on')) return;
+  kan(c, [{ transform: 'scale(1)' }, { transform: 'scale(.93)' }, { transform: 'scale(1.06)', offset: .55 }, { transform: 'scale(1)' }], { duration: 560, easing: 'ease-out', fill: 'none' });
+  await kwait(110); c.classList.add('on');
+  kan(c, [{ boxShadow: 'inset 0 0 0 2px #6cb6d1, 0 0 0 rgba(108,182,209,0)' }, { boxShadow: 'inset 0 0 0 2px #6cb6d1, 0 0 18px rgba(108,182,209,.55)', offset: .4 }, { boxShadow: 'inset 0 0 0 2px #6cb6d1, 0 0 0 rgba(108,182,209,0)' }], { duration: 520, easing: 'ease-out', fill: 'none' });
+  const b = $('#kBoard'); b.disabled = false; b.textContent = 'Board as ' + c.dataset.n; kFrom(c.dataset.n);
+}
+async function kBoard(n) { // 4 · the name glides up into the passenger spot
+  kBusy = true; setName(n); kTitle("You're on"); kNote('Remembered on this phone');
+  const c = $('#kGrid').querySelector(`.kchip[data-n="${CSS.escape(n)}"]`), r0 = c.getBoundingClientRect();
+  const fly = document.createElement('div'); fly.className = 'kfly'; fly.textContent = n; document.body.appendChild(fly);
+  const fr = fly.getBoundingClientRect(); fly.style.left = (r0.left + (r0.width - fr.width) / 2) + 'px'; fly.style.top = (r0.top + (r0.height - fr.height) / 2) + 'px';
+  c.style.color = 'transparent'; const f0 = fly.getBoundingClientRect();
+  document.querySelectorAll('#kGrid .kchip, #kBoard').forEach(x => kan(x, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 260 }));
+  await kwait(240);
+  const st = $('#kStub'), h0 = st.offsetHeight; st.innerHTML = kPAX(n); const h1 = st.scrollHeight; st.style.height = h0 + 'px';
+  const pn = $('#kPn'); pn.style.visibility = 'hidden'; kan($('#kSv').querySelector('small'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  await kan(st, [{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 480 }); st.style.height = ''; st.getAnimations().forEach(a => a.cancel());
+  const r1 = pn.getBoundingClientRect(), s = (r1.height * .82) / f0.height;
+  await kan(fly, [{ transform: 'none' }, { transform: `translate(${r1.left - f0.left}px,${r1.top - f0.top + r1.height * .06}px) scale(${s})` }], { duration: 560 });
+  pn.style.visibility = ''; kan(pn, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 }); kan(fly, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).then(() => fly.remove());
+  kan($('#kSeat'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300 });
+  await kwait(250); kBoardBar();
+}
+async function kBoardBar() { // 5 · a little plane flies the dotted route, then welcome aboard
+  kBusy = true; const bar = $('#kBar');
+  bar.innerHTML = '<div class="kroute"><i></i></div><svg class="kplane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 15.5v-1.7L13.5 9V4.2a1.5 1.5 0 0 0-3 0V9L3 13.8v1.7l7.5-2.3v4.9L8.6 19.6V21l3.4-1 3.4 1v-1.4l-1.9-1.5v-4.9z" transform="rotate(90 12 12)"/></svg>';
+  const W = bar.offsetWidth - 60 - 24;
+  kan(bar.querySelector('.kroute i'), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1600, easing: 'cubic-bezier(.45,0,.3,1)' });
+  await kan(bar.querySelector('.kplane'), [{ transform: 'translateX(0)' }, { transform: `translateX(${W}px)` }], { duration: 1600, easing: 'cubic-bezier(.45,0,.3,1)' });
+  kan(bar.querySelector('.kroute'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }); await kan(bar.querySelector('.kplane'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+  bar.insertAdjacentHTML('beforeend', '<div class="kfill"></div><div class="ktxt">Welcome aboard</div>');
+  kan(bar.querySelector('.kfill'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  await kan(bar.querySelector('.ktxt'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: kOUT });
+  await kwait(800); render(); gateClose();
+}
+// first visit with nothing stored: show the gate right away (it closes by itself if the trip has no password)
+if (!demo && !KEY && !LS.get('state', null)) gateOpen(KEY_LINK ? 'names' : undefined);
+if (!demo && !KEY && KEY_LINK) { // an invite link: check its password, then go straight to the names
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'check', k: KEY_LINK }) }).then(r => r.json()).then(j => {
+    if (j.ok && j.valid) { setKey(KEY_LINK); load(); if (who() && !$('#kGate').hidden) gateClose(true); }
+    else if (j.ok && j.gate && !$('#kGate').hidden) { $('#kStub').innerHTML = kPW(); $('#kTtl').textContent = 'Check in'; kWire(); kNote('That invite link has an old password. Ask Taylor for the new one.', 'bad'); }
+  }).catch(() => {});
+}
 // While typing, iPhone Safari lets the fixed nav float up above the keyboard when the page scrolls; hide it until the
 // field loses focus (keyboard closed)
 { const typing = el => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range|color|file)$/i.test(el.type)) || el.isContentEditable);
@@ -1501,7 +1685,7 @@ document.querySelectorAll('[data-look]').forEach(b => b.onclick = async () => {
   if (demo) { msg.textContent = 'Lookups work once the app is connected.'; return; }
   b.disabled = true; msg.textContent = 'Looking up ' + num.toUpperCase() + ' on ' + (dir === 'arr' ? 'Sat 3/6' : 'Sat 3/13') + '…';
   try {
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lookup', number: num, dir, airport: FA }) });
+    const r = await apiFetch({ action: 'lookup', number: num, dir, airport: FA });
     const j = await r.json();
     if (!j.ok) msg.textContent = j.error + '. You can type the details below instead.';
     else if (!j.result) msg.textContent = 'No ' + num.toUpperCase() + (dir === 'arr' ? ' into ' + FA + ' on 3/6' : ' out of ' + FA + ' on 3/13') + ' yet. Type the details below instead.';
