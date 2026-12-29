@@ -704,6 +704,54 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
 .gsub{display:flex;align-items:center;gap:8px;padding:12px 14px 6px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.05em;color:#fff;border-top:1px solid #27465a}
 .gsub:first-child{border-top:0}.gsub .wi{width:15px;height:15px;color:#6cb6d1}.gsub small{margin-left:auto;font-family:'Work Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#9fd6df}
 
+
+/* ---- color rule (preview) ----
+   Orange = the main thing to tap on a screen, plus the nav's current tab, the countdown and open to-do icons.
+   Teal = everything else you can tap, and states like booked / selected / done.
+   Peach on rust = needs attention (missing parking, SFO, still-to-do).
+   White and gray = labels, names, times: never orange. */
+html.nx .head .kick span[style*="--sun"]{color:#dbe7ee!important}
+html.nx #homeTodo .hsec .sub span[style*="--sun"],html.nx #homeTodo .hsec .sub b{color:#9db4bf!important}
+html.nx .todo .open .tc{color:#9fd6df}
+html.nx .xall,html.nx .xclr,html.nx .xsort,html.nx .dchg,html.nx .dbox .dadd button{color:#9fd6df}
+html.nx #xAdd .plus,html.nx .xghost .plus,html.nx .addf .plus,html.nx #sugBtn .plus,html.nx #evAdd .plus,html.nx #gForm .plus,html.nx #resAdd .plus{color:inherit}
+html.nx .xbk,html.nx .xtag.bk,html.nx .tg.bk{background:#16343a;color:#9fd6df;box-shadow:inset 0 0 0 1px #6cb6d1}
+html.nx .xts em{color:#e6eef2}
+html.nx .xetx,html.nx .xdtix,html.nx .xf.xfi,html.nx .xdk b{color:#9fd6df}
+html.nx .xf.o{color:#9fd6df;background:#16343a;border-color:#1f4a50}
+html.nx .xtips li::before{background:#6cb6d1}
+html.nx .dcl a.r,html.nx .dcl a.bd,html.nx .dcl a.hp,html.nx .dcl a.tbd,html.nx .dcl a.need,html.nx .dcl a.r time,html.nx .dcl a.bd time,html.nx .dcl a.hp time,html.nx .dcl a.tbd time,html.nx .dcl a.need time{color:#e6eef2}
+html.nx .dcl a.r .wi,html.nx .dcl a.bd .wi,html.nx .dcl a.hp .wi,html.nx .dcl a.tbd .wi,html.nx .dcl a.need .wi{color:#9db4bf}
+html.nx .dcl .dg:first-child a.o,html.nx .it.o{color:#e6eef2;box-shadow:inset 0 0 0 1px #3b6175}
+html.nx .dcl a.o .wp,html.nx .it.o .wp{color:#9db4bf;outline-color:#3b6175}
+html.nx .av[style*="#c9d6d9"],html.nx #cars .car.open{color:#9db4bf!important;outline-color:#3b6175!important}
+html.nx .pk.no{color:#ffc39c;box-shadow:inset 0 0 0 1px rgba(246,168,119,.4)}
+html.nx .pk.no i,html.nx .pkp.no{color:#ffc39c;outline-color:#a06a4a}
+html.nx .apt.sfo{color:#ffc39c;box-shadow:inset 0 0 0 1.5px #a06a4a}
+html.nx .bdpill{background:#16343a;color:#9fd6df;box-shadow:inset 0 0 0 1px #1f4a50;padding:0 9px}
+html.nx .bdpill svg{stroke:#9fd6df}
+html.nx #v-house .lb-kick{color:#6cb6d1}
+html.nx .stay-l{color:#9db4bf}
+html.nx .gh .co{color:#9db4bf}
+html.nx .bar div,html.nx .gptr i{background:#6cb6d1}
+html.nx .gpn b{color:#9fd6df}
+/* small labels a shade brighter */
+html.nx #v-events .xsh h2 small{color:#93abb8;font-size:12.5px}
+html.nx .slot button small{color:#8fa6b2}
+
+.wn{margin:16px 0 2px;background:#1b3140;border-radius:16px;box-shadow:inset 0 0 0 1px #27465a;overflow:hidden}
+.wnh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 7px}.wnh b{font:400 22px 'Bebas Neue',sans-serif;letter-spacing:.03em;color:#fff}.wnh span{font:600 12px 'Work Sans',sans-serif;color:#9fd6df}
+.wnr{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid #23404f;font:500 13.5px 'Work Sans',sans-serif;color:#dbe7ee;text-decoration:none}
+.wnr .a{width:28px;height:28px;border-radius:50%;background:#2a4a5c;box-shadow:inset 0 0 0 1.5px #6cb6d1;display:flex;align-items:center;justify-content:center;font:600 12px 'Work Sans',sans-serif;flex:none;color:#fff}
+.wnr .wt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wnr b{font-weight:600;color:#fff}.wnr em{font-style:normal;color:#9db4bf;margin-left:auto;font-size:12px;white-space:nowrap;flex:none;padding-left:6px}
+.wnm{display:block;width:100%;border:0;border-top:1px solid #23404f;background:none;color:#9fd6df;font:600 13.5px 'Work Sans',sans-serif;padding:11px 0;cursor:pointer}
+
+.fyou{background:#1b3140;border-radius:18px;box-shadow:inset 0 0 0 1px #27465a;padding:16px;margin-bottom:12px}
+.fyou b{display:block;font:600 18px 'Work Sans',sans-serif;color:#fff}.fyou p{color:#9db4bf;font-size:14px;line-height:1.45;margin:4px 0 12px}
+.fyb{width:100%;height:46px;border:0;border-radius:13px;background:#f08a4b;color:#13232e;font:700 15px 'Work Sans',sans-serif;cursor:pointer}
+.fothers{display:flex;align-items:center;padding:0 4px 16px;color:#9db4bf;font-size:13.5px}
+.fothers .fface{width:30px;height:30px;border-radius:50%;border:0;margin-right:-8px;background:#13232e;color:#9db4bf;font:600 11.5px 'Work Sans',sans-serif;outline:1.5px dashed #3b6175;outline-offset:-1.5px;box-shadow:0 0 0 2px #13232e;cursor:pointer;flex:none}
+.fothers span{margin-left:18px}
 /* ---- check-in gate (trip password + who are you) ---- */
 #kGate{position:fixed;inset:0;z-index:90;background:#13232e;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #kGate[hidden]{display:none}
@@ -759,6 +807,7 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
   <div class="head"><div class="kick">Squaw Valley 2027 · <span style="color:var(--sun)" id="hPhase">Lake Tahoe</span></div><h1>Company About Business</h1><div style="font-size:12px;letter-spacing:.28em;color:var(--muted);margin-top:6px">ANNUAL RETREAT</div><svg class="htopo" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polyline points="179,95 180,99 179,102 176,105 172,108 168,110 164,111 159,112 154,111 150,110 146,109 142,109 137,110 131,110 125,109 121,106 120,102 122,98 125,95 127,92 128,90 129,87 131,84 134,82 137,80 141,78 145,76 150,74 156,73 161,75 164,79 165,83 166,86 168,88 171,90 176,92 179,95"/><polyline points="206,95 207,102 203,108 195,112 187,116 180,119 173,121 165,123 157,123 150,122 143,122 135,123 125,124 114,124 104,121 99,115 100,107 105,100 110,95 112,91 112,86 112,80 114,75 118,70 125,66 132,63 141,60 150,58 160,59 168,62 173,69 175,75 177,80 182,83 190,85 200,89 206,95"/><polyline points="235,95 234,105 224,113 211,119 199,123 189,126 181,130 171,134 161,136 150,137 139,137 126,138 112,139 96,138 85,132 80,122 84,111 91,102 97,95 98,89 95,82 92,73 94,63 101,56 112,51 124,47 137,45 150,45 163,47 174,52 181,60 185,67 190,72 200,76 213,80 227,86 235,95"/><polyline points="263,95 258,108 242,117 224,123 208,128 198,133 189,140 178,147 165,152 150,154 134,155 117,155 99,154 81,150 69,140 66,127 71,114 79,103 83,95 80,87 73,76 68,63 70,50 82,41 99,36 117,34 134,34 150,34 165,37 179,43 189,50 197,58 207,63 222,67 240,73 256,82 263,95"/><polyline points="288,95 276,110 255,120 232,127 216,132 207,140 199,151 187,163 170,171 150,175 129,174 108,172 88,167 69,159 57,147 54,132 60,117 66,105 66,95 58,84 46,70 40,53 46,37 64,27 88,23 111,24 132,25 150,27 168,28 184,32 199,39 212,46 227,52 247,58 268,66 285,79 288,95"/><polyline points="307,95 289,111 264,123 240,130 225,137 218,149 212,166 198,182 176,193 150,196 124,192 101,185 80,176 61,166 48,152 44,136 46,120 48,107 43,95 29,81 15,62 11,42 23,24 49,15 80,14 107,17 130,20 150,20 170,19 191,19 212,24 231,31 251,39 273,48 294,60 308,76 307,95"/><polyline points="319,95 298,112 271,124 250,133 239,145 235,162 228,185 210,205 182,216 150,215 121,206 96,194 75,182 56,170 41,156 32,140 28,125 24,110 13,95 -3,77 -16,55 -15,31 4,14 38,6 75,8 105,13 129,15 150,11 174,5 201,2 228,5 252,14 275,25 297,38 316,55 325,74 319,95"/><polyline points="327,95 306,113 282,127 265,139 258,155 255,179 246,206 222,228 187,237 150,231 118,215 93,199 72,185 51,174 30,162 14,147 3,131 -7,114 -21,95 -36,73 -45,48 -37,23 -9,6 32,1 72,5 103,10 127,8 150,-1 179,-13 212,-19 246,-16 274,-4 297,13 316,31 330,51 335,73 327,95"/><polyline points="334,95 318,115 300,131 287,148 283,169 279,198 265,227 234,248 192,253 150,240 117,220 93,200 70,188 43,180 15,171 -11,157 -30,139 -44,118 -56,95 -66,70 -67,42 -50,18 -16,2 29,-1 70,2 100,4 124,-3 150,-20 185,-37 226,-44 265,-37 294,-19 314,4 327,27 337,50 341,73 334,95"/></svg></div>
   <div class="body">
     <div id="homeHero"></div>
+    <div id="homeNew"></div>
     <div id="homeTodo"></div>
     <div><h2 class="h2">The week</h2>
       <div class="ds" id="weekTl"></div></div>
@@ -1452,6 +1501,39 @@ if (!demo && !KEY && KEY_LINK) { // an invite link: check its password, then go 
     else if (j.ok && j.gate && !$('#kGate').hidden) { $('#kStub').innerHTML = kPW(); $('#kTtl').textContent = 'Grab your ticket'; $('#kKick').textContent = 'STEP 1 OF 2'; $('#kStamp').style.opacity = '0'; $('#kHole').style.transform = ''; kWire(); kNote('That invite link has an old password. Ask Taylor for the new one.', 'bad'); }
   }).catch(() => {});
 }
+/* ---- since you last looked ----
+   What other people added since this phone last had the app open: flights, bookings, dinners, groceries, events,
+   suggestions, cars and parking. The "last looked" time is saved when the app goes to the background, so the card
+   stays put for the whole visit and starts fresh next time. Nothing new: no card. */
+const SEEN0 = (() => { const v = +LS.get('seen', 0); return v || 0; })();
+if (!SEEN0) LS.set('seen', Date.now()); // first visit: nothing is "new" yet
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') LS.set('seen', Date.now()); });
+addEventListener('pagehide', () => LS.set('seen', Date.now()));
+let newOpen = false;
+function newsList() {
+  if (!SEEN0) return [];
+  const me = String(who() || '').toLowerCase(), out = [], t = v => Date.parse(v) || 0, by = n => String(n || '').trim(), mine = n => by(n).toLowerCase() === me;
+  const add = (who_, when, html, go) => { if (!who_ || mine(who_) || !(when > SEEN0)) return; out.push({ who: crewName(by(who_)), when, html, go }); };
+  (S.flights || []).forEach(f => add(f.name, t(f.updated), `<b>${esc(crewName(f.name))}</b> added flights${f.arrFrom ? ' · ' + esc(String(f.arrFrom).toUpperCase()) + ' → ' + esc(f.airport || 'RNO') : ''}`, 'crew'));
+  (S.reservations || []).forEach(r => add(r.by, t(r.updated), `<b>${esc(crewName(r.by))}</b> booked ${esc(r.place)}${+r.day ? ' · ' + DOW(+r.day) + (r.time ? ' ' + esc(String(r.time).replace(':00', '')) : '') : ''}`, 'events'));
+  (S.dinners || []).forEach(d => add(d.by, t(d.updated), `<b>${esc(crewName(d.by))}</b> planned ${DOW(+d.day)} dinner${d.dish ? ' · ' + esc(d.dish) : d.place ? ' · ' + esc(d.place) : ''}`, 'home'));
+  (S.events || []).forEach(e => add(e.by, t(e.updated), `<b>${esc(crewName(e.by))}</b> added ${esc(e.title || 'an event')}${+e.day ? ' · ' + DOW(+e.day) : ''}`, 'events'));
+  (S.suggestions || []).forEach(x => add(x.by, t(x.updated), `<b>${esc(crewName(x.by))}</b> suggested ${esc(x.name)}`, 'events'));
+  (S.cars || []).forEach(c => add(c.driver, t(c.updated), `<b>${esc(crewName(c.driver))}</b> added car ${esc(c.n)}${c.company ? ' · ' + esc(c.company) : ''}`, 'crew'));
+  (S.parking || []).forEach(k => add(k.by, t(k.updated), `<b>${esc(crewName(k.by))}</b> sorted parking for car ${esc(k.n)}`, 'mountain'));
+  // groceries: one line per person
+  const g = {}; (S.groceries || []).forEach(x => { const w = by(x.who), a = t(x.added); if (!w || mine(w) || !(a > SEEN0) || /^tmp/.test(x.id)) return; (g[w] = g[w] || []).push(a); });
+  Object.keys(g).forEach(w => { const n = g[w].length; add(w, Math.max(...g[w]), `<b>${esc(crewName(w))}</b> added ${n === 1 ? 'a grocery item' : n + ' groceries'}`, 'list'); });
+  return out.sort((a, b) => b.when - a.when);
+}
+function ago(ms) { const m = Math.max(1, Math.round((Date.now() - ms) / 6e4)); if (m < 60) return m + 'm'; const h = Math.round(m / 60); if (h < 24) return h + 'h'; const d = Math.round(h / 24); return d === 1 ? 'yest.' : d + 'd'; }
+function renderNew() {
+  const box = $('#homeNew'); if (!box) return; const L = NEWX ? newsList() : [];
+  if (!L.length) { box.innerHTML = ''; return; }
+  const show = newOpen ? L : L.slice(0, 4);
+  box.innerHTML = `<div class="wn"><div class="wnh"><b>Since you last looked</b><span>${L.length} new</span></div>${show.map(x => `<a class="wnr" href="#${x.go}"><span class="a">${esc(x.who[0] || '?')}</span><span class="wt">${x.html}</span><em>${ago(x.when)}</em></a>`).join('')}${L.length > 4 ? `<button type="button" class="wnm" id="wnMore">${newOpen ? 'Show less' : 'Show all ' + L.length}</button>` : ''}</div>`;
+  const m = $('#wnMore'); if (m) m.onclick = () => { newOpen = !newOpen; renderNew(); };
+}
 // While typing, iPhone Safari lets the fixed nav float up above the keyboard when the page scrolls; hide it until the
 // field loses focus (keyboard closed)
 { const typing = el => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range|color|file)$/i.test(el.type)) || el.isContentEditable);
@@ -1611,7 +1693,11 @@ function renderCrew() {
     return `<button class="prow" data-edit="${esc(p.name)}" aria-label="Edit ${esc(p.name)}'s flights"><div class="av">${ini(p.name)}</div><div style="flex:1"><b>${esc(p.name)}</b>${aptTag(p.airport || ap(p.name))}${badge}<div class="sub" style="font-size:12px">${route}</div></div><div>${moved ? `<span class="was">${t12(sc)}</span>` : ''}<div class="time">${tm ? (mode === 'arr' ? ICO_LAND : ICO_TAKE) : ''}${NEWX && tm ? flipHTML(t12(tm)) : t12(tm)}</div></div></button>`;
   };
   const html = groups.map(g => `<div class="card"><div class="gh">${esc(g.label)}</div><div class="list">${g.ppl.map(person).join('')}</div></div>`);
-  if (missing.length) html.push(`<div class="card"><div class="gh" style="background:#fff4ec">Still need to add flights<span style="color:#b34a14">${missing.length} of ${C.crew.length}</span></div><div class="list">${missing.map(n => `<div class="row" style="padding:10px 14px"><div class="av" style="background:#c9d6d9">${ini(n)}</div><b style="flex:1">${esc(n)}${aptTag(ap(n))}</b><button class="addf" data-edit="${esc(n)}"><span class="plus">+</span> Add flights</button></div>`).join('')}</div></div>`);
+  if (missing.length && NEWX) { // your own nudge first (gently), then everyone else as a row of faces
+    const me = crewName(who() || ''), meMissing = missing.includes(me), others = missing.filter(n => n !== me);
+    if (meMissing) html.push(`<div class="fyou"><b>Add your flights</b><p>Whenever you've booked, pop them in here so we can sort out rides and cars.</p><button class="fyb" data-edit="${esc(me)}">+ Add flights</button></div>`);
+    if (others.length) html.push(`<div class="fothers">${others.map(n => `<button class="fface" data-edit="${esc(n)}" aria-label="Add flights for ${esc(n)}">${ini(n)}</button>`).join('')}<span>${meMissing ? 'Still waiting on ' + others.length + (others.length === 1 ? ' other' : ' others') : others.length + ' still to add flights'}</span></div>`);
+  } else if (missing.length) html.push(`<div class="card"><div class="gh" style="background:#fff4ec">Still need to add flights<span style="color:#b34a14">${missing.length} of ${C.crew.length}</span></div><div class="list">${missing.map(n => `<div class="row" style="padding:10px 14px"><div class="av" style="background:#c9d6d9">${ini(n)}</div><b style="flex:1">${esc(n)}${aptTag(ap(n))}</b><button class="addf" data-edit="${esc(n)}"><span class="plus">+</span> Add flights</button></div>`).join('')}</div></div>`);
   const ck = S.flights.map(f => Date.parse(f.checked)).filter(n => !isNaN(n)).sort((a, b) => b - a)[0];
   if (ck) { const m = Math.round((Date.now() - ck) / 6e4); html.push(`<div class="sub" style="text-align:center">Flight times checked ${m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' hr' : Math.round(m / 1440) + ' days'} ago · updates automatically</div>`); }
   $('#groups').innerHTML = html.join('');
@@ -3235,7 +3321,7 @@ function schedTimes() {
     if (d < from && f[k + 'Sched'] && f[k + 'Time'] !== f[k + 'Sched'] && !/delay|cancel/i.test(f[k + 'Status'] || '')) f[k + 'Time'] = f[k + 'Sched'];
   }));
 }
-function render() { schedTimes(); renderHome(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
+function render() { schedTimes(); renderHome(); renderNew(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
 function route() {
   let v = (location.hash || '#home').slice(1); if (NEWX && v === 'eat') v = 'events';
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
