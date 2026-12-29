@@ -235,6 +235,7 @@ html.kbd nav{visibility:hidden;pointer-events:none}
 .nx .time .ft .dn b,.nx .time .ft .fd b{bottom:0;background:linear-gradient(180deg,rgba(150,176,190,.6) 50%,rgba(208,224,231,.9) 54%,#eaf2f5 60%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nx .time .ft .fu{transform-origin:50% 100%;z-index:3;visibility:hidden}.nx .time .ft .fd{transform-origin:50% 0;z-index:3;visibility:hidden}
 .nx .time .ft .up b,.nx .time .ft .fu b,.nx .time .ft .dn b,.nx .time .ft .fd b{background:none;color:#fff} /* plain white, no split line; only the flip shows the board */
+.seat{position:relative;isolation:isolate} /* keeps the drawn ring and fill pinned to their seat while they fade */
 .seat.ring,.seat.on.ring{position:relative;isolation:isolate;background:#22404f;color:#9fc3cf;box-shadow:inset 0 0 0 1.5px #3b6175}
 .seat .sfill{position:absolute;inset:0;border-radius:50%;background:#1f4a50;z-index:-1;opacity:0}
 .seat .sring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
