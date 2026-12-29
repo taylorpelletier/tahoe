@@ -2417,6 +2417,14 @@ function makeDrift(d,i){
     return {hit,x:7+101*rand(),speed:38+32*size+rand()*9,r:.37+.84*size*size,
       alpha:.36+.54*rand(),phase:rand()*6.283};
   });
+  // (app) cyclic flakes: each repeats every P seconds at a fresh x, so the snow can keep going after the piles settle
+  const cyc=(count,P)=>Array.from({length:count},(_,j)=>{const size=rand();return {j:j/count,o:rand()*P,P,seed:rand()*1000,
+    speed:38+32*size+rand()*9,r:.37+.84*size*size,alpha:.36+.54*rand(),phase:rand()*6.283}});
+  const idle=cyc([8,11,14][i],3.4), past=cyc([20,28,36][i],6);
+  const fr=v=>v-Math.floor(v), hx=(c,f)=>fr(Math.sin(c*12.9898+f.seed)*43758.5453);
+  // how much of each kind is falling at time t: the after-storm snowfall fades in as the storm ends;
+  // the fall-past flakes run at full strength during the storm, then ease down to a light flurry
+  const kIdle=t=>ease((t-6)/2.5), kPast=t=>1-.55*ease((t-6.5)/2.5);
   return function frame(t){
     const u=clamp((t-.58)/[6.12,7.05,7.92][i]);
     const p=clamp(u+.045*Math.sin(6.283185307*u)+.017*Math.sin(12.566370614*u));
@@ -2464,9 +2472,23 @@ function makeDrift(d,i){
       const alpha=f.alpha*ease((y+92)/22)*ease(left*23)*ease(t*4);
       snow.push([x,y,f.r,alpha]);
     }
+    const sway=(f,x0,tt)=>x0+4*Math.sin(2.7*tt+f.phase)+3*Math.sin(1.6*tt)+2*Math.sin(4*tt+f.phase);
+    for(const f of idle){
+      const c=Math.floor((t-f.o)/f.P), s=t-f.o-c*f.P, left=3-s; if(left<0||f.j>=kIdle(f.o+c*f.P))continue;
+      const x0=7+101*hx(c,f), hit=t+left, x=sway(f,x0,t), tx=sway(f,x0,hit);
+      const y=height(x)+(height(tx)-height(x))*ease(left*3)-left*f.speed; if(y< -92)continue;
+      snow.push([x,y,f.r,f.alpha*ease((y+92)/22)*ease(left*23)]);
+    }
+    const fall=[];
+    for(const f of past){
+      const c=Math.floor((t-f.o)/f.P), s=t-f.o-c*f.P; if(f.j>=kPast(f.o+c*f.P))continue;
+      const y=-92+s*f.speed*.9; if(y>96)continue;
+      const x=sway(f,-4+123*hx(c,f),t);
+      fall.push([x,y,f.r*.9,f.alpha*.8*ease((y+92)/22)*ease((96-y)/56)*ease(t*4)]);
+    }
     let path='M '+a.slice(0,2).join(' ');
     for(let j=2;j<a.length;j+=6)path+=' C '+a.slice(j,j+6).map(v=>v.toFixed(4)).join(' ');
-    return {path:finish?d:path+' Z',snow,opacity:ease(u*8),scale:.16+.84*p};
+    return {path:finish?d:path+' Z',snow,fall,opacity:ease(u*8),scale:.16+.84*p};
   }
 }
 // Inputs are numeric inches. Keep formatting and unit conversion in the app.
@@ -2500,9 +2522,15 @@ function mountSnow(host, level, {animate=true}={}) {
   });
   function draw(t){
     const f=frame(t);
+    if(f.path!==lastD){lastD=f.path;
     path.setAttribute('d',f.path);
     path.style.opacity=f.opacity;
-    for(const [el,key,value] of attrs)el.setAttribute(key,value*f.scale);
+    for(const [el,key,value] of attrs)el.setAttribute(key,value*f.scale);}
+    (f.fall||[]).forEach(([x,y,r,opacity],j)=>{
+      if(!front[j]){const c=doc.createElementNS(svg.namespaceURI,'circle');c.setAttribute('fill','#f3faff');svg.appendChild(c);front.push(c);}
+      const c=front[j];c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);c.setAttribute('opacity',opacity);
+    });
+    for(let j=(f.fall||[]).length;j<front.length;j++)front[j].setAttribute('opacity',0);
     f.snow.forEach(([x,y,r,opacity],j)=>{
       if(!pool[j]){
         const c=doc.createElementNS(svg.namespaceURI,'circle');
@@ -2513,7 +2541,8 @@ function mountSnow(host, level, {animate=true}={}) {
     });
     for(let j=f.snow.length;j<pool.length;j++)pool[j].setAttribute('opacity',0);
   }
-  let id=0, first, observer, disposed=false, done=false;
+  let id=0, first, observer, disposed=false, done=false, lastD='';
+  const front=[];
   const motion=win.matchMedia('(prefers-reduced-motion: reduce)');
   function stop(){
     win.cancelAnimationFrame(id);
@@ -2524,15 +2553,14 @@ function mountSnow(host, level, {animate=true}={}) {
     if(disposed || done)return;
     done=true;stop();draw(duration);
     for(const c of pool)c.remove();
-    pool.length=0;
+    pool.length=0;for(const c of front)c.remove();front.length=0;
   }
   function onMotion(){if(motion.matches)finish()}
   function tick(now){
     if(disposed || done)return;
     first ??= now;
     const t=(now-first)/1000;
-    if(t>=duration)return finish();
-    draw(t);id=win.requestAnimationFrame(tick);
+    if(host.offsetParent!==null&&!doc.hidden)draw(t);id=win.requestAnimationFrame(tick);
   }
   function start(){
     if(disposed || done || id)return;
