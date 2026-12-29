@@ -3500,9 +3500,9 @@ function xSheetHTML(key, ghost) {
   const primary = mod ? `<a class="xb mod two" href="${esc(mod)}" target="_blank" rel="noopener"><span><b>Modify${X_EXT}</b><small>${esc(xVia(mod, it.name) || 'Reservation')}</small></span></a>`
     : r0 ? `<button type="button" class="xb mod two" data-xedit="${esc(r0.id)}"><span><b>Edit</b><small>Booking</small></span></button>`
     : it.home ? `<button type="button" class="xb main" data-xhouse>See the house</button>`
-    : it.kind === 'event' ? '' : `<button type="button" class="xb main" data-xplan>${X_CAL}${it.takeout ? 'Plan takeout' : 'Plan it'}</button>`;
+    : it.kind === 'event' ? '' : it.takeout ? `<button type="button" class="xb main two" data-xplan><span><b>Plan</b><small>Takeout</small></span></button>` : `<button type="button" class="xb main" data-xplan>${X_CAL}Plan it</button>`;
   // always in this order: Website/Details, Directions, then Reserve/Tickets/Call, then Plan it (or the booking/house button)
-  const btns = [it.takeout && it.order ? '' : web, dir, bookBtn, primary].filter(Boolean);
+  const btns = [web, dir, bookBtn, primary].filter(Boolean);
   const loc = xApresLoc(it), onMtn = loc === 'Base area' || loc === 'Mid-mountain';
   const facts = [it.kind === 'event' ? `${X_CAL}${DOW(it.day)} 3/${it.day}${it.time ? ' · ' + esc(it.time) : ''}` : onMtn ? MTN_ICO + esc(loc) : loc && X.ctx === 'apres' ? DRIVE_ICO + esc(loc) : it.drive ? (it.home ? HOME_ICO : DRIVE_ICO) + esc(it.drive) : '', it.price ? esc(it.price) : '']
     .filter(Boolean).map(x => `<span class="xf">${x}</span>`).join('')
