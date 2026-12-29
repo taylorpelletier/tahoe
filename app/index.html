@@ -2520,11 +2520,11 @@ function bpAnim(slid) {
     svg.innerHTML = `<circle cx="10.5" cy="10.5" r="9.75" fill="none" stroke="#6cb6d1" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="${T}"/><circle cx="10.5" cy="10.5" r="9.75" fill="none" stroke="#e3f5f8" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6 ${C}" stroke-dashoffset="6" transform="${T}" style="opacity:0;filter:drop-shadow(0 0 1.5px rgba(159,214,223,.8))"/>`;
     s.append(fill, svg); const [ring, tip] = svg.querySelectorAll('circle'), o = (d, x) => Object.assign({ fill: 'both', delay: d }, x);
     ring.animate([{ strokeDashoffset: C }, { strokeDashoffset: 0 }], o(d0, { duration: RD, easing: ease }));
-    ring.animate([{ filter: 'drop-shadow(0 0 0px #6cb6d1)' }, { filter: 'drop-shadow(0 0 3px #9fd6df)', offset: .85 }, { filter: 'drop-shadow(0 0 0px #6cb6d1)' }], o(d0, { duration: RD + 400 }));
+    ring.animate([{ filter: 'drop-shadow(0 0 0px #6cb6d1)' }, { filter: 'drop-shadow(0 0 2px #9fd6df)', offset: .5 }, { filter: 'drop-shadow(0 0 0px #6cb6d1)' }], o(d0, { duration: RD })); // glow rides along while drawing and is gone when the ring closes
     tip.animate([{ strokeDashoffset: 6 }, { strokeDashoffset: 6 - C }], o(d0, { duration: RD, easing: ease }));
     tip.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .85 }, { opacity: 0 }], o(d0, { duration: RD }));
     fill.animate([{ opacity: 0 }, { opacity: 1 }], o(d0 + RD * .55, { duration: 500, easing: 'ease-out' }));
-    const last = s.animate([{ color: '#9fc3cf', textShadow: '0 0 0 transparent' }, { color: '#fff', textShadow: '0 0 6px rgba(159,214,223,.9)', offset: .5 }, { color: '#9fd6df', textShadow: '0 0 0 transparent' }], o(d0 + RD - 100, { duration: 500 }));
+    const last = s.animate([{ color: '#9fc3cf' }, { color: '#9fd6df' }], o(d0 + RD * .5, { duration: 450, easing: 'ease-out' })); // the letter just warms to teal: no flash at the end
     last.onfinish = () => { s.classList.remove('ring'); s.querySelectorAll('.sfx').forEach(x => x.remove()); last.cancel(); };
   });
 }
