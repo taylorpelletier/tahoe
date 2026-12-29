@@ -1012,6 +1012,8 @@ const C = {
   evPlan: [[/air\s*&\s*apr/i, "Last year's Saturday · 2027 times TBA", [['3–6 PM', 'Après pre-party · DJs at Rockstar Bar'], ['6:30–7:30 PM', 'Big Air show & fireworks · World Cup'], ['8–9:30 PM', 'After-party & athlete meet-and-greet']]]],
   // Shorter event names for The week cards: [title match, short name]
   evMtn: [/air\s*&\s*apr/i],  // events on The week with a mountain icon instead of a ticket (not ticketed)
+  // newer links for events whose sheet row still has an older one
+  evLinks: [[/air\s*&\s*apr/i, 'https://www.skiheavenly.com/explore-the-resort/activities/toyota-air-and-apres.aspx']],
   evShort: [[/skijor/i, 'PRO Skijor Championship'], [/air\s*&\s*apr/i, 'Air & Après · Heavenly']],
   // Short names for spots on The week cards, so rows fit on an iPhone
   nick: {
@@ -1760,7 +1762,7 @@ function renderEvents() {
   const list = evDay ? all.filter(e => +e.day === evDay) : all;
   $('#events').innerHTML = list.length ? '<div class="clist">' + list.map(e => {
     const d = Number(e.day) || 6;
-    const link = /^https?:\/\//i.test(e.link || '') ? e.link : '';
+    const link = ((C.evLinks || []).find(([re]) => re.test(e.title || '')) || [])[1] || (/^https?:\/\//i.test(e.link || '') ? e.link : '');
     const fixed = (C.evPhotos || []).find(([re]) => re.test(e.title || ''));
     const crop = (C.evCrop || []).find(([re]) => re.test(e.title || ''));
     const img = fixed ? fixed[1] : /^https?:\/\//i.test(e.img || '') ? e.img : '';
@@ -2674,7 +2676,7 @@ function xItems() {
     const tix = (C.evTickets || []).find(([re]) => re.test(e.title || '')), plan = (C.evPlan || []).find(([re]) => re.test(e.title || ''));
     out.push({ key: 'ev:' + e.id, kind: 'event', id: e.id, name: e.title || 'Event', sub: e.place || '', area: '', cats: ['Events'], day: +e.day || 6, time: e.time || '',
       img: fixed ? fixed[1] : /^https?:\/\//i.test(e.img || '') ? e.img : '', crop: crop ? crop[1] : '', drive: '', price: tix ? '' : 'Free', entry: tix ? 'Tickets' : '', tix, plan,
-      site: /^https?:\/\//i.test(e.link || '') ? e.link : '', addr: e.place || '', desc: e.note || '', tips: [], like: e.title || '', by: e.by, res: [] });
+      site: ((C.evLinks || []).find(([re]) => re.test(e.title || '')) || [])[1] || (/^https?:\/\//i.test(e.link || '') ? e.link : ''), addr: e.place || '', desc: e.note || '', tips: [], like: e.title || '', by: e.by, res: [] });
   });
   return out;
 }
