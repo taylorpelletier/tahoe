@@ -2854,7 +2854,19 @@ const X_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" wid
 const X_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 const xMin = d => { const s = String(d || ''); if (/home|house/i.test(s)) return 0; if (/hr/i.test(s)) return 60 * (parseFloat(s) || 1) + (/\+/.test(s) ? 10 : 0); return parseFloat(s) || 99; };
 const X_TIX = '<svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5.5h18V8a2.5 2.5 0 0 0 0 5v5.5H3V13a2.5 2.5 0 0 0 0-5z"/><path d="M15 6v2.5M15 11v2M15 15.5v2.5"/></svg>';
-const xImg = (src, crop, cls) => src ? `<img class="${cls || ''}" src="${esc(src)}"${crop ? ` style="object-position:${/^(left|right)\b|\s/.test(crop) ? esc(crop) : 'center ' + esc(crop)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='${X_PH.replace(/"/g, '&quot;')}'">` : X_PH;
+// Photos come from each place's own site at full size (often 1–3 MB). They're fetched through a free image resizer
+// (wsrv.nl) as small WebP files instead: card thumbnails ~520px wide, the open card's header ~1000px. If the resizer
+// can't get a photo, the original loads instead.
+const xThumb = (src, w) => /^https?:\/\//i.test(src || '') ? 'https://wsrv.nl/?url=' + encodeURIComponent(src) + '&w=' + (w || 520) + '&output=webp&q=74' : src;
+const xImg = (src, crop, cls) => src ? `<img class="${cls || ''}" src="${esc(xThumb(src, cls === 'xdhi' ? 1000 : 520))}" data-orig="${esc(src)}"${crop ? ` style="object-position:${/^(left|right)\b|\s/.test(crop) ? esc(crop) : 'center ' + esc(crop)}"` : ''} alt="" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.orig&&this.src!==this.dataset.orig){this.src=this.dataset.orig}else{this.outerHTML='${X_PH.replace(/"/g, '&quot;')}'}">` : X_PH;
+// Warm the cache: once Home is up and the phone is idle, fetch every Explore thumbnail in the background (a few at a
+// time), so the Explore tab opens with its photos already there
+function xWarm() {
+  if (xWarm.done) return; xWarm.done = true;
+  let urls; try { urls = [...new Set(xItems().map(it => it.img).filter(Boolean))]; } catch (e) { return; }
+  let i = 0, live = 0; const next = () => { while (live < 4 && i < urls.length) { const im = new Image(); live++; im.referrerPolicy = 'no-referrer'; im.decoding = 'async'; const done = () => { live--; next(); }; im.onload = im.onerror = done; im.src = xThumb(urls[i++], 520); } };
+  next();
+}
 
 // Everything in one list: curated spots, things to do, the group's suggestions and events
 function xItems() {
@@ -3024,7 +3036,7 @@ function xPreload() {
   if (!X.seq || !X.open) return; X.pre = X.pre || {};
   const items = xItems(), i = Math.max(0, X.seq.indexOf(X.open)), order = [];
   for (let k = 0; k < X.seq.length; k++) { if (X.seq[i + k]) order.push(X.seq[i + k]); if (k && X.seq[i - k]) order.push(X.seq[i - k]); }
-  order.forEach(key => { const it = items.find(x => x.key === key); if (!it || !it.img || X.pre[it.img]) return; const im = new Image(); im.referrerPolicy = 'no-referrer'; im.decoding = 'async'; im.src = it.img; if (im.decode) im.decode().catch(() => {}); X.pre[it.img] = im; });
+  order.forEach(key => { const it = items.find(x => x.key === key); if (!it || !it.img || X.pre[it.img]) return; const im = new Image(); im.referrerPolicy = 'no-referrer'; im.decoding = 'async'; im.src = xThumb(it.img, 1000); if (im.decode) im.decode().catch(() => {}); X.pre[it.img] = im; });
 }
 function xClose() { const d = $('#xd'); if (!d || d.hidden) return; clearTimeout(X.stepT); X.stepping = false; d.classList.remove('on'); X.open = null; setTimeout(() => { if (!d.classList.contains('on')) d.hidden = true; document.body.style.overflow = ''; }, 520); }
 // which service a booking link goes to, shown small under Reserve / Modify ("OpenTable", "Tock", ...)
@@ -3349,6 +3361,7 @@ function bgLock() {
   addEventListener('hashchange', heal); document.addEventListener('visibilitychange', heal); document.addEventListener('touchstart', heal, { passive: true });
 }
 xMount(); mObs(); bgLock(); route(); render(); load();
+(window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => setTimeout(xWarm, 600), { timeout: 2500 });
 // Auto-update: when the app is opened or brought back to the front, check whether a newer version is up and reload into it.
 // It waits if you're in the middle of something (a sheet open, typing, a grocery item mid-check) and goes once you're done.
 (() => {
