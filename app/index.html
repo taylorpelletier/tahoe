@@ -198,7 +198,7 @@ html.kbd nav{visibility:hidden;pointer-events:none}
 .nx #dnModal .dseg .tsel{position:absolute;z-index:0;left:0;top:0;border-radius:10px;background:#2a4a5c;box-shadow:inset 0 0 0 1.5px #6cb6d1;opacity:0;transition:transform .55s cubic-bezier(.45,0,.2,1),width .55s cubic-bezier(.45,0,.2,1),opacity .2s;pointer-events:none}
 .nx #dnSlot{position:relative}.nx #dnSlot button.on{border-bottom-color:transparent}.nx #dnSlot button{transition:color .35s}
 .nx #dnSlot .sbar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--sun);opacity:0;transition:transform .55s cubic-bezier(.45,0,.2,1),width .55s cubic-bezier(.45,0,.2,1),opacity .2s;pointer-events:none}
-.gsn b{font-weight:600;white-space:nowrap}.gsn{display:inline-grid;flex:none}.gsn>*{grid-area:1/1;line-height:20px;text-align:center;white-space:nowrap;font-weight:600}.gsn i{visibility:hidden;font-style:normal}
+.gsn b{font-weight:600;white-space:nowrap}.gsn{display:inline-grid;flex:none;perspective:160px}.gsn>b{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 50%}.gsn>*{grid-area:1/1;line-height:20px;text-align:center;white-space:nowrap;font-weight:600}.gsn i{visibility:hidden;font-style:normal}
 #gTabs{display:flex;margin:-8px 0 -4px;position:relative}#gTabs .gti{position:absolute;left:0;bottom:0;height:2.5px;width:0;background:var(--sun);border-radius:2px;transition:transform .38s cubic-bezier(.3,.7,.2,1),width .38s cubic-bezier(.3,.7,.2,1);pointer-events:none}
 #gTabs button{flex:1;background:none;border:0;padding:0;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;font:400 14px 'Work Sans',sans-serif;color:#9db4bf;cursor:pointer}
 #gTabs button svg{width:17px;height:17px;fill:none;stroke:#7f9aa8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -2157,7 +2157,7 @@ function gSwitch(k) {
 // the directions button keeps one width (the longest store name); only the name changes, blurring from one to the next
 function gStoreName(name) {
   // every store name sits invisibly in the same grid cell, so the button is always exactly as wide as the longest one,
-  // whatever font has loaded (no measuring); the visible name crossfades on top
+  // whatever font has loaded (no measuring); the visible name flips over on top
   const box = $('#gStoreN'); if (!box) return;
   if (!box.querySelector('i')) box.insertAdjacentHTML('afterbegin', Object.values(SHOPS).map(x => `<i aria-hidden="true">${esc(x.store)}</i>`).join(''));
   const cur = box.querySelector('b:not(.gout)');
@@ -2165,10 +2165,10 @@ function gStoreName(name) {
   const n = document.createElement('b'); n.textContent = name; box.appendChild(n);
   box.querySelectorAll('b.gout').forEach(x => x.remove());
   if (!cur || !NEWX || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (cur) cur.remove(); return; }
-  cur.classList.add('gout'); const o = { duration: 460, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' };
-  // soft blur drawn with text-shadow rather than a blur filter: filters on this little button flickered on iPhone
-  cur.animate([{ color: 'rgba(255,255,255,1)', textShadow: '0 0 0 rgba(255,255,255,0)' }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 7px rgba(255,255,255,.55)', offset: .5 }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 9px rgba(255,255,255,0)' }], o).onfinish = () => cur.remove();
-  n.animate([{ color: 'rgba(255,255,255,0)', textShadow: '0 0 9px rgba(255,255,255,0)' }, { color: 'rgba(255,255,255,0)', textShadow: '0 0 7px rgba(255,255,255,.55)', offset: .5 }, { color: 'rgba(255,255,255,1)', textShadow: '0 0 0 rgba(255,255,255,0)' }], o);
+  // the old name flips away on its top-to-bottom axis and the new one flips in behind it, like a card turning over
+  cur.classList.add('gout'); const half = { duration: 210, fill: 'both' };
+  cur.animate([{ transform: 'rotateX(0deg)', opacity: 1 }, { transform: 'rotateX(90deg)', opacity: .6 }], Object.assign({ easing: 'cubic-bezier(.5,0,1,.6)' }, half)).onfinish = () => cur.remove();
+  n.animate([{ transform: 'rotateX(-90deg)', opacity: .6 }, { transform: 'rotateX(0deg)', opacity: 1 }], Object.assign({ easing: 'cubic-bezier(0,.4,.5,1)', delay: 200 }, half));
 }
 let shopTab = NEWX ? (LS.get('shopTab', 'g') || 'g') : 'g';
 const shopOf = g => (g.store === 'c' || g.store === 'b') ? g.store : 'g';
