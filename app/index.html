@@ -745,6 +745,9 @@ body:not([data-phase="before"]) #homeTodo .hsec{margin-top:24px}
 .knote{color:#7f9aa8;font-size:14px;text-align:center;margin-top:14px;min-height:20px}
 .knote.ok{color:#9fd6df}.knote.bad{color:#f6a877}
 .kfly{position:fixed;z-index:95;pointer-events:none;font:600 14px 'Work Sans',sans-serif;color:#9fd6df;transform-origin:0 0;white-space:nowrap}
+.grc{display:flex;align-items:center;gap:4px;margin:3px 0 0;color:#7fa9b0;font:500 11px 'Work Sans',sans-serif;white-space:nowrap;overflow:hidden}.grc i:before{content:'· '}
+.grc svg{width:12px;height:12px;flex:none}.grc b{font-weight:600;overflow:hidden;text-overflow:ellipsis}.grc i{font-style:normal;opacity:.7}
+.row.got .grc{opacity:.5}
 </style>
 </head>
 <body>
@@ -2078,6 +2081,9 @@ function gStoreName(name) {
 }
 let shopTab = NEWX ? (LS.get('shopTab', 'g') || 'g') : 'g';
 const shopOf = g => (g.store === 'c' || g.store === 'b') ? g.store : 'g';
+// the little tag on an item added for one of the house dinners: the dish (or "Dinner") and its day
+function gRecipe(g) { const d = +g.meal; if (!(d >= 6 && d <= 13)) return ''; const D = dinnerOf(d), dish = (D && D.dish) || 'Dinner';
+  return `<span class="grc" title="For ${esc(dish)}, ${DOW(d)} ${d}">${DN_HOUSE}<b>${esc(dish)}</b><i>${DOW(d)}</i></span>`; }
 function renderList() {
   const mine = NEWX ? S.groceries.filter(g => shopOf(g) === shopTab) : S.groceries;
   const open = mine.filter(g => !g.got), done = mine.filter(g => g.got);
@@ -2091,13 +2097,11 @@ function renderList() {
     $('#gTitle').textContent = 'Shopping'; $('#gIn').placeholder = sh.ph;
     const st = $('#gStore'); st.style.display = sh.go ? 'inline-flex' : 'none'; if (sh.go) { st.href = sh.go; st.setAttribute('aria-label', 'Directions to ' + sh.store); gStoreName(sh.store); } }
   const pend = id => GL.pend.has(id), unp = id => GL.unp.has(id);
-  const row = g => `<div class="row${g.got || pend(g.id) ? ' got' : ''}${pend(g.id) ? ' chk' : ''}${unp(g.id) ? ' unchk' : ''}" style="gap:0" data-gid="${esc(g.id)}"><div class="item"><button class="gtog" data-id="${esc(g.id)}" aria-label="${g.got ? 'Mark not bought' : 'Mark bought'}"><span class="box">${unp(g.id) || pend(g.id) ? '<b>✓</b>' : g.got ? '✓' : ''}</span></button><button class="ged" data-edit="${esc(g.id)}" aria-label="Edit ${esc(g.name)}"><span class="nm" style="flex:1">${esc(g.name)}</span><span class="sub" style="font-size:12px">${esc(g.who)}</span></button></div></div>`;
-  const meals = [6, 7, 8, 9, 10, 11, 12].filter(d => open.some(g => +g.meal === d));
-  const head = d => { const D = dinnerOf(d), c = D ? cookLine(D) : ''; return `<div class="gsub">${DN_HOUSE}${esc((D && D.dish) || "Dinner")}${c ? `<small>${esc(c)}</small>` : ''}</div>`; };
-  const rest = open.filter(g => !meals.includes(+g.meal));
-  $('#gOpen').innerHTML = !open.length ? `<div class="empty">${NEWX && shopTab !== 'g' ? 'Nothing on the ' + SHOPS[shopTab].n + ' list yet.' : 'Nothing on the list yet.'}</div>` : meals.length
-    ? meals.map(d => head(d) + open.filter(g => +g.meal === d).map(row).join('')).join('') + (rest.length ? '<div class="gsub">Everything else</div>' + rest.map(row).join('') : '')
-    : open.map(row).join('');
+  const row = g => `<div class="row${g.got || pend(g.id) ? ' got' : ''}${pend(g.id) ? ' chk' : ''}${unp(g.id) ? ' unchk' : ''}" style="gap:0" data-gid="${esc(g.id)}"><div class="item"><button class="gtog" data-id="${esc(g.id)}" aria-label="${g.got ? 'Mark not bought' : 'Mark bought'}"><span class="box">${unp(g.id) || pend(g.id) ? '<b>✓</b>' : g.got ? '✓' : ''}</span></button><button class="ged" data-edit="${esc(g.id)}" aria-label="Edit ${esc(g.name)}"><span class="nm" style="flex:1">${esc(g.name)}${gRecipe(g)}</span><span class="sub" style="font-size:12px">${esc(g.who)}</span></button></div></div>`;
+  // one list, newest on top; items added for a dinner just carry a small tag
+  const t = g => /^tmp/.test(g.id) ? Infinity : (Date.parse(g.added) || 0);
+  open.sort((a, b) => t(b) - t(a));
+  $('#gOpen').innerHTML = !open.length ? `<div class="empty">${NEWX && shopTab !== 'g' ? 'Nothing on the ' + SHOPS[shopTab].n + ' list yet.' : 'Nothing on the list yet.'}</div>` : open.map(row).join('');
   $('#gDone').innerHTML = done.map(row).join('');
   $('#gOpenN').textContent = open.length + ' to buy'; $('#gDoneN').textContent = done.length + ' bought'; $('#gDoneCard').hidden = !done.length;
   if (NEWX) groceryFx();
