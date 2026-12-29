@@ -1144,9 +1144,9 @@ const C = {
     'Lucky Beaver Bar & Burger': 'Lucky Beaver', 'Sonney’s BBQ Shack': 'Sonney’s BBQ', 'PlumpJack Cafe': 'PlumpJack', 'River Ranch Lodge': 'River Ranch',
     'Alibi Ale Works': 'Alibi', 'Za’s Lakefront': 'Za’s', 'Auld Dubliner': 'Auld Dubliner', 'Stateline Brewery': 'Stateline Brewery'
   },
-  // Takeout near the house: [name, kind, address, website, order link ('tel:…' = call, '' = in person), who takes the order online, drive, price, description, [tips]]
+  // Takeout near the house: [name, kind, address, website, order link ('tel:…' = call, '' = in person), who takes the order online, drive, price, description, [tips], optional photo link]
   takeout: [
-    ['Jiffy’s Pizza', 'Pizza · wings · pasta', '7019 N Lake Blvd, Tahoe Vista', '', 'tel:+15305833303', '', '5 min', '$', 'New York–style pies plus wings, calzones, pasta and salads. The closest pizza to the house, and they deliver.', ['Usually opens around 4 PM in winter', 'Pickup or delivery, and they take orders online too']],
+    ['Jiffy’s Pizza', 'Pizza · wings · pasta', '7019 N Lake Blvd, Tahoe Vista', '', 'tel:+15305833303', '', '5 min', '$', 'New York–style pies plus wings, calzones, pasta and salads. The closest pizza to the house, and they deliver.', ['Usually opens around 4 PM in winter', 'Pickup or delivery, and they take orders online too'], 'https://d1w7312wesee68.cloudfront.net/k8lyZ_5hOGb8OfRioKEDRRvRiQSjlIIbfTgNR5UAZcY/resize:fit:1080:1080/plain/s3://toasttab/restaurants/restaurant-60700000000000000/menu/items/0/item-100000006159629540_1729918654.jpg'],
     ['Lanza’s', 'Italian · party trays', '7739 N Lake Blvd, Kings Beach', 'https://lanzastahoe.com/lake-tahoe-restaurant-italian/', 'tel:+15305462434', '', '10 min', '$$', 'Old-school Italian-American with huge portions, a Kings Beach staple since 1974. Their party trays to go are made for feeding a big group.', ['Call ahead for party trays', 'Eggplant parm and stuffed shells are the favorites', 'Dinner only, from about 4:30 PM']],
     ['Moe’s Original BBQ', 'Alabama-style BBQ', '700 N Lake Blvd, Tahoe City', 'https://www.moesbbqtahoe.com', 'https://www.toasttab.com/local/order/moes-original-bbq-tahoe-city/r-2e7b3521-b2e9-4e02-ba65-643c24b7f952', 'Toast', '12 min', '$$', 'Smoked meats and Southern sides on the lake in Tahoe City. They take big takeout orders and cater.', ['Meat is smoked daily, and when it’s gone it’s gone, so order early', 'Order online through Toast']],
     ['Thai Kitchen', 'Thai · curries · noodles', '877 N Lake Blvd, Tahoe City', 'https://www.thaikitchentahoecity.com', 'tel:+15305831784', '', '12 min', '$$', 'Tahoe City’s family-run Thai spot: curries, pad see ew, pad thai and fried rice. Very vegetarian-friendly.', ['Busy on weekends, so call it in early']],
@@ -3129,7 +3129,7 @@ function dnIng() {
 }
 // On-mountain spots read Base area / Mid-mountain; drive-home spots show time from the base when planning après
 function dnWhere(n) { const l = xApresLoc({ kind: 'spot', name: n }); if (l === 'Base area' || l === 'Mid-mountain' || (l && DN && DN.slot === 'apres')) return l; return ((C.chips || {})[n] || [])[0]; }
-function dnTkSpots() { return (C.takeout || []).map(t => ({ n: t[0], sub: t[1] + ' · ' + t[6], res: false, img: picOf(t[3], ''), tk: /^tel:/.test(t[4]) ? 'Call' : t[4] ? 'Online' : 'In person' })); }
+function dnTkSpots() { return (C.takeout || []).map(t => ({ n: t[0], sub: t[1] + ' · ' + t[6], res: false, img: picOf(t[3], t[10] || ''), tk: /^tel:/.test(t[4]) ? 'Call' : t[4] ? 'Online' : 'In person' })); }
 function dnSpots() {
   const area = Object.fromEntries((C.eat.areas || []).map(a => [a[0], a[1]]));
   return C.eat.spots.map(p => ({ n: p[0], sub: [p[3], dnWhere(p[0])].filter(Boolean).join(' · '), area: area[p[1]], res: !!(C.book || {})[p[0]], img: picOf(p[5], p[6]), crop: p[9] || '' }))
@@ -3298,8 +3298,8 @@ function xItems() {
     out.push({ key: 's:' + x.id, kind: 'sug', zone: x.area || '', id: x.id, name: x.name, sub: (VNAME[x.vibe] || 'Spot') + (x.by ? ' · suggested by ' + x.by : ''), area: XAREA[x.area] || '', cats: [lab], img: picOf(x.site, ''),
       drive: x.area === 'nh' ? '10 min' : x.area === 'sl' ? '1 hr+' : x.area ? '25 min' : '', price: '', entry: '', site: /^https?:\/\//i.test(x.site || '') ? x.site : '', addr: XAREA[x.area] || '', desc: x.why || '', tips: [], like: x.name, by: x.by, res: R.filter(r => r.place === x.name) });
   });
-  (C.takeout || []).forEach(([n, kind, addr, site, order, via, drive, price, d, tips]) => {
-    out.push({ key: 'tk:' + n, kind: 'spot', takeout: true, name: n, sub: kind, area: 'Near the house', cats: ['Takeout'], img: picOf(site, ''), drive, price, entry: /^tel:/.test(order) ? 'Call to order' : order ? 'Order online' : 'Order in person',
+  (C.takeout || []).forEach(([n, kind, addr, site, order, via, drive, price, d, tips, photo]) => {
+    out.push({ key: 'tk:' + n, kind: 'spot', takeout: true, name: n, sub: kind, area: 'Near the house', cats: ['Takeout'], img: picOf(site, photo || ''), drive, price, entry: /^tel:/.test(order) ? 'Call to order' : order ? 'Order online' : 'Order in person',
       order, via, addr, site, desc: d, tips: tips || [], like: n, res: [] });
   });
   evList().forEach(e => {
