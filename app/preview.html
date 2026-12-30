@@ -2475,7 +2475,7 @@ const assets = [
 // Deterministic frames allow seeking without restarting the storm.
 // (app) SP sets how long the piles take to build (1 = the original timing); the build eases out, fast at first then settling.
 // Flakes still fall at their own speed
-const SP=.4, duration=9*SP+1, clamp=x=>Math.max(0,Math.min(1,x));
+const STORM=false, SP=.4, duration=9*SP+1, clamp=x=>Math.max(0,Math.min(1,x));
 function ease(x){x=clamp(x);return x*x*(3-2*x)}
 function makeDrift(d,i){
   const pts=d.match(/-?[\d.]+/g).map(Number), n=i>=2?3:4;
@@ -2493,7 +2493,8 @@ function makeDrift(d,i){
   const fr=v=>v-Math.floor(v), hx=(c,f)=>fr(Math.sin(c*12.9898+f.seed)*43758.5453);
   // how much of each kind is falling at time t: the after-storm snowfall fades in as the storm ends;
   // the fall-past flakes run at full strength during the storm, then ease down to a light flurry
-  const kIdle=t=>ease((t-6*SP)/2), kPast=t=>1-.55*ease((t-6.5*SP)/2.5);
+  // (app) steady snowfall: the same light amount from the first frame while the piles build and after (no extra storm)
+  const kIdle=t=>1, kPast=t=>.45;
   return function frame(t){
     const u0=clamp((t-.3)/([6.12,7.05,7.92,8.6][i]*SP)), u=u0===1?1:1-Math.pow(1-u0,3);
     const p=clamp(u+.045*Math.sin(6.283185307*u)+.017*Math.sin(12.566370614*u));
@@ -2531,7 +2532,7 @@ function makeDrift(d,i){
       return y0+(y1-y0)*(x-x0)/(x1-x0||1);
     }
     const snow=[];
-    for(const f of flakes){
+    for(const f of STORM?flakes:[]){
       const left=f.hit-t;
       if(left<0||left>3)continue;
       const x=f.x+4*Math.sin(2.7*t+f.phase)+3*Math.sin(1.6*t)+2*Math.sin(4*t+f.phase);
@@ -2546,7 +2547,7 @@ function makeDrift(d,i){
       const c=Math.floor((t-f.o)/f.P), s=t-f.o-c*f.P, left=3-s; if(left<0||f.j>=kIdle(f.o+c*f.P))continue;
       const x0=7+101*hx(c,f), hit=t+left, x=sway(f,x0,t), tx=sway(f,x0,hit);
       const y=height(x)+(height(tx)-height(x))*ease(left*3)-left*f.speed; if(y< -92)continue;
-      snow.push([x,y,f.r,f.alpha*ease((y+92)/22)*ease(left*23)]);
+      snow.push([x,y,f.r,f.alpha*ease((y+92)/22)*ease(left*23)*ease(t*4)]);
     }
     const fall=[];
     for(const f of past){
