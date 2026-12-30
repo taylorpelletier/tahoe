@@ -814,11 +814,40 @@ html.nx .seat.on.pre{background:#22404f;color:#9fc3cf;box-shadow:inset 0 0 0 1.5
 /* House: quieter Wi-Fi and Directions buttons (rust tint while Wi-Fi is missing, teal tint once it's there) */
 html.nx #v-house .wb.or{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1.5px #f6a877}
 html.nx #v-house .wb.te,html.nx #v-house .wb.sl{background:#1f4a50;color:#9fd6df;box-shadow:inset 0 0 0 1.5px #6cb6d1}
+/* (preview) polls */
+html.nx #homePoll:empty{display:none}
+.hpoll{margin-top:16px;border:1.5px solid #f6a877;border-radius:16px;background:#1b3140;padding:14px 14px 12px;cursor:pointer}
+.hpoll .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.hpoll .lab{font-size:11px;letter-spacing:.14em;font-weight:700;color:#ffc39c;text-transform:uppercase}.hpoll .cl{font-size:12px;color:#9db4bf;white-space:nowrap}
+.hpoll h3{font:400 28px/1 'Bebas Neue',sans-serif;color:#fff;margin:6px 0 2px}.hpoll .by{font-size:12.5px;color:#9db4bf}
+.hpoll .row{display:flex;gap:8px;margin-top:10px}.hpoll .row>div{flex:1;min-width:0;background:#13232e;border:1px solid #27465a;border-radius:10px;overflow:hidden}
+.hpoll .row>div.me,.hpoll .row>div.w{border-color:#f6a877}.hpoll .row i{display:block;height:58px;background:#22404f center/cover}
+.hpoll .row span{display:block;padding:6px 8px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpoll .go{margin-top:10px;text-align:center;font-size:13.5px;font-weight:700;color:#ffc39c}
+.dnpoll{display:flex;align-items:center;justify-content:space-between;width:100%;margin:2px 0 4px;padding:12px 14px;border:1.5px solid #f6a877;border-radius:12px;background:#4a2c1e;color:#ffc39c;font:inherit;font-size:14px;cursor:pointer;text-align:left}.dnpoll[hidden]{display:none}.dnpoll b{font-weight:700}.dnpoll i{font-style:normal;font-size:18px}
+.pnsheet{display:flex;flex-direction:column}#pnBody{overflow:auto;min-height:0}.pnsheet .kk,.pvsheet .kk{font-size:11px;letter-spacing:.14em;font-weight:700;color:#9fd6df;text-transform:uppercase}.pvsheet .kk.pk{color:#ffc39c}
+.pnopts .x{margin-left:auto;border:0;background:none;color:#7f9aa8;font-size:20px;padding:0 4px;cursor:pointer}.pnopts[hidden],#pnList[hidden],#pnFind[hidden]{display:none}#pnList{max-height:250px;overflow:auto}
+.pnc button{white-space:nowrap}#pnSend:disabled{opacity:.45}
+.pvsheet h2{font:400 34px/1 'Bebas Neue',sans-serif;color:#fff;margin:6px 0 4px}
+.pvl{margin-top:6px}
+.pvr{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;background:#1b3140;border:1px solid #27465a;border-radius:14px;padding:8px 12px 8px 8px;overflow:hidden;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.pvr:disabled{cursor:default}.pvr .fill{position:absolute;left:0;top:0;bottom:0;background:#22404f;transition:width .5s cubic-bezier(.2,.85,.25,1)}.pvr>*:not(.fill){position:relative}
+.pvr.me,.pvr.win{border:1.5px solid #f6a877}.pvr.me .fill,.pvr.win .fill{background:#3a2a22}.pvr.tie{border:1.5px dashed #f6a877}.pvr.lose{opacity:.55}
+.pvr .th{width:54px;height:54px;border-radius:10px;flex:none;background:#22404f center/cover}
+.pvr .t{flex:1;min-width:0}.pvr .t b{display:block;color:#fff;font-weight:600;font-size:15px}.pvr .t small{display:block;font-size:12px;color:#9db4bf;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvr .crown{font-style:normal;font-size:10.5px;letter-spacing:.12em;font-weight:700;color:#3a2116;background:#f6a877;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
+.pini{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.pini:empty{display:none}.pini i{font-style:normal;width:25px;height:25px;border-radius:50%;background:#2a4a5c;color:#dbe7ee;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}.pini i.y{background:#f6a877;color:#3a2116}
+.pvr .n{font:400 26px/1 'Bebas Neue',sans-serif;color:#cfe0e6}.pvr.me .n,.pvr.win .n{color:#ffc39c}
+.pvr .ck{width:22px;height:22px;border-radius:50%;border:2px solid #2f5366;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}.pvr.me .ck{border:0;background:#f6a877;color:#3a2116}
+.pmeta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:12.5px;color:#9db4bf}.pmeta b{color:#fff}
+.pwait{margin-top:12px;background:#1b3140;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#9db4bf;display:flex;justify-content:space-between;align-items:center;gap:10px}.pwait button{border:0;background:none;color:#9fd6df;font:600 13px 'Work Sans',sans-serif;cursor:pointer;padding:4px 0}.pwait button:disabled{color:#7f9aa8}
+.pvx{display:flex;justify-content:center;gap:22px;margin-top:12px}.pvx .wedit:disabled{opacity:.4}
+.pvbk{margin-top:8px;background:#1f4a50!important;color:#9fd6df!important;box-shadow:inset 0 0 0 1.5px #6cb6d1;text-decoration:none}
+.xt.xpl{border:1.5px dashed #f6a877;background:none}.xt.xpl .xts{background:none;border-right:1.5px dashed #f6a877}.xt.xpl .xts small,.xt.xpl .xts b,.xt.xpl .xtb small{color:#ffc39c}.xt.xpl .xts .xhi{stroke:#ffc39c}.xt.xpl .xtb span.pl{color:#ffc39c;font-weight:600;font-size:12.5px;margin-top:6px}
 html.nx #ikonCard #iAdd{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1.5px #f6a877}
 html.nx #ikonCard a.wbtn{background:#1f4a50;color:#9fd6df;box-shadow:inset 0 0 0 1.5px #6cb6d1}
 /* (preview) dinner tickets, option C: peach outline for house nights, teal outline for going out and bookings */
 html.nx #v-events .xt.hm{border:1.5px solid #f6a877}html.nx #v-events .xt.hm .xts{background:#4a2c1e;border-right:2px dashed #f6a877}html.nx #v-events .xt.hm .xts small,html.nx #v-events .xt.hm .xts b,html.nx #v-events .xt.hm .xtb small{color:#ffc39c}html.nx #v-events .xt.hm .xts .xhi{stroke:#ffc39c}
-html.nx #v-events .xshelf .xt:not(.hm):not(.xgh){border:1.5px solid #6cb6d1}html.nx #v-events .xshelf .xt:not(.hm):not(.xgh) .xts{background:#1f4a50;border-right:2px dashed #6cb6d1}html.nx #v-events .xshelf .xt:not(.hm):not(.xgh) .xts b{color:#9fd6df}
+html.nx #v-events .xshelf .xt:not(.hm):not(.xgh):not(.xpl){border:1.5px solid #6cb6d1}html.nx #v-events .xshelf .xt:not(.hm):not(.xgh):not(.xpl) .xts{background:#1f4a50;border-right:2px dashed #6cb6d1}html.nx #v-events .xshelf .xt:not(.hm):not(.xgh):not(.xpl) .xts b{color:#9fd6df}
 </style>
 </head>
 <body>
@@ -830,6 +859,7 @@ html.nx #v-events .xshelf .xt:not(.hm):not(.xgh){border:1.5px solid #6cb6d1}html
   <div class="head"><div class="kick">Squaw Valley 2027 · <span style="color:var(--sun)" id="hPhase">Lake Tahoe</span></div><h1>Company About Business</h1><div style="font-size:12px;letter-spacing:.28em;color:var(--muted);margin-top:6px">SHAREHOLDER SUMMIT</div><svg class="htopo" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polyline points="179,95 180,99 179,102 176,105 172,108 168,110 164,111 159,112 154,111 150,110 146,109 142,109 137,110 131,110 125,109 121,106 120,102 122,98 125,95 127,92 128,90 129,87 131,84 134,82 137,80 141,78 145,76 150,74 156,73 161,75 164,79 165,83 166,86 168,88 171,90 176,92 179,95"/><polyline points="206,95 207,102 203,108 195,112 187,116 180,119 173,121 165,123 157,123 150,122 143,122 135,123 125,124 114,124 104,121 99,115 100,107 105,100 110,95 112,91 112,86 112,80 114,75 118,70 125,66 132,63 141,60 150,58 160,59 168,62 173,69 175,75 177,80 182,83 190,85 200,89 206,95"/><polyline points="235,95 234,105 224,113 211,119 199,123 189,126 181,130 171,134 161,136 150,137 139,137 126,138 112,139 96,138 85,132 80,122 84,111 91,102 97,95 98,89 95,82 92,73 94,63 101,56 112,51 124,47 137,45 150,45 163,47 174,52 181,60 185,67 190,72 200,76 213,80 227,86 235,95"/><polyline points="263,95 258,108 242,117 224,123 208,128 198,133 189,140 178,147 165,152 150,154 134,155 117,155 99,154 81,150 69,140 66,127 71,114 79,103 83,95 80,87 73,76 68,63 70,50 82,41 99,36 117,34 134,34 150,34 165,37 179,43 189,50 197,58 207,63 222,67 240,73 256,82 263,95"/><polyline points="288,95 276,110 255,120 232,127 216,132 207,140 199,151 187,163 170,171 150,175 129,174 108,172 88,167 69,159 57,147 54,132 60,117 66,105 66,95 58,84 46,70 40,53 46,37 64,27 88,23 111,24 132,25 150,27 168,28 184,32 199,39 212,46 227,52 247,58 268,66 285,79 288,95"/><polyline points="307,95 289,111 264,123 240,130 225,137 218,149 212,166 198,182 176,193 150,196 124,192 101,185 80,176 61,166 48,152 44,136 46,120 48,107 43,95 29,81 15,62 11,42 23,24 49,15 80,14 107,17 130,20 150,20 170,19 191,19 212,24 231,31 251,39 273,48 294,60 308,76 307,95"/><polyline points="319,95 298,112 271,124 250,133 239,145 235,162 228,185 210,205 182,216 150,215 121,206 96,194 75,182 56,170 41,156 32,140 28,125 24,110 13,95 -3,77 -16,55 -15,31 4,14 38,6 75,8 105,13 129,15 150,11 174,5 201,2 228,5 252,14 275,25 297,38 316,55 325,74 319,95"/><polyline points="327,95 306,113 282,127 265,139 258,155 255,179 246,206 222,228 187,237 150,231 118,215 93,199 72,185 51,174 30,162 14,147 3,131 -7,114 -21,95 -36,73 -45,48 -37,23 -9,6 32,1 72,5 103,10 127,8 150,-1 179,-13 212,-19 246,-16 274,-4 297,13 316,31 330,51 335,73 327,95"/><polyline points="334,95 318,115 300,131 287,148 283,169 279,198 265,227 234,248 192,253 150,240 117,220 93,200 70,188 43,180 15,171 -11,157 -30,139 -44,118 -56,95 -66,70 -67,42 -50,18 -16,2 29,-1 70,2 100,4 124,-3 150,-20 185,-37 226,-44 265,-37 294,-19 314,4 327,27 337,50 341,73 334,95"/></svg></div>
   <div class="body">
     <div id="homeHero"></div>
+    <div id="homePoll"></div>
     <div id="homeNew"></div>
     <div id="homeTodo"></div>
     <div><h2 class="h2">The week</h2>
@@ -1032,6 +1062,7 @@ html.nx #v-events .xshelf .xt:not(.hm):not(.xgh){border:1.5px solid #6cb6d1}html
     <label style="display:flex">Ingredients <span class="op" style="margin-left:4px">(goes on the grocery list)</span><span class="op" id="dnIngCount" style="margin-left:auto"></span></label><div class="dbox" id="dnIng"></div>
   </div>
   <div id="dnOut">
+    <button type="button" class="dnpoll" id="dnPoll" hidden><span><b>Can’t decide?</b> Poll the group</span><i>›</i></button>
     <label for="dnPlace">Where?</label><div id="dnChosen"></div><input id="dnPlace" placeholder="Search, or scroll the list below" maxlength="60" autocomplete="off">
     <div class="dbox dpick" id="dnPick" style="margin-top:6px"></div>
     <div id="dnHowWrap"><label>Getting in</label><div class="dseg" id="dnHow" style="margin-top:0"></div>
@@ -1055,6 +1086,17 @@ html.nx #v-events .xshelf .xt:not(.hm):not(.xgh){border:1.5px solid #6cb6d1}html
   <label for="iMeal">For</label><select id="iMeal"></select>
   <div class="two" style="margin-top:16px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="itCancel">Cancel</button><button type="submit" class="btn or">Save</button></div>
 </form></div>
+<div class="modal" id="pnModal"><form autocomplete="off" class="sheet pnsheet" id="pnForm"><div id="pnBody">
+  <div class="kk" id="pnSlot"></div><h2 class="h2">Poll the group</h2><div class="sub">Everyone votes, and the winner becomes the night’s plan.</div>
+  <label for="pnQ">Question</label><input id="pnQ" maxlength="80" autocomplete="off">
+  <label style="display:flex">Spots <span class="op" id="pnCount" style="margin-left:auto"></span></label>
+  <div class="dbox dpick pnopts" id="pnOpts"></div>
+  <input id="pnFind" placeholder="Search spots, or type any place" maxlength="60" autocomplete="off" style="margin-top:8px">
+  <div class="dbox dpick" id="pnList" style="margin-top:6px"></div>
+  <label>Closes</label><div class="dchips pnc" id="pnClose"></div><div class="sub" id="pnCap" style="margin-top:6px;font-size:12.5px"></div>
+  </div><div class="two" style="margin-top:14px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="pnCancel">Cancel</button><button type="submit" class="btn or" id="pnSend">Send to the group</button></div>
+</form></div>
+<div class="modal" id="pvModal"><div class="sheet pvsheet"><div id="pvBody"></div><button type="button" class="btn" style="background:#eef2f3;color:var(--ink);margin-top:10px" id="pvDone">Done</button></div></div>
 <div class="modal" id="ikonModal"><form autocomplete="off" class="sheet" id="ikonForm">
   <h2 class="h2">Today’s Ikon group</h2><div class="sub">Make a group in the Ikon app, tap Share or Invite, copy the link and paste it here. Everyone sees it, and it clears at midnight.</div>
   <label for="iLink">Invite link</label><input id="iLink" type="text" inputmode="url" placeholder="https://…" maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -3212,6 +3254,7 @@ function dnSpots() {
 }
 function dnPick() {
   const chosen = DN.place && !DN.browse;
+  { const pb = $('#dnPoll'), ex = plFor(DN.day); pb.hidden = !(NEWX && DN.slot === 'dinner' && DN.mode === 'out' && (!chosen || ex)); pb.innerHTML = ex ? `<span><b>There’s a poll for this night</b> ${plVotes(ex).length} of ${C.crew.length} voted</span><i>›</i>` : '<span><b>Can’t decide?</b> Poll the group</span><i>›</i>'; }
   $('#dnPlace').hidden = chosen; $('#dnPick').hidden = chosen;
   if (chosen) {
     const x = (DN.mode === 'takeout' ? dnTkSpots() : dnSpots()).find(v => v.n === DN.place) || { n: DN.place, sub: 'Somewhere else', res: false };
@@ -3423,6 +3466,7 @@ function xTicket(r) {
 const xNick = n => (C.nick || {})[n] || n;
 const XBAG = '<svg viewBox="0 0 24 24" class="xhi" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
 const XHOUSE = '<svg viewBox="0 0 24 24" class="xhi" aria-hidden="true"><path d="M3 11.6l9-7.1 9 7.1"/><path d="M5.6 9.6v9.9h12.8V9.6"/></svg>';
+const XPOLL = '<svg class="xhi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>';
 function xDinTicket(d) {
   const D = dinnerOf(d), stub = (ico, cls) => `<div class="xts"><small>${DOW(d).toUpperCase()}</small><b>${d}</b>${ico || ''}</div>`;
   if (D && D.mode === 'home') {
@@ -3436,6 +3480,8 @@ function xDinTicket(d) {
     return `<div class="xt hm" data-xdn="${d}" role="button" tabindex="0">${stub(XBAG)}<div class="xtb"><small>Takeout at the house</small><b>${esc(D.place ? xNick(D.place) : 'Spot TBD')}</b><span class="ck">${esc(line)}</span>${how ? `<span class="gn">${how}</span>` : ''}</div></div>`;
   }
   if (D && D.mode === 'out') return `<div class="xt" data-xdn="${d}" role="button" tabindex="0">${stub(D.time ? `<em>~${esc(String(D.time).replace(':00', ''))}</em>` : '')}<div class="xtb"><small>Going out</small><b>${esc(D.place ? xNick(D.place) : 'Spot TBD')}</b><span>${D.place ? 'No reservation' : 'Pick a spot'}</span></div></div>`;
+  { const P = NEWX && plFor(d); if (P) { const op = plOpen(P), w = plWin(P), c = plCounts(P), lead = w.length === 1 && c[w[0]] ? xNick(P.opts[w[0]].t) : '';
+    return `<div class="xt xpl" data-xpoll="${esc(P.id)}" role="button" tabindex="0">${stub(XPOLL)}<div class="xtb"><small>${op ? 'Poll · ' + plVotes(P).length + ' of ' + C.crew.length + ' voted' : 'Poll closed'}</small><b>${esc(op ? (lead ? lead + ' leads' : 'No votes yet') : lead ? lead + ' won' : w.length > 1 ? 'It’s a tie' : 'No votes')}</b><span class="pl">${op ? (plMine(P) < 0 ? 'Vote ›' : 'You voted · See it ›') : 'Lock it in ›'}</span></div></div>`; } }
   return `<div class="xt xgh" data-xdn="${d}" role="button" tabindex="0">${stub()}<div class="xtb"><small>Dinner</small><b>Not planned</b><span class="pl">+ Plan it</span></div></div>`;
 }
 const xShelf = (title, sub, inner, cat) => `<section class="xsec"><div class="xsh"><h2>${title}${sub ? `<small>${esc(sub)}</small>` : ''}</h2>${cat ? `<button type="button" class="xall" data-xall="${esc(cat)}">See all ›</button>` : ''}</div><div class="xshelf">${inner}</div></section>`;
@@ -3530,6 +3576,7 @@ function renderExplore() {
     xPatch(root, h);
   }
   root.querySelectorAll('[data-xo]').forEach(el => el.onclick = e => { if (e.target.closest('[data-xlike]')) return; X.ctx = el.dataset.xctx || (X.tab === 'Après' ? 'apres' : ''); const sh = el.closest('.xshelf'); X.seq = [...(sh ? sh : root).querySelectorAll(sh ? '[data-xo]' : '.xr[data-xo]')].map(x => x.dataset.xo); xOpen(el.dataset.xo); });
+  root.querySelectorAll('[data-xpoll]').forEach(el => el.onclick = () => plView(el.dataset.xpoll));
   root.querySelectorAll('[data-xdn]').forEach(el => el.onclick = () => { const k = tkKey(+el.dataset.xdn); if (k) { X.seq = null; X.ctx = ''; return xOpen(k); } openDinner(+el.dataset.xdn); });
   root.querySelectorAll('[data-xres]').forEach(el => el.onclick = () => { X.seq = null; X.ctx = ''; const r = (S.reservations || []).find(x => x.id === el.dataset.xres); if (!r) return; const it = items.find(i => i.kind !== 'event' && i.name === r.place); it ? xOpen(it.key) : needName(() => editRes(r.id)); });
   root.querySelectorAll('[data-xall]').forEach(b => b.onclick = () => xTab(b.dataset.xall));
@@ -3758,7 +3805,129 @@ function schedTimes() {
     if (d < from && f[k + 'Sched'] && f[k + 'Time'] !== f[k + 'Sched'] && !/delay|cancel/i.test(f[k + 'Status'] || '')) f[k + 'Time'] = f[k + 'Sched'];
   }));
 }
-function render() { schedTimes(); renderHome(); renderNew(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
+/* ---- polls (preview): the group votes between a few options; dinner only for now, but the data is general
+   (kind, day/slot, question, options as {t: label, k: place}) so other kinds can come later.
+   A poll is open until its close time, until everyone has voted, or 4 PM Tahoe time on its night, whichever is first. ---- */
+const PL_CAP = d => Date.parse(`2027-03-${String(d).padStart(2, '0')}T16:00:00-08:00`); // 4 PM on the night (PST; DST starts 3/14)
+const plVotes = p => (p.votes || []).filter(v => v.choice >= 0 && v.choice < (p.opts || []).length);
+const plMine = p => { const v = plVotes(p).find(v => v.name === who()); return v ? v.choice : -1; };
+const plCounts = p => (p.opts || []).map((o, i) => plVotes(p).filter(v => v.choice === i).length);
+const plOpen = p => !p.status && !(p.closes && Date.now() >= Date.parse(p.closes)) && !(p.day && Date.now() >= PL_CAP(p.day)) && plVotes(p).length < C.crew.length;
+const plLead = p => { const c = plCounts(p), m = Math.max(0, ...c); return m ? c.map((n, i) => n === m ? i : -1).filter(i => i >= 0) : []; };
+const plWin = p => p.winner !== '' && p.winner != null && p.winner >= 0 ? [+p.winner] : plLead(p);
+const plLive = () => (S.polls || []).filter(p => p.status !== 'locked' && !(p.kind === 'dinner' && dinnerOf(p.day)));
+const plFor = d => plLive().find(p => p.kind === 'dinner' && +p.day === +d);
+const plWait = p => C.crew.filter(n => !plVotes(p).some(v => v.name === n));
+const plSpot = o => { const x = o && o.k ? dnSpots().find(s => s.n === o.k) : null; return x || { n: o ? o.t : '', sub: '', img: '', res: false }; };
+// two-letter initials that stay unique across the crew (Jeremy JE, Jeff JF, Brad BR, Brittany BI…)
+const PL_INI = (() => { const used = new Set(), m = {}; (C.crew || []).forEach(n => { const u = n.toUpperCase(); let k = u.slice(0, 2); for (let i = 2; used.has(k) && i < u.length; i++) k = u[0] + u[i]; used.add(k); m[n] = k; }); return m; })();
+const plIni = n => PL_INI[n] || ini(n);
+const plWhen = p => { const t = [p.closes ? Date.parse(p.closes) : Infinity, p.day ? PL_CAP(p.day) : Infinity].reduce((a, b) => Math.min(a, b)); if (!isFinite(t)) return 'Closes when everyone votes';
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(t).replace(':00', '');
+  return (p.closes ? 'Closes ' : 'Closes when everyone votes, or ') + f; };
+const plTh = x => x.img ? ` style="background-image:url('${esc(x.img)}');background-position:${esc(x.crop || '50%')} 50%"` : '';
+
+function renderPolls() {
+  const el = $('#homePoll'); if (!el) return; if (!NEWX) { el.innerHTML = ''; return; }
+  const ps = plLive().slice().sort((a, b) => (plOpen(b) - plOpen(a)) || (+a.day - +b.day));
+  el.innerHTML = ps.map(p => { const open = plOpen(p), mine = plMine(p), w = plWin(p), n = plVotes(p).length;
+    const lab = open ? (mine < 0 ? 'Needs your vote' : 'You voted') : 'Poll closed';
+    const go = open ? (mine < 0 ? 'Vote ›' : `You picked ${esc(xNick(p.opts[mine].t))} · Change ›`) : !w.length ? 'No votes came in · Open ›' : w.length > 1 ? 'It’s a tie · Pick one ›' : `${esc(xNick(p.opts[w[0]] ? p.opts[w[0]].t : ''))} won · Lock it in ›`;
+    return `<div class="hpoll" data-poll="${esc(p.id)}" role="button" tabindex="0"><div class="top"><span class="lab">${lab}</span><span class="cl">${open ? esc(plWhen(p).replace(/^Closes when everyone votes, or /, 'Closes ')) : n + ' of ' + C.crew.length + ' voted'}</span></div>
+      <h3>${esc(p.q)}</h3><div class="by">${esc(p.by || 'Someone')} started a poll${open ? ' · ' + n + ' of ' + C.crew.length + ' voted' : ''}</div>
+      <div class="row">${p.opts.slice(0, 4).map((o, i) => { const x = plSpot(o); return `<div class="${!open && w.includes(i) ? 'w' : ''}${open && mine === i ? ' me' : ''}"><i${plTh(x)}></i><span>${esc(xNick(o.t))}</span></div>`; }).join('')}</div><div class="go">${go}</div></div>`; }).join('');
+  el.querySelectorAll('[data-poll]').forEach(c => c.onclick = () => plView(c.dataset.poll));
+  if ($('#pvModal').classList.contains('on') && PV) plDraw();
+}
+
+/* new poll sheet */
+let PLN = null;
+function plNew(day, first) {
+  needName(() => {
+    const ex = plFor(day); if (ex) return plView(ex.id);
+    PLN = { day, opts: first ? [{ t: first, k: first }] : [], close: 'all' };
+    $('#pnSlot').textContent = `${DOW(day)} · Mar ${day} · Dinner`;
+    $('#pnQ').value = `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, day).getDay()]} dinner?`;
+    $('#pnFind').value = ''; plNewDraw(); $('#pnModal').classList.add('on'); $('#pnBody').scrollTop = 0;
+  });
+}
+function plNewDraw() {
+  $('#pnOpts').innerHTML = PLN.opts.map((o, i) => { const x = plSpot(o); return `<div class="on"><i class="dth"${plTh(x)}></i><span>${esc(o.t)}<small>${esc(x.sub || 'Somewhere else')}</small></span><button type="button" class="x" data-pnrm="${i}" aria-label="Remove ${esc(o.t)}">×</button></div>`; }).join('');
+  $('#pnOpts').hidden = !PLN.opts.length;
+  const full = PLN.opts.length >= 4; $('#pnFind').hidden = full; $('#pnList').hidden = full;
+  $('#pnCount').textContent = PLN.opts.length < 2 ? `Pick ${2 - PLN.opts.length} more` : full ? '4 max' : `${PLN.opts.length} of 4`;
+  const raw = $('#pnFind').value.trim(), q = raw.toLowerCase(), have = new Set(PLN.opts.map(o => o.t)), all = dnSpots().filter(x => !have.has(x.n));
+  const item = x => `<div data-pnadd="${esc(x.n)}"><i class="dth"${plTh(x)}></i><span>${esc(x.n)}<small>${esc(x.sub)}</small></span><em class="${x.res ? 'r' : 'w'}">${x.res ? 'Reserve' : 'Walk-in'}</em></div>`;
+  let h = q ? all.filter(x => x.n.toLowerCase().includes(q)).map(item).join('') : all.map(item).join('');
+  if (q && !dnSpots().some(x => x.n.toLowerCase() === q)) h += `<div data-pnadd="${esc(raw)}" data-free="1"><i class="dth"></i><span>${esc(raw)}<small>Somewhere else</small></span></div>`;
+  $('#pnList').innerHTML = h;
+  $('#pnClose').innerHTML = [['2', 'In 2 hrs'], ['6', 'In 6 hrs'], ['24', 'In a day'], ['all', 'When everyone votes']].map(([k, l]) => `<button type="button" data-pnc="${k}" class="${PLN.close === k ? 'on' : ''}">${l}</button>`).join('');
+  $('#pnCap').textContent = `Closes by 4 PM on ${DOW(PLN.day)} 3/${PLN.day} no matter what, so there’s time to book.`;
+  $('#pnSend').disabled = PLN.opts.length < 2;
+}
+function plCreate() {
+  const q = $('#pnQ').value.trim() || 'Dinner?';
+  if (PLN.opts.length < 2) return toast('Pick at least two spots');
+  const closes = PLN.close === 'all' ? '' : new Date(Date.now() + +PLN.close * 3600e3).toISOString();
+  const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: 'dinner', day: PLN.day, slot: 'dinner', q, opts: PLN.opts.map(o => ({ t: o.t, k: o.k || '' })), closes, by: who(), status: '', winner: '', nudged: '', votes: [] };
+  $('#pnModal').classList.remove('on');
+  send({ action: 'createPoll', ...p }, () => { S.polls = (S.polls || []).filter(x => x.id !== p.id).concat([p]); }, true);
+  toast('Poll sent to the group');
+}
+
+/* poll sheet: vote, watch it fill in, then lock in the winner */
+let PV = null;
+function plView(id) { PV = id; plDraw(); $('#pvModal').classList.add('on'); }
+function plDraw() {
+  const p = (S.polls || []).find(x => x.id === PV); const box = $('#pvBody');
+  if (!p) { box.innerHTML = '<div class="sub">This poll was removed.</div>'; return; }
+  const open = plOpen(p), mine = plMine(p), c = plCounts(p), w = plWin(p), tie = !open && w.length > 1, n = plVotes(p).length, mx = Math.max(1, ...c), wait = plWait(p);
+  const pick = PV_PICK != null && w.includes(PV_PICK) ? PV_PICK : (tie ? -1 : w[0]);
+  const rows = p.opts.map((o, i) => { const x = plSpot(o), vs = plVotes(p).filter(v => v.choice === i).map(v => v.name);
+    const cls = open ? (mine === i ? 'me' : '') : (tie ? (w.includes(i) ? (pick === i ? 'win' : 'tie') : 'lose') : (w.includes(i) ? 'win' : 'lose'));
+    return `<button type="button" class="pvr ${cls}" data-pv="${i}"${!open && !(tie && w.includes(i)) ? ' disabled' : ''}><span class="fill" style="width:${Math.round(c[i] / (open ? C.crew.length : mx) * 100)}%"></span>${open ? `<span class="ck">${mine === i ? '✓' : ''}</span>` : ''}<i class="th"${plTh(x)}></i><span class="t"><b>${esc(o.t)}${!open && !tie && w.includes(i) ? '<em class="crown">Winner</em>' : ''}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}<span class="pini">${vs.map(v => `<i class="${v === who() ? 'y' : ''}" title="${esc(v)}">${esc(plIni(v))}</i>`).join('')}</span></span><span class="n">${c[i]}</span></button>`; }).join('');
+  const W = pick >= 0 ? p.opts[pick] : null, bk = W && W.k && (C.book || {})[W.k], mineP = p.by === who();
+  let head, foot;
+  if (open) {
+    head = `<div class="kk">Poll · ${DOW(p.day)} · Mar ${p.day} · Dinner</div><h2>${esc(p.q)}</h2><div class="sub">Started by ${esc(p.by || 'someone')} · ${mine < 0 ? 'tap a spot to vote' : 'tap another spot to change your vote'}</div>`;
+    const nd = p.nudged && Date.now() - Date.parse(p.nudged) < 3600e3;
+    foot = `<div class="pmeta"><span><b>${n} of ${C.crew.length}</b> voted</span><span>${esc(plWhen(p))}</span></div>`
+      + (wait.length ? `<div class="pwait"><span>Waiting on ${esc(wait.length > 5 ? wait.slice(0, 4).join(', ') + ' +' + (wait.length - 4) : wait.join(', '))}</span><button type="button" id="pvNudge"${nd ? ' disabled' : ''}>${nd ? 'Nudged' : 'Nudge'}</button></div>` : '')
+      + (mineP ? `<div class="pvx"><button type="button" class="wedit" id="pvEnd"${n ? '' : ' disabled'}>End the poll now</button><button type="button" class="wedit" id="pvDel">Cancel poll</button></div>` : '');
+  } else {
+    head = `<div class="kk pk">Poll closed · ${n} of ${C.crew.length} voted</div><h2>${tie ? 'It’s a tie' : n ? esc(xNick(W.t)) + ' it is' : 'No votes'}</h2><div class="sub">${tie ? 'Tap one of the tied spots to lock it in' : c.filter(x => x).sort((a, b) => b - a).join(' to ') + (n ? ' · ' : '') + 'started by ' + esc(p.by || 'someone')}</div>`;
+    foot = W ? `<button type="button" class="btn or" id="pvLock" style="margin-top:16px">Lock in ${esc(xNick(W.t))} for ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, p.day).getDay()]}</button>`
+      + (bk ? `<a class="btn pvbk" href="${esc(bk[1])}" target="_blank" rel="noopener">Reserve on ${esc(bk[0])} ↗</a>` : '')
+      + `<div class="sub" style="text-align:center;margin-top:10px">Locking it in makes it ${DOW(p.day)}’s dinner plan</div>` : (mineP ? `<div class="pvx"><button type="button" class="wedit" id="pvDel">Remove poll</button></div>` : '');
+  }
+  box.innerHTML = head + `<div class="pvl">${rows}</div>` + foot;
+  box.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { const i = +b.dataset.pv;
+    if (!plOpen(p)) { PV_PICK = i; return plDraw(); }
+    needName(() => { const was = plMine(p), ch = was === i ? -1 : i;
+      send({ action: 'vote', id: p.id, name: who(), choice: ch }, () => { const q = (S.polls || []).find(x => x.id === p.id); if (!q) return; q.votes = (q.votes || []).filter(v => v.name !== who()).concat(ch >= 0 ? [{ name: who(), choice: ch }] : []); }, true); }); });
+  const on = (s, f) => { const b = box.querySelector(s); if (b) b.onclick = f; };
+  on('#pvNudge', () => { send({ action: 'nudgePoll', id: p.id }, () => { const q = (S.polls || []).find(x => x.id === p.id); if (q) q.nudged = new Date().toISOString(); }); toast('Nudged. They’ll get it once notifications are on'); });
+  on('#pvEnd', () => send({ action: 'closePoll', id: p.id }, () => { const q = (S.polls || []).find(x => x.id === p.id); if (q) q.status = 'closed'; }));
+  on('#pvDel', () => { $('#pvModal').classList.remove('on'); send({ action: 'deletePoll', id: p.id }, () => { S.polls = (S.polls || []).filter(x => x.id !== p.id); }); });
+  on('#pvLock', () => { const d = { day: p.day, slot: 'dinner', mode: 'out', place: W.t, how: bk ? '' : 'walk', time: '', dish: '', cooks: '', by: who() };
+    $('#pvModal').classList.remove('on'); PV_PICK = null;
+    send({ action: 'lockPoll', id: p.id, winner: pick, dinner: d }, () => { const q = (S.polls || []).find(x => x.id === p.id); if (q) { q.status = 'locked'; q.winner = pick; }
+      S.dinners = (S.dinners || []).filter(x => !(+x.day === +p.day && (x.slot || 'dinner') === 'dinner')).concat([d]); });
+    toast(`${xNick(W.t)} is ${DOW(p.day)}’s dinner`); });
+}
+let PV_PICK = null;
+// wiring (the sheets' markup is static; these only ever open in the preview)
+$('#pnFind').addEventListener('input', plNewDraw);
+$('#pnModal').addEventListener('click', e => { const t = e.target.closest('[data-pnadd],[data-pnrm],[data-pnc]'); if (!t) return;
+  if (t.dataset.pnadd != null) { if (PLN.opts.length < 4) PLN.opts.push({ t: t.dataset.pnadd, k: t.dataset.free ? '' : t.dataset.pnadd }); $('#pnFind').value = ''; }
+  else if (t.dataset.pnrm != null) PLN.opts.splice(+t.dataset.pnrm, 1); else PLN.close = t.dataset.pnc;
+  plNewDraw(); });
+$('#pnCancel').onclick = () => $('#pnModal').classList.remove('on');
+$('#pnForm').onsubmit = e => { e.preventDefault(); plCreate(); };
+$('#pvDone').onclick = () => { $('#pvModal').classList.remove('on'); PV_PICK = null; };
+$('#dnPoll').onclick = () => { const d = DN.day, ex = plFor(d), first = DN.place || ''; $('#dnModal').classList.remove('on'); setTimeout(() => ex ? plView(ex.id) : plNew(d, first), 280); };
+setInterval(() => { if (NEWX && (S.polls || []).some(plOpen)) renderPolls(); }, 60e3); // a poll that just hit its close time flips to its result
+function render() { schedTimes(); renderHome(); renderNew(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); renderPolls(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
 function route() {
   let v = (location.hash || '#home').slice(1); if (NEWX && v === 'eat') v = 'events';
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
