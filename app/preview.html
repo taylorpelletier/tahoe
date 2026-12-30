@@ -3995,7 +3995,10 @@ function renderPush() {
   const ph = tripPhase(); if (ph === 'after') { el.innerHTML = set.innerHTML = ''; return; } // nothing left to be pinged about
   // before the trip it sits near the top; during the trip it goes under Today's plan so the plan stays first
   { const anchor = ph === 'before' ? $('#homePoll') : $('#homeTodo'); if (anchor && el.previousElementSibling !== anchor) anchor.after(el); }
-  const snooze = LS.get('npSnooze', 0) > Date.now(), on = npOn();
+  // the phone knows right away whether notifications are allowed; OneSignal takes a moment to confirm, and waiting for
+  // it made the card flash up on every open for people who had already turned them on
+  const granted = !!(window.Notification && Notification.permission === 'granted');
+  const snooze = LS.get('npSnooze', 0) > Date.now(), on = npOn() || granted;
   set.innerHTML = on ? `<button type="button" class="npset" id="npSetBtn">${NP_BELL}Notifications on · Settings ›</button>` : '';
   let h = '';
   if (!on && !snooze) {
