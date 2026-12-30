@@ -1772,10 +1772,13 @@ function crewFx() {
     crewFlip(el, r); });
   CFX.flipAll = false;
   const cars = new Set([...document.querySelectorAll('#cars .car.done')].map(c => c.textContent.trim())), ppl = new Set([...document.querySelectorAll('#groups .prow[data-edit]')].map(r => r.dataset.edit));
-  if (CFX.cars) document.querySelectorAll('#cars .car.done').forEach(c => { if (!CFX.cars.has(c.textContent.trim())) c.classList.add('just'); });
-  if (CFX.cars) document.querySelectorAll('#cars .car.open').forEach(c => { if (CFX.cars.has(c.textContent.trim())) c.classList.add('undone'); });
-  if (CFX.ppl) document.querySelectorAll('#groups .prow[data-edit]').forEach(r => { if (!CFX.ppl.has(r.dataset.edit)) { const a = r.querySelector('.av'); if (a) a.classList.add('just'); } });
-  CFX.cars = cars; CFX.ppl = ppl;
+  // who already had flights is remembered per list (Arrivals / Departures), so switching lists doesn't replay the
+  // ring and check for everyone: they only play when someone actually adds flight info (or a car gets booked)
+  const pc = (CFX.ppl || {})[mode], cc = (CFX.cars || {})[mode];
+  if (cc) document.querySelectorAll('#cars .car.done').forEach(c => { if (!cc.has(c.textContent.trim())) c.classList.add('just'); });
+  if (cc) document.querySelectorAll('#cars .car.open').forEach(c => { if (cc.has(c.textContent.trim())) c.classList.add('undone'); });
+  if (pc) document.querySelectorAll('#groups .prow[data-edit]').forEach(r => { if (!pc.has(r.dataset.edit)) { const a = r.querySelector('.av'); if (a) a.classList.add('just'); } });
+  CFX.cars = Object.assign({}, CFX.cars, { [mode]: cars }); CFX.ppl = Object.assign({}, CFX.ppl, { [mode]: ppl });
 }
 function renderCrew() {
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
