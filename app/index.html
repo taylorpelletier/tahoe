@@ -1437,7 +1437,7 @@ async function load() {
   try {
     const k0 = KEY, r = await apiFetch(); const j = await r.json();
     if (j.locked) return locked(k0);
-    if (j.ok && !j.gate) gateClose(true);
+    if (j.ok && !j.gate) { if (who()) gateClose(true); else if (!$('#kGate').hidden && !$('#kGrid')) { $('#kGate').hidden = true; gateOpen('names'); $('#kKick').textContent = 'CHECK IN'; } }
     if (j.ok && ep === wEpoch && !wInFlight) { applyServer(j.state); fetchPics(); }
   } catch (e) { toast("Can't reach the shared list right now"); }
 }
@@ -3134,6 +3134,7 @@ function renderWeek() {
       else if (D && D.mode === 'takeout') plans += row('h', BAG, D.place ? 'Takeout · ' + short(D.place) : 'Takeout', '#', dt, D.time ? '~' + D.time : D.place ? '' : 'Spot TBD');
       else if (D && D.mode === 'out' && D.place) plans += row('r', FORK, short(D.place), '#', dt, D.time ? '~' + D.time : '');
       else if (D && D.mode === 'out') plans += row('tbd', FORK, 'Going out', '#', dt, 'Spot TBD');
+      else if (NEWX && plFor(d)) { const P = plFor(d), w = plWin(P), c = plCounts(P), op = plOpen(P); plans += row('tbd', FORK, w.length === 1 && c[w[0]] ? 'Poll · ' + short(P.opts[w[0]].t) + (op ? ' leads' : ' won') : 'Dinner poll', '#', ` data-wpoll="${esc(P.id)}"`, op ? plVotes(P).length + ' of ' + C.crew.length + ' voted' : 'Lock it in'); }
       else plans += row('m', FORK, 'Dinner TBD', '#', dt);
     }
     if (cel) { const B = dinnerOf(d, 'drinks'); plans += row('bd', CAKE, B && B.place ? 'Bday Drinks · ' + short(B.place) : cel[2], '#', ` data-dn="${d}" data-slot="drinks"`, B && B.place ? (B.time ? '~' + B.time : '') : B && B.time ? '~' + B.time : (cel[3] || '')); }
@@ -3161,6 +3162,7 @@ function renderWeek() {
       e.preventDefault(); const rv = (S.reservations || []).find(x => x.id === a.dataset.wres), it = rv && xItems().find(i => i.kind !== 'event' && i.name === rv.place);
       weekOpen(it ? () => xOpen(it.key) : rv ? () => needName(() => editRes(rv.id)) : null); }));
     if (NEWX) r.querySelectorAll('[data-wev]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k = 'ev:' + a.dataset.wev; weekOpen(xItems().some(i => i.key === k) ? () => xOpen(k) : null); }));
+    if (NEWX) r.querySelectorAll('[data-wpoll]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); plView(a.dataset.wpoll); }));
     r.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k = tkKey(+a.dataset.dn, a.dataset.slot); if (k) return weekOpen(() => xOpen(k)); openDinner(+a.dataset.dn, a.dataset.slot ? { slot: a.dataset.slot } : null); }));
   });
 }
@@ -3278,7 +3280,7 @@ function dnSpots() {
 }
 function dnPick() {
   const chosen = DN.place && !DN.browse;
-  { const pb = $('#dnPoll'), ex = plFor(DN.day); pb.hidden = !(NEWX && DN.slot === 'dinner' && DN.mode === 'out' && (!chosen || ex)); pb.innerHTML = ex ? `<span><b>There’s a poll for this night</b> ${plVotes(ex).length} of ${C.crew.length} voted</span><i>›</i>` : '<span><b>Can’t decide?</b> Poll the group</span><i>›</i>'; }
+  { const pb = $('#dnPoll'), ex = plFor(DN.day); pb.hidden = !(NEWX && DN.slot === 'dinner' && DN.mode === 'out' && (ex || (!chosen && !dinnerOf(DN.day) && !(S.reservations || []).some(r => +r.day === +DN.day && resSlot(r) === 'dinner')))); pb.innerHTML = ex ? `<span><b>There’s a poll for this night</b> ${plVotes(ex).length} of ${C.crew.length} voted</span><i>›</i>` : '<span><b>Can’t decide?</b> Poll the group</span><i>›</i>'; }
   $('#dnPlace').hidden = chosen; $('#dnPick').hidden = chosen;
   if (chosen) {
     const x = (DN.mode === 'takeout' ? dnTkSpots() : dnSpots()).find(v => v.n === DN.place) || { n: DN.place, sub: 'Somewhere else', res: false };
@@ -3839,7 +3841,7 @@ const plCounts = p => (p.opts || []).map((o, i) => plVotes(p).filter(v => v.choi
 const plOpen = p => !p.status && !(p.closes && Date.now() >= Date.parse(p.closes)) && !(p.day && Date.now() >= PL_CAP(p.day)) && plVotes(p).length < C.crew.length;
 const plLead = p => { const c = plCounts(p), m = Math.max(0, ...c); return m ? c.map((n, i) => n === m ? i : -1).filter(i => i >= 0) : []; };
 const plWin = p => p.winner !== '' && p.winner != null && p.winner >= 0 ? [+p.winner] : plLead(p);
-const plLive = () => (S.polls || []).filter(p => p.status !== 'locked' && !(p.kind === 'dinner' && dinnerOf(p.day)));
+const plLive = () => (S.polls || []).filter(p => p.status !== 'locked' && !(p.kind === 'dinner' && (dinnerOf(p.day) || (S.reservations || []).some(r => +r.day === +p.day && resSlot(r) === 'dinner'))));
 const plFor = d => plLive().find(p => p.kind === 'dinner' && +p.day === +d);
 const plWait = p => C.crew.filter(n => !plVotes(p).some(v => v.name === n));
 const plSpot = o => { const x = o && o.k ? dnSpots().find(s => s.n === o.k) : null; return x || { n: o ? o.t : '', sub: '', img: '', res: false }; };
@@ -3987,6 +3989,9 @@ async function npAsk() {
 function renderPush() {
   const el = $('#homePush'), set = $('#homePushSet'); if (!el || !set) return;
   if (!NEWX || !PUSH_OK && !IOS) { el.innerHTML = set.innerHTML = ''; return; }
+  const ph = tripPhase(); if (ph === 'after') { el.innerHTML = set.innerHTML = ''; return; } // nothing left to be pinged about
+  // before the trip it sits near the top; during the trip it goes under Today's plan so the plan stays first
+  { const anchor = ph === 'before' ? $('#homePoll') : $('#homeTodo'); if (anchor && el.previousElementSibling !== anchor) anchor.after(el); }
   const snooze = LS.get('npSnooze', 0) > Date.now(), on = npOn();
   set.innerHTML = on ? `<button type="button" class="npset" id="npSetBtn">${NP_BELL}Notifications on · Settings ›</button>` : '';
   let h = '';
