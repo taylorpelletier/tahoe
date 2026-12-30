@@ -1068,6 +1068,8 @@ html.nx #v-house .wb.te,html.nx #v-house .wb.sl{background:#1f4a50;color:#9fd6df
 <script>
 // Preview build (preview.html or ?newx=1) gets the new Explore page and the motion touches
 const NEWX = /preview\.html$/.test(location.pathname) || /[?&]newx=1/.test(location.search);
+// (preview) Explore tab becomes "Après": fork + pint, both 15.5 tall (y 5 → 20.5)
+if (NEWX) { const a = document.querySelector('nav a[data-v="events"]'); if (a) { a.querySelector('svg').innerHTML = '<path d="M4 5v4.5a2.5 2.5 0 0 0 5 0V5"/><path d="M6.5 5v15.5"/><path d="M13.5 5h7l-1 15.5h-5z"/><path d="M13.7 8.5h6.6"/>'; a.lastChild.textContent = 'Après'; } }
 if (NEWX) document.documentElement.classList.add('nx');
 
 {
@@ -1966,7 +1968,7 @@ function sugPick(glide) {
   $('#sWhere').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.a === a));
   $('#sWhen').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.w === w));
   tSel($('#sWhere'), glide); tSel($('#sWhen'), glide);
-  const r = sugRow(a, w); $('#sNote').textContent = r ? (NEWX ? `Shows up in the ${r} row on Explore` : `Shows up under ${r}`) : 'Pick when you’d go to see where it shows up';
+  const r = sugRow(a, w); $('#sNote').textContent = r ? (NEWX ? `Shows up in the ${r} row on Après` : `Shows up under ${r}`) : 'Pick when you’d go to see where it shows up';
 }
 $('#sWhere').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#sArea').value = $('#sArea').value === b.dataset.a ? '' : b.dataset.a; sugPick(true); });
 $('#sWhen').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#sVibe').value = b.dataset.w; sugPick(true); });
@@ -3733,10 +3735,10 @@ function xMount() {
   if (!NEWX) return;
   document.body.classList.add('newx');
   xOpenEv = $('#evAdd').onclick; xOpenSug = $('#sugBtn').onclick; xOpenRes = $('#resAdd').onclick;
-  $('#v-events').innerHTML = `<div class="head"><div class="kick">Explore · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Around the Lake</h1><button type="button" class="pill" id="xAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add</button></div><label class="xsrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="xq" type="search" placeholder="Après, dinner, sledding, live music…" autocomplete="off" enterkeyhint="search"><button type="button" id="xqClr" aria-label="Clear search" hidden>✕</button></label></div>
+  $('#v-events').innerHTML = `<div class="head"><div class="kick">Eat · Drink · Play · <span style="color:var(--sun)">Mar 6–13</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>Après &amp; Beyond</h1><button type="button" class="pill" id="xAdd" style="flex:none;min-height:36px;font-weight:600;color:var(--sun);border-color:var(--sun)"><span class="plus">+</span> Add</button></div><label class="xsrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="xq" type="search" placeholder="Après, dinner, sledding, live music…" autocomplete="off" enterkeyhint="search"><button type="button" id="xqClr" aria-label="Clear search" hidden>✕</button></label></div>
   <div class="body xbody"><div class="xchips" id="xchips"></div>
   <div id="xmain"></div></div>`;
-  document.body.insertAdjacentHTML('beforeend', `<div class="xd" id="xd" hidden></div><div class="modal" id="xAddModal"><div class="sheet"><h2 class="h2">Add to Explore</h2><div class="sub">Everyone sees it right away.</div><div class="xaddl"><button type="button" class="xaddb" data-xa="event">${xg('Events', 20)}<span><b>An event</b><small>Concert, race, show</small></span></button><button type="button" class="xaddb" data-xa="spot">${xg('Dinner', 20)}<span><b>A spot</b><small>Bar or restaurant to try</small></span></button><button type="button" class="xaddb" data-xa="res">${X_CAL}<span><b>A reservation</b><small>Something already booked</small></span></button></div><button type="button" class="btn" style="background:#eef2f3;color:var(--ink);margin-top:12px;width:100%" id="xAddX">Cancel</button></div></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="xd" id="xd" hidden></div><div class="modal" id="xAddModal"><div class="sheet"><h2 class="h2">${NEWX?'Add to Après':'Add to Explore'}</h2><div class="sub">Everyone sees it right away.</div><div class="xaddl"><button type="button" class="xaddb" data-xa="event">${xg('Events', 20)}<span><b>An event</b><small>Concert, race, show</small></span></button><button type="button" class="xaddb" data-xa="spot">${xg('Dinner', 20)}<span><b>A spot</b><small>Bar or restaurant to try</small></span></button><button type="button" class="xaddb" data-xa="res">${X_CAL}<span><b>A reservation</b><small>Something already booked</small></span></button></div><button type="button" class="btn" style="background:#eef2f3;color:var(--ink);margin-top:12px;width:100%" id="xAddX">Cancel</button></div></div>`);
   $('#xAdd').onclick = () => $('#xAddModal').classList.add('on');
   $('#xAddX').onclick = () => $('#xAddModal').classList.remove('on');
   document.querySelectorAll('[data-xa]').forEach(b => b.onclick = () => xAdd(b.dataset.xa));
