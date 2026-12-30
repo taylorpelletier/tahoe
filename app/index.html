@@ -1136,7 +1136,7 @@ html.nx #v-events .xshelf .xt:not(.hm):not(.xgh):not(.xpl){border:1.5px solid #6
 
 <script>
 // Preview build (preview.html or ?newx=1) gets the new Explore page and the motion touches
-const NEWX = /preview\.html$/.test(location.pathname) || /[?&]newx=1/.test(location.search);
+const NEWX = !/[?&]v1=1/.test(location.search); // V2 is live for everyone (Dec 30, 2026); ?v1=1 shows the old version
 // (preview) Explore tab becomes "Après": fork + pint, both 15.5 tall (y 5 → 20.5)
 if (NEWX) { const a = document.querySelector('nav a[data-v="events"]'); if (a) { a.querySelector('svg').innerHTML = '<path d="M4 5v4.5a2.5 2.5 0 0 0 5 0V5"/><path d="M6.5 5v15.5"/><path d="M13.5 5h7l-1 15.5h-5z"/><path d="M13.7 8.5h6.6"/>'; a.lastChild.textContent = 'Après'; } }
 if (NEWX) document.documentElement.classList.add('nx');

@@ -37,7 +37,11 @@
   .note{background:#16343a;border:1px solid #1f4a50;border-radius:14px;padding:12px 14px;color:#9fd6df;font-size:13.5px;margin-top:14px}
   .note b{color:#fff}
   .go{display:block;text-align:center;margin-top:24px;background:#f08a4b;color:#13232e;text-decoration:none;font-weight:600;border-radius:14px;padding:14px}
-  .go.sm{margin-top:10px;padding:10px;font-size:14px;border-radius:11px}
+  .hs{margin-top:12px;background:linear-gradient(160deg,#2c4252,#1b3140);border-radius:14px;padding:14px;display:flex}
+ .hs .app{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px}.hs img{width:60px;height:60px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.35)}.hs span{font-size:11.5px;color:#fff}
+ .npm{margin-top:12px;border:1.5px solid #6cb6d1;border-radius:14px;background:#13232e;padding:12px}.npm .lab{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em;font-weight:700;color:#9fd6df;text-transform:uppercase}.npm .lab svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+ .npm b{display:block;font:400 22px/1 'Bebas Neue',sans-serif;color:#fff;margin:6px 0 10px;letter-spacing:.01em}.npm .bt{display:inline-block;padding:8px 20px;border-radius:10px;background:#1f4a50;color:#9fd6df;box-shadow:inset 0 0 0 1.5px #6cb6d1;font-weight:700;font-size:13px}
+ .go.sm{margin-top:10px;padding:10px;font-size:14px;border-radius:11px}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -47,39 +51,28 @@
   <h1>Get the app</h1>
   <div class="hero">
     <img src="/app/img/icon-cab.png" alt="Company About Business app icon">
-    <p><b>Company About Business</b> isn't in the App Store. You add it straight from your browser, and it takes about 30 seconds.</p>
+    <p><b>Company About Business</b> isn't in the App Store. You add it straight from your browser, and it takes about a minute. It shows up on your Home Screen as <b>Tahoe 2027</b>.</p>
   </div>
 
-  <div class="tabs" role="tablist">
-    <button class="on" data-t="ios" role="tab">iPhone</button>
-    <button data-t="android" role="tab">Android</button>
-  </div>
+  
 
-  <ol class="steps" id="ios">
-    <li><b>Open the app in Safari.</b><small>Do the next steps from the app itself, not from this page.</small><a class="go sm" href="/app/">Open the app</a></li>
-    <li><b>Tap Share</b> <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span><small>If you don't see it, tap <span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1" fill="#9fd6df"/><circle cx="12" cy="12" r="1" fill="#9fd6df"/><circle cx="18" cy="12" r="1" fill="#9fd6df"/></svg></span> next to the address bar first, then Share.</small></li>
-    <li><b>Scroll down and tap Add to Home Screen</b> <span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></li>
-    <li><b>Leave "Open as Web App" on</b> <span class="tog"></span> <b>and tap Add.</b><small>That makes it open full-screen, like a real app.</small></li>
-    <li><b>Optional: drag it into your dock.</b><small>Press and hold any icon, tap Edit Home Screen, then drag it down.</small></li>
-  </ol>
+  <ol class="steps" id="ios" style="margin-top:22px">
+  <li><b>Already added the old version? Delete it first.</b><small>Press and hold the old icon, tap Remove App, then Delete from Home Screen. Everything the group added stays put; you'll just check in again. The new version has a new icon and notifications.</small></li>
+  <li><b>Open the app in Safari, but don't check in yet.</b><small>You'll see a ticket asking for the password. Leave it for now: add the app to your Home Screen first and check in there.</small><a class="go sm" href="/app/">Open the app</a></li>
+  <li><b>Tap Share</b> <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span><small>If you don't see it, tap <span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1" fill="#9fd6df"/><circle cx="12" cy="12" r="1" fill="#9fd6df"/><circle cx="18" cy="12" r="1" fill="#9fd6df"/></svg></span> next to the address bar first, then Share.</small></li>
+  <li><b>Scroll down and tap Add to Home Screen</b> <span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></li>
+  <li><b>Leave "Open as Web App" on</b> <span class="tog"></span> <b>and tap Add.</b><small>That makes it open full-screen, like a real app.</small></li>
+  <li><b>Open it from the new icon and check in.</b><small>Enter the trip password from the group chat, then tap your name.</small><div class="hs"><div class="app"><img src="/app/img/icon-cab.png" alt=""><span>Tahoe 2027</span></div></div></li>
+  <li><b>Tap Turn on for notifications, then Allow.</b><small>You'll get a ping for polls, the Ikon group link and powder days, and you pick which in Settings. iPhones only allow this from the Home Screen app, so do it there, not in Safari.</small><div class="npm"><div class="lab"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Notifications</div><b>Get a ping when it matters</b><span class="bt">Turn on</span></div></li>
+  <li><b>Optional: drag it into your dock.</b><small>Press and hold any icon, tap Edit Home Screen, then drag it down.</small></li>
+</ol>
 
-  <ol class="steps" id="android" hidden>
-    <li><b>Open the app in Chrome.</b><small>Do the next steps from the app itself, not from this page.</small><a class="go sm" href="/app/">Open the app</a></li>
-    <li><b>Tap the menu</b> <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="1" fill="#9fd6df"/><circle cx="12" cy="12" r="1" fill="#9fd6df"/><circle cx="12" cy="18" r="1" fill="#9fd6df"/></svg></span><small>The three dots in the top-right corner.</small></li>
-    <li><b>Tap Add to Home screen.</b><small>On some phones it says Install app instead.</small></li>
-    <li><b>Tap Add or Install.</b></li>
-  </ol>
+  
 
-  <div class="note"><b>First time you open it,</b> pick your name so the app knows who you are. Everything you add (flights, cars, dinners) is shared with the whole group.</div>
+  <div class="note"><b>Everything you add is shared with the whole group:</b> flights, cars, dinners, the grocery list, polls. Pick your name once and the app remembers you.</div>
 
 </div>
 <script>
-  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-    document.getElementById('ios').hidden = b.dataset.t !== 'ios';
-    document.getElementById('android').hidden = b.dataset.t !== 'android';
-  });
-  if (/Android/i.test(navigator.userAgent)) document.querySelector('[data-t="android"]').click();
-</script>
+  </script>
 </body>
 </html>
