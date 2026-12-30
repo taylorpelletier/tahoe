@@ -4010,7 +4010,7 @@ function npDraw() {
   $('#npList').innerHTML = NP_KINDS.map(([k, t, s]) => `<button type="button" class="nprow" data-np="${k}" aria-pressed="${p[k] ? 'true' : 'false'}"><span><b>${t}</b><small>${s}</small></span><i class="sw"></i></button>`).join('');
   $('#npList').querySelectorAll('[data-np]').forEach(b => b.onclick = () => { const q = npPrefs(); q[b.dataset.np] = q[b.dataset.np] ? 0 : 1; LS.set('npref', q); osWho(); npDraw(); });
 }
-$('#npTest').onclick = () => { if (!npOn()) return toast('Turn notifications on first'); send({ action: 'testPush', name: who() }, () => {}); toast('Sent. It should land in a few seconds'); };
+$('#npTest').onclick = () => { if (!npOn()) return toast('Turn notifications on first'); toast('Sending a test…'); send({ action: 'testPush', name: who() }, () => {}); };
 $('#npDone').onclick = () => $('#npModal').classList.remove('on');
 const NP_BELL = '<svg class="npi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
 const NP_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
