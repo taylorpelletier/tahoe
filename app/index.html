@@ -3076,7 +3076,7 @@ function renderWeek() {
       e.preventDefault(); const rv = (S.reservations || []).find(x => x.id === a.dataset.wres), it = rv && xItems().find(i => i.kind !== 'event' && i.name === rv.place);
       weekOpen(it ? () => xOpen(it.key) : rv ? () => needName(() => editRes(rv.id)) : null); }));
     if (NEWX) r.querySelectorAll('[data-wev]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k = 'ev:' + a.dataset.wev; weekOpen(xItems().some(i => i.key === k) ? () => xOpen(k) : null); }));
-    r.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k = !a.dataset.slot && tkKey(+a.dataset.dn); if (k) return weekOpen(() => xOpen(k)); openDinner(+a.dataset.dn, a.dataset.slot ? { slot: a.dataset.slot } : null); }));
+    r.querySelectorAll('[data-dn]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k = tkKey(+a.dataset.dn, a.dataset.slot); if (k) return weekOpen(() => xOpen(k)); openDinner(+a.dataset.dn, a.dataset.slot ? { slot: a.dataset.slot } : null); }));
   });
 }
 let weekPast = false;
@@ -3182,7 +3182,9 @@ function dnIng() {
 // On-mountain spots read Base area / Mid-mountain; drive-home spots show time from the base when planning après
 function dnWhere(n) { const l = xApresLoc({ kind: 'spot', name: n }); if (l === 'Base area' || l === 'Mid-mountain' || (l && DN && DN.slot === 'apres')) return l; return ((C.chips || {})[n] || [])[0]; }
 // (preview) a planned takeout night opens its spot's Explore card (which carries the plan ticket to edit it)
-function tkKey(d) { const D = dinnerOf(d); return NEWX && D && D.mode === 'takeout' && (C.takeout || []).some(t => t[0] === D.place) ? 'tk:' + D.place : ''; }
+function tkKey(d, slot) { const D = dinnerOf(d, slot); if (!NEWX || !D || !D.place) return '';
+  if (D.mode === 'takeout') return (C.takeout || []).some(t => t[0] === D.place) ? 'tk:' + D.place : '';
+  if (D.mode !== 'out') return ''; const it = xItems().find(i => !i.takeout && i.kind !== 'event' && i.kind !== 'act' && i.name === D.place); return it ? it.key : ''; }
 function dnTkSpots() { return (C.takeout || []).map(t => ({ n: t[0], sub: t[1] + ' · ' + t[6], res: false, img: picOf(t[3], t[10] || ''), crop: t[11] || '', tk: /^tel:/.test(t[4]) ? 'Call' : t[4] ? 'Online' : 'In person' })); }
 function dnSpots() {
   const area = Object.fromEntries((C.eat.areas || []).map(a => [a[0], a[1]]));
@@ -3569,7 +3571,11 @@ function xSheetHTML(key, ghost) {
   const names = ppl.length > 4 ? ppl.slice(0, 3).join(', ') + ' +' + (ppl.length - 3) : ppl.length > 1 ? ppl.slice(0, -1).join(', ') + ' & ' + ppl[ppl.length - 1] : ppl[0];
   const whoTxt = ppl.length ? `<b>${esc(names)}</b> ${ppl.length === 1 && !me ? 'wants' : 'want'} to go` : 'Nobody yet · tap the heart if you’re in';
   const tickets = it.res.map(r => `<div class="xdt" data-xedit="${esc(r.id)}" role="button" tabindex="0"><div class="xts"><small>${DOW(+r.day).toUpperCase()}</small><b>${+r.day}</b>${r.time ? `<em>${esc(String(r.time).replace(':00', ''))}</em>` : ''}</div><div class="xtb"><small>${resSlot(r) === 'apres' ? 'Après' : 'Dinner'} · Booked</small><b>${[+r.party ? 'Party of ' + (+r.party) : '', r.under ? 'under ' + esc(r.under) : ''].filter(Boolean).join(' · ') || 'Reservation'}</b>${r.cancelBy || /^(yes|true)$/i.test(String(r.card || '')) ? `<span>${/^(yes|true)$/i.test(String(r.card || '')) ? CARD_ICO : ''}${r.cancelBy ? 'Cancel by ' + esc(r.cancelBy) : 'Card on file'}</span>` : '<span>Tap to edit</span>'}</div></div>`).join('');
-  const tkT = !it.takeout ? '' : (S.dinners || []).filter(D => D.mode === 'takeout' && D.place === it.name && (D.slot || 'dinner') === 'dinner').sort((a, b) => +a.day - +b.day).map(D => {
+  const SLOTN = { dinner: 'Dinner', apres: 'Après', drinks: 'Bday drinks' };
+  const outT = it.takeout || it.kind === 'event' ? '' : (S.dinners || []).filter(D => D.mode === 'out' && D.place === it.name).sort((a, b) => (+a.day - +b.day) || mins(a.time) - mins(b.time)).map(D => {
+    const tm = D.time ? String(D.time).replace(':00', '') : '';
+    return `<div class="xdt" data-xdnedit="${+D.day}" data-slot="${esc(D.slot || 'dinner')}" role="button" tabindex="0"><div class="xts"><small>${DOW(+D.day).toUpperCase()}</small><b>${+D.day}</b>${tm ? `<em>~${esc(tm)}</em>` : ''}</div><div class="xtb"><small>${SLOTN[D.slot || 'dinner'] || 'Plan'} · Planned</small><b>Walk-in${D.by ? ' · ' + esc(crewName(D.by)) + '’s plan' : ''}</b><span>Tap to edit</span></div></div>`; }).join('');
+  const tkT = !it.takeout ? outT : (S.dinners || []).filter(D => D.mode === 'takeout' && D.place === it.name && (D.slot || 'dinner') === 'dinner').sort((a, b) => +a.day - +b.day).map(D => {
     const pk = cooksOf(D), nm = pk.length < 2 ? pk.join('') : pk.slice(0, -1).join(', ') + ' & ' + pk[pk.length - 1], tm = D.time ? String(D.time).replace(':00', '').replace(/\s?[AP]M$/i, '') : '';
     return `<div class="xdt tk" data-xtkedit="${+D.day}" role="button" tabindex="0"><div class="xts"><small>${DOW(+D.day).toUpperCase()}</small><b>${+D.day}</b>${XBAG}</div><div class="xtb"><small>Takeout · Planned</small><b>${D.how === 'delivery' ? 'Delivery' : nm ? esc(nm) + ' picking up' : 'Pickup'}${tm ? ' · ~' + esc(tm) : ''}</b><span>Tap to edit</span></div></div>`; }).join('');
   const run = it.plan ? `<div class="evrun"><h6>${esc(it.plan[1])}</h6>${it.plan[2].map(([t, w]) => `<div><time>${esc(t)}</time><span>${esc(w)}</span></div>`).join('')}</div>` : '';
@@ -3626,6 +3632,7 @@ function xBind(cur, it) {
   cur.querySelectorAll('[data-xhouse]').forEach(b => b.onclick = () => { xClose(); location.hash = '#house'; });
   cur.querySelectorAll('[data-xedit]').forEach(b => b.onclick = () => { xClose(); needName(() => editRes(b.dataset.xedit)); });
   cur.querySelectorAll('[data-xtkedit]').forEach(b => b.onclick = () => { xClose(); needName(() => openDinner(+b.dataset.xtkedit)); });
+  cur.querySelectorAll('[data-xdnedit]').forEach(b => b.onclick = () => { xClose(); needName(() => openDinner(+b.dataset.xdnedit, b.dataset.slot !== 'dinner' ? { slot: b.dataset.slot } : null)); });
   cur.querySelectorAll('[data-xevdel],[data-xsugdel]').forEach(b => b.onclick = () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.style.color = 'var(--orange)'; return; }
     xClose();
