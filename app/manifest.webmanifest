@@ -1,0 +1,12 @@
+{
+  "name": "Tahoe 2027",
+  "short_name": "Tahoe 2027",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#13232e",
+  "theme_color": "#13232e",
+  "icons": [
+    { "src": "img/icon-cab-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-cab-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

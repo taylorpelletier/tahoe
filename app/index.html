@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <link rel="apple-touch-icon" href="img/icon-cab.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-cab-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -844,6 +845,22 @@ html.nx #homePoll:empty{display:none}
 .pvx{display:flex;justify-content:center;gap:22px;margin-top:12px}.pvx .wedit:disabled{opacity:.4}
 .pvbk{margin-top:8px;background:#1f4a50!important;color:#9fd6df!important;box-shadow:inset 0 0 0 1.5px #6cb6d1;text-decoration:none}
 .xt.xpl{border:1.5px dashed #f6a877;background:none}.xt.xpl .xts{background:none;border-right:1.5px dashed #f6a877}.xt.xpl .xts small,.xt.xpl .xts b,.xt.xpl .xtb small{color:#ffc39c}.xt.xpl .xts .xhi{stroke:#ffc39c}.xt.xpl .xtb span.pl{color:#ffc39c;font-weight:600;font-size:12.5px;margin-top:6px}
+/* (preview) notifications */
+#homePush:empty,#homePushSet:empty{display:none}
+.npc{margin-top:16px;border:1.5px solid #6cb6d1;border-radius:16px;background:#1b3140;padding:14px}
+.npc .lab{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.14em;font-weight:700;color:#9fd6df;text-transform:uppercase}
+.npc h3{font:400 26px/1 'Bebas Neue',sans-serif;color:#fff;margin:7px 0 4px}.npc .by{font-size:13px;color:#9db4bf;line-height:1.45}.npc .by b{color:#dbe7ee;font-weight:600}
+.npsh svg{width:15px;height:15px;vertical-align:-2px;fill:none;stroke:#9fd6df;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.npi{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.npb{display:flex;gap:10px;margin-top:12px}.npb button{flex:1;height:44px;border-radius:12px;border:0;font:700 14.5px 'Work Sans',sans-serif;cursor:pointer}
+.np1{background:#1f4a50;color:#9fd6df;box-shadow:inset 0 0 0 1.5px #6cb6d1}.np2{background:none;color:#7f9aa8}
+.npset{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:22px 0 4px;border:0;background:none;color:#7f9aa8;font:500 13px 'Work Sans',sans-serif;cursor:pointer;padding:8px}
+.npsheet .kk{font-size:11px;letter-spacing:.14em;font-weight:700;color:#9fd6df;text-transform:uppercase}
+#npList{margin-top:12px}.nprow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 0;border:0;border-bottom:1px solid #27465a;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.nprow b{display:block;color:#fff;font-weight:600;font-size:15px}.nprow small{display:block;color:#9db4bf;font-size:12.5px;margin-top:2px}
+.nprow .sw{flex:none;width:46px;height:28px;border-radius:99px;background:#27465a;position:relative;transition:background .2s}.nprow .sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#9db4bf;transition:transform .25s cubic-bezier(.2,.85,.25,1),background .2s}
+.nprow[aria-pressed=true] .sw{background:#1f4a50;box-shadow:inset 0 0 0 1.5px #6cb6d1}.nprow[aria-pressed=true] .sw::after{transform:translateX(18px);background:#9fd6df}
+.npt{margin-top:16px;background:#1f4a50!important;color:#9fd6df!important;box-shadow:inset 0 0 0 1.5px #6cb6d1}
 html.nx #ikonCard #iAdd{background:#4a2c1e;color:#ffc39c;box-shadow:inset 0 0 0 1.5px #f6a877}
 html.nx #ikonCard a.wbtn{background:#1f4a50;color:#9fd6df;box-shadow:inset 0 0 0 1.5px #6cb6d1}
 /* (preview) dinner tickets, option C: peach outline for house nights, teal outline for going out and bookings */
@@ -861,10 +878,12 @@ html.nx #v-events .xshelf .xt:not(.hm):not(.xgh):not(.xpl){border:1.5px solid #6
   <div class="body">
     <div id="homeHero"></div>
     <div id="homePoll"></div>
+    <div id="homePush"></div>
     <div id="homeNew"></div>
     <div id="homeTodo"></div>
     <div><h2 class="h2">The week</h2>
       <div class="ds" id="weekTl"></div></div>
+    <div id="homePushSet"></div>
   </div>
 </section>
 
@@ -1097,6 +1116,8 @@ html.nx #v-events .xshelf .xt:not(.hm):not(.xgh):not(.xpl){border:1.5px solid #6
   <label>Closes</label><div class="dchips pnc" id="pnClose"></div><div class="sub" id="pnCap" style="margin-top:6px;font-size:12.5px"></div>
   </div><div class="two" style="margin-top:14px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="pnCancel">Cancel</button><button type="submit" class="btn or" id="pnSend">Send to the group</button></div>
 </form></div>
+<div class="modal" id="npModal"><div class="sheet npsheet"><div class="kk">Notifications</div><h2 class="h2">What pings you</h2><div class="sub">Quiet from 10 PM to 7 AM Tahoe time. Anything sent then waits till morning. You never get pinged for something you did.</div>
+  <div id="npList"></div><button type="button" class="btn npt" id="npTest">Send me a test</button><button type="button" class="btn" style="background:#eef2f3;color:var(--ink);margin-top:8px" id="npDone">Done</button></div></div>
 <div class="modal" id="pvModal"><div class="sheet pvsheet"><div id="pvBody"></div><button type="button" class="btn" style="background:#eef2f3;color:var(--ink);margin-top:10px" id="pvDone">Done</button></div></div>
 <div class="modal" id="ikonModal"><form autocomplete="off" class="sheet" id="ikonForm">
   <h2 class="h2">Today’s Ikon group</h2><div class="sub">Make a group in the Ikon app, tap Share or Invite, copy the link and paste it here. Everyone sees it, and it clears at midnight.</div>
@@ -1374,7 +1395,7 @@ function whoIDB(n) { try { const r = indexedDB.open('tahoe', 1); r.onupgradeneed
   if (n !== undefined) st.put(n, 'name'); else { const g = st.get('name'); g.onsuccess = () => { if (g.result && !who()) { setName(g.result, true); render(); } }; } } catch (e) {} }; } catch (e) {} }
 function urlMe(n) { try { const u = new URL(location.href); if (u.searchParams.get('me') === n) return; u.searchParams.set('me', n); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {} }
 function setName(n, quiet) { LS.set('name', n); try { document.cookie = 'tahoe_name=' + encodeURIComponent(n) + ';max-age=34560000;path=/;SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : ''); } catch (e) {} if (!quiet) whoIDB(n); urlMe(n); ME_LINK = ''; try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} }
-function whoDone(n) { if (!n) return; setName(n); $('#whoIn').blur(); $('#nameModal').classList.remove('on'); const p = pending; pending = null; p && p(true); render(); }
+function whoDone(n) { if (!n) return; setName(n); if (typeof osWho === 'function') setTimeout(osWho, 0); $('#whoIn').blur(); $('#nameModal').classList.remove('on'); const p = pending; pending = null; p && p(true); render(); }
 $('#whoGrid').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (b) whoDone(b.dataset.who); });
 $('#whoElse').onclick = () => { $('#whoOther').hidden = false; $('#whoElse').hidden = true; $('#whoIn').focus(); };
 $('#nameForm').onsubmit = e => { e.preventDefault(); whoDone(crewName($('#whoIn').value.trim())); };
@@ -3909,7 +3930,7 @@ function plDraw() {
     needName(() => { const was = plMine(p), ch = was === i ? -1 : i;
       send({ action: 'vote', id: p.id, name: who(), choice: ch }, () => { const q = (S.polls || []).find(x => x.id === p.id); if (!q) return; q.votes = (q.votes || []).filter(v => v.name !== who()).concat(ch >= 0 ? [{ name: who(), choice: ch }] : []); }, true); }); });
   const on = (s, f) => { const b = box.querySelector(s); if (b) b.onclick = f; };
-  on('#pvNudge', () => { send({ action: 'nudgePoll', id: p.id }, () => { const q = (S.polls || []).find(x => x.id === p.id); if (q) q.nudged = new Date().toISOString(); }); toast('Nudged. They’ll get it once notifications are on'); });
+  on('#pvNudge', () => { send({ action: 'nudgePoll', id: p.id, by: who(), names: plWait(p).join(',') }, () => { const q = (S.polls || []).find(x => x.id === p.id); if (q) q.nudged = new Date().toISOString(); }); toast('Nudged the people who haven’t voted'); });
   on('#pvEnd', () => send({ action: 'closePoll', id: p.id }, () => { const q = (S.polls || []).find(x => x.id === p.id); if (q) q.status = 'closed'; }));
   on('#pvDel', () => { $('#pvModal').classList.remove('on'); send({ action: 'deletePoll', id: p.id }, () => { S.polls = (S.polls || []).filter(x => x.id !== p.id); }); });
   on('#pvLock', () => { const d = { day: p.day, slot: 'dinner', mode: 'out', place: W.t, how: bk ? '' : 'walk', time: '', dish: '', cooks: '', by: who() };
@@ -3930,9 +3951,72 @@ $('#pnForm').onsubmit = e => { e.preventDefault(); plCreate(); };
 $('#pvDone').onclick = () => { $('#pvModal').classList.remove('on'); PV_PICK = null; };
 $('#dnPoll').onclick = () => { const d = DN.day, ex = plFor(d), first = DN.place || ''; $('#dnModal').classList.remove('on'); setTimeout(() => ex ? plView(ex.id) : plNew(d, first), 280); };
 setInterval(() => { if (NEWX && (S.polls || []).some(plOpen)) renderPolls(); }, 60e3); // a poll that just hit its close time flips to its result
-function render() { schedTimes(); renderHome(); renderNew(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); renderPolls(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
+/* ---- notifications (preview), sent through OneSignal ----
+   Each phone signs in to OneSignal under the person's name and carries tags: name plus one per kind of alert
+   (ikon, polls, powder, brief; '0' = off). Code.gs sends by those tags, skips whoever did the thing, and holds
+   anything between 10 PM and 7 AM Tahoe time until morning. iPhones only allow this from the Home Screen app. */
+const OS_APP = '7a314431-14a9-4e1f-8945-81901a223e40';
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const PUSH_OK = 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
+const NP_KINDS = [['ikon', 'Ikon group link', 'When someone posts today’s group'], ['polls', 'Polls', 'New polls, nudges, and results'], ['powder', 'Powder alerts', 'Big overnight snow. Starts closer to the trip'], ['brief', 'Morning brief', 'Snow and today’s plan at 7 AM. Starts closer to the trip']];
+let OS = null, OS_LOADING = false;
+const npPrefs = () => Object.assign({ ikon: 1, polls: 1, powder: 1, brief: 1 }, LS.get('npref', {}));
+const npOn = () => !!(OS && OS.Notifications.permission && OS.User.PushSubscription.optedIn);
+function osLoad() {
+  if (!NEWX || OS_LOADING || !PUSH_OK || (IOS && !STANDALONE)) return; OS_LOADING = true;
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async o => {
+    try { await o.init({ appId: OS_APP }); } catch (e) { console.warn('OneSignal', e); return; }
+    OS = o; osWho();
+    try { o.Notifications.addEventListener('permissionChange', () => { osWho(); renderPush(); }); o.User.PushSubscription.addEventListener('change', () => { osWho(); renderPush(); }); } catch (e) {}
+    renderPush();
+  });
+  const s = document.createElement('script'); s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; s.defer = true; document.head.appendChild(s);
+}
+// sign this phone in under the person's name and bring its tags up to date
+function osWho() { if (!OS || !who()) return; try { if (OS.User.externalId !== who()) OS.login(who()); const p = npPrefs(), t = { name: who() }; NP_KINDS.forEach(([k]) => t[k] = p[k] ? '1' : '0'); OS.User.addTags(t); } catch (e) {} }
+async function npAsk() {
+  needName(async () => {
+    if (!OS) { osLoad(); return toast('One sec, still connecting. Try again in a moment'); }
+    try { await OS.Notifications.requestPermission(); } catch (e) {}
+    if (!OS.Notifications.permission) return toast('Notifications are off for this app. Turn them on in Settings > Notifications');
+    try { await OS.User.PushSubscription.optIn(); } catch (e) {}
+    osWho(); renderPush(); toast('Notifications on');
+  });
+}
+function renderPush() {
+  const el = $('#homePush'), set = $('#homePushSet'); if (!el || !set) return;
+  if (!NEWX || !PUSH_OK && !IOS) { el.innerHTML = set.innerHTML = ''; return; }
+  const snooze = LS.get('npSnooze', 0) > Date.now(), on = npOn();
+  set.innerHTML = on ? `<button type="button" class="npset" id="npSetBtn">${NP_BELL}Notifications on · Settings ›</button>` : '';
+  let h = '';
+  if (!on && !snooze) {
+    if (IOS && !STANDALONE) h = `<div class="npc"><div class="lab">${NP_BELL}Get pings on your phone</div><h3>Add the app to your Home Screen</h3><div class="by">iPhones only send notifications to Home Screen apps. Tap <b>Share</b> <span class="npsh">${NP_SHARE}</span>, then <b>Add to Home Screen</b>, then open it from the new icon and turn them on there.</div><div class="npb"><button type="button" class="np2" data-npno>Not now</button></div></div>`;
+    else if (PUSH_OK && !(window.Notification && Notification.permission === 'denied')) h = `<div class="npc"><div class="lab">${NP_BELL}Notifications</div><h3>Get a ping when it matters</h3><div class="by">Polls, the Ikon group, and powder days. You pick which.</div><div class="npb"><button type="button" class="np1" id="npYes">Turn on</button><button type="button" class="np2" data-npno>Not now</button></div></div>`;
+  }
+  el.innerHTML = h;
+  const y = $('#npYes'); if (y) y.onclick = npAsk;
+  el.querySelectorAll('[data-npno]').forEach(b => b.onclick = () => { LS.set('npSnooze', Date.now() + 3 * 864e5); renderPush(); });
+  const sb = $('#npSetBtn'); if (sb) sb.onclick = npOpen;
+}
+function npOpen() { npDraw(); $('#npModal').classList.add('on'); }
+function npDraw() {
+  const p = npPrefs();
+  $('#npList').innerHTML = NP_KINDS.map(([k, t, s]) => `<button type="button" class="nprow" data-np="${k}" aria-pressed="${p[k] ? 'true' : 'false'}"><span><b>${t}</b><small>${s}</small></span><i class="sw"></i></button>`).join('');
+  $('#npList').querySelectorAll('[data-np]').forEach(b => b.onclick = () => { const q = npPrefs(); q[b.dataset.np] = q[b.dataset.np] ? 0 : 1; LS.set('npref', q); osWho(); npDraw(); });
+}
+$('#npTest').onclick = () => { if (!npOn()) return toast('Turn notifications on first'); send({ action: 'testPush', name: who() }, () => {}); toast('Sent. It should land in a few seconds'); };
+$('#npDone').onclick = () => $('#npModal').classList.remove('on');
+const NP_BELL = '<svg class="npi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+const NP_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+// a notification for a poll opens the app at #poll-<id>; Home opens that poll once it has loaded
+let PL_LINK = '';
+function plLink() { if (!PL_LINK) return; const p = (S.polls || []).find(x => x.id === PL_LINK); if (!p) return; PL_LINK = ''; setTimeout(() => plView(p.id), 400); }
+if (NEWX) setTimeout(osLoad, 1500);
+function render() { schedTimes(); renderHome(); renderNew(); renderWeek(); renderCrew(); renderEvents(); renderEat(); renderList(); renderWifi(); renderIkon(); renderPolls(); renderPush(); plLink(); if (DN && $('#dnModal').classList.contains('on')) dnIng(); }
 function route() {
   let v = (location.hash || '#home').slice(1); if (NEWX && v === 'eat') v = 'events';
+  if (/^poll-/.test(v)) { PL_LINK = v.slice(5); v = 'home'; try { history.replaceState(history.state, '', location.pathname + location.search + '#home'); } catch (e) {} }
   const id = ['home', 'house', 'crew', 'mountain', 'events', 'eat', 'list'].includes(v) ? v : 'home';
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === id));
   const prev = curView; curView = id;
