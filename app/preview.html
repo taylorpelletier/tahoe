@@ -3135,7 +3135,7 @@ function dnDraw() {
   const TK = DN.mode === 'takeout'; $('#dnMode').classList.add('m3');
   $('#dnHome').hidden = DN.mode !== 'home'; $('#dnOut').hidden = DN.mode !== 'out' && !TK;
   $('label[for=dnPlace]').textContent = TK ? 'Where from?' : 'Where?';
-  $('#dnTkWho').hidden = !TK; $('#dnTkWho').previousElementSibling.hidden = !TK;
+  $('#dnTkWho').style.display = TK ? '' : 'none'; $('#dnTkWho').previousElementSibling.style.display = TK ? '' : 'none';
   $('#dnTkWho').innerHTML = C.crew.map(p => `<button type="button" data-pk="${esc(p)}" class="${DN.pk.has(p) ? 'on' : ''}">${esc(p)}</button>`).join('');
   $('#dnCooks').innerHTML = C.crew.map(p => `<button type="button" data-cook="${esc(p)}" class="${DN.cooks.has(p) ? 'on' : ''}">${esc(p)}</button>`).join('');
   dnIng(); dnPick();
