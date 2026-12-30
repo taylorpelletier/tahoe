@@ -2502,8 +2502,9 @@ function makeDrift(d,i){
   // (app) steady snowfall: the same light amount from the first frame while the piles build and after (no extra storm)
   const kIdle=t=>1, kPast=t=>.45;
   return function frame(t){
-    // (app) the piles build in step with the tile numbers counting up: start 0.12 s in, 0.9 s long, same ease-out
-    const u0=clamp((t-.12)/.9), u=u0===1?1:1-Math.pow(1-u0,3);
+    // (app) bigger dumps take longer to pile up: light 0.9 s (in step with the numbers counting up), medium 1.4 s,
+    // heavy 2 s, deep 2.6 s; all start 0.12 s in with the same ease-out
+    const u0=clamp((t-.12)/[.9,1.4,2,2.6][i]), u=u0===1?1:1-Math.pow(1-u0,3);
     const p=clamp(u+.045*Math.sin(6.283185307*u)+.017*Math.sin(12.566370614*u));
     const finish=u===1, width=1-.15*(1-ease(p*2.5));
     // Bias early deposition toward windward pockets, then fill in the hollows.
