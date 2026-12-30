@@ -2427,14 +2427,15 @@ const assets = [
 `
 ];
 // Deterministic frames allow seeking without restarting the storm.
-const duration=9, clamp=x=>Math.max(0,Math.min(1,x));
+// (app) SP speeds up the pile building (0.5 = twice as fast); flakes still fall at their own speed
+const SP=.5, duration=9*SP+1, clamp=x=>Math.max(0,Math.min(1,x));
 function ease(x){x=clamp(x);return x*x*(3-2*x)}
 function makeDrift(d,i){
   const pts=d.match(/-?[\d.]+/g).map(Number), n=i===2?3:4;
   let seed=249+i*683;
   const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
   const flakes=Array.from({length:[80,166,250][i]},(_,j)=>{
-    const size=rand(), hit=.64+(j+rand())/[80,166,250][i]*[5.9,6.8,7.7][i];
+    const size=rand(), hit=.64+(j+rand())/[80,166,250][i]*[5.9,6.8,7.7][i]*SP;
     return {hit,x:7+101*rand(),speed:38+32*size+rand()*9,r:.37+.84*size*size,
       alpha:.36+.54*rand(),phase:rand()*6.283};
   });
@@ -2445,9 +2446,9 @@ function makeDrift(d,i){
   const fr=v=>v-Math.floor(v), hx=(c,f)=>fr(Math.sin(c*12.9898+f.seed)*43758.5453);
   // how much of each kind is falling at time t: the after-storm snowfall fades in as the storm ends;
   // the fall-past flakes run at full strength during the storm, then ease down to a light flurry
-  const kIdle=t=>ease((t-6)/2.5), kPast=t=>1-.55*ease((t-6.5)/2.5);
+  const kIdle=t=>ease((t-6*SP)/2), kPast=t=>1-.55*ease((t-6.5*SP)/2.5);
   return function frame(t){
-    const u=clamp((t-.58)/[6.12,7.05,7.92][i]);
+    const u=clamp((t-.58)/([6.12,7.05,7.92][i]*SP));
     const p=clamp(u+.045*Math.sin(6.283185307*u)+.017*Math.sin(12.566370614*u));
     const finish=u===1, width=1-.15*(1-ease(p*2.5));
     // Bias early deposition toward windward pockets, then fill in the hollows.
