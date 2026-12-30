@@ -835,7 +835,7 @@ html.nx #homePoll:empty{display:none}
 .pvr .th{width:54px;height:54px;border-radius:10px;flex:none;background:#22404f center/cover}
 .pvr .t{flex:1;min-width:0}.pvr .t b{display:block;color:#fff;font-weight:600;font-size:15px}.pvr .t small{display:block;font-size:12px;color:#9db4bf;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pvr .crown{font-style:normal;font-size:10.5px;letter-spacing:.12em;font-weight:700;color:#3a2116;background:#f6a877;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
-.pini{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.pini:empty{display:none}.pini i{font-style:normal;width:25px;height:25px;border-radius:50%;background:#2a4a5c;color:#dbe7ee;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}.pini i.y{background:#f6a877;color:#3a2116}
+.pini{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.pini:empty{display:none}.pini i{font-style:normal;min-width:25px;height:25px;padding:0 2px;box-sizing:border-box;border-radius:99px;background:#2a4a5c;color:#dbe7ee;font-size:9.5px;letter-spacing:-.02em;font-weight:700;display:flex;align-items:center;justify-content:center}.pini i.y{background:#f6a877;color:#3a2116}
 .pvr .n{font:400 26px/1 'Bebas Neue',sans-serif;color:#cfe0e6}.pvr.me .n,.pvr.win .n{color:#ffc39c}
 .pvr .ck{width:22px;height:22px;border-radius:50%;border:2px solid #2f5366;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}.pvr.me .ck{border:0;background:#f6a877;color:#3a2116}
 .pmeta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:12.5px;color:#9db4bf}.pmeta b{color:#fff}
@@ -1167,6 +1167,8 @@ const C = {
     'Four of the five bedrooms have their own balcony'
   ],
   crew: ['Taylor', 'Sarah', 'Jeremy', 'Sydney', 'Jeff', 'Jordan', 'Brad', 'Brittany', 'Ben', 'Brennan', 'Dan'],
+  // first + last initial for vote bubbles; Jeremy B and Jordan B get a second letter so they don't match
+  inits: { Taylor: 'TP', Sarah: 'SF', Jeremy: 'JeB', Sydney: 'SJ', Jeff: 'JR', Jordan: 'JoB', Brad: 'BS', Brittany: 'BB', Ben: 'BW', Brennan: 'BE', Dan: 'DG' },
   airports: { Brad: 'SFO', Brittany: 'SFO' }, // everyone else flies into RNO
   cars: [
     { n: '1', type: 'Full-size SUV', at: 'RNO' },
@@ -3821,7 +3823,7 @@ const plWait = p => C.crew.filter(n => !plVotes(p).some(v => v.name === n));
 const plSpot = o => { const x = o && o.k ? dnSpots().find(s => s.n === o.k) : null; return x || { n: o ? o.t : '', sub: '', img: '', res: false }; };
 // two-letter initials that stay unique across the crew (Jeremy JE, Jeff JF, Brad BR, Brittany BI…)
 const PL_INI = (() => { const used = new Set(), m = {}; (C.crew || []).forEach(n => { const u = n.toUpperCase(); let k = u.slice(0, 2); for (let i = 2; used.has(k) && i < u.length; i++) k = u[0] + u[i]; used.add(k); m[n] = k; }); return m; })();
-const plIni = n => PL_INI[n] || ini(n);
+const plIni = n => (C.inits || {})[n] || PL_INI[n] || ini(n);
 const plWhen = p => { const t = [p.closes ? Date.parse(p.closes) : Infinity, p.day ? PL_CAP(p.day) : Infinity].reduce((a, b) => Math.min(a, b)); if (!isFinite(t)) return 'Closes when everyone votes';
   const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(t).replace(':00', '');
   return (p.closes ? 'Closes ' : 'Closes when everyone votes, or ') + f; };
