@@ -3397,9 +3397,11 @@ function xEvCard(it) {
 }
 function xTicket(r) {
   const d = +r.day, slot = resSlot(r) === 'apres' ? 'Après' : /park/i.test(r.place) ? 'Parking' : 'Dinner';
-  return `<div class="xt" data-xres="${esc(r.id)}" role="button" tabindex="0"><div class="xts"><small>${DOW(d).toUpperCase()}</small><b>${d}</b>${r.time ? `<em>${esc(String(r.time).replace(':00', ''))}</em>` : ''}</div><div class="xtb"><small>${slot}</small><b>${esc(r.place)}</b><span>${[+r.party ? 'Party of ' + (+r.party) : '', r.under ? esc(r.under) : ''].filter(Boolean).join(' · ')}</span></div></div>`;
+  return `<div class="xt" data-xres="${esc(r.id)}" role="button" tabindex="0"><div class="xts"><small>${DOW(d).toUpperCase()}</small><b>${d}</b>${r.time ? `<em>${esc(String(r.time).replace(':00', ''))}</em>` : ''}</div><div class="xtb"><small>${slot}</small><b>${esc(xNick(r.place))}</b><span>${[+r.party ? 'Party of ' + (+r.party) : '', r.under ? esc(r.under) : ''].filter(Boolean).join(' · ')}</span></div></div>`;
 }
 // a night on the Dinners shelf that isn't a reservation: cooking at the house, going out without a booking, or nothing yet
+// shelf tickets use a place's short name (Bridgetender, not Bridgetender Tavern & Grill) so it fits
+const xNick = n => (C.nick || {})[n] || n;
 const XBAG = '<svg viewBox="0 0 24 24" class="xhi" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
 const XHOUSE = '<svg viewBox="0 0 24 24" class="xhi" aria-hidden="true"><path d="M3 11.6l9-7.1 9 7.1"/><path d="M5.6 9.6v9.9h12.8V9.6"/></svg>';
 function xDinTicket(d) {
@@ -3412,9 +3414,9 @@ function xDinTicket(d) {
     const pk = cooksOf(D), nm = pk.length < 2 ? pk.join('') : pk.slice(0, -1).join(', ') + ' & ' + pk[pk.length - 1], dl = D.how === 'delivery';
     const line = [dl ? 'Delivery' : nm ? nm + ' picking up' : 'Pickup', D.time ? '~' + String(D.time).replace(':00', '').replace(/\s?[AP]M$/i, '') : ''].filter(Boolean).join(' · ');
     const t = (C.takeout || []).find(x => x[0] === D.place), how = !t ? '' : /^tel:/.test(t[4]) ? 'Call to order' : t[4] ? 'Order online' : 'Order in person';
-    return `<div class="xt hm" data-xdn="${d}" role="button" tabindex="0">${stub(XBAG)}<div class="xtb"><small>Takeout at the house</small><b>${esc(D.place || 'Spot TBD')}</b><span class="ck">${esc(line)}</span>${how ? `<span class="gn">${how}</span>` : ''}</div></div>`;
+    return `<div class="xt hm" data-xdn="${d}" role="button" tabindex="0">${stub(XBAG)}<div class="xtb"><small>Takeout at the house</small><b>${esc(D.place ? xNick(D.place) : 'Spot TBD')}</b><span class="ck">${esc(line)}</span>${how ? `<span class="gn">${how}</span>` : ''}</div></div>`;
   }
-  if (D && D.mode === 'out') return `<div class="xt" data-xdn="${d}" role="button" tabindex="0">${stub(D.time ? `<em>~${esc(String(D.time).replace(':00', ''))}</em>` : '')}<div class="xtb"><small>Going out</small><b>${esc(D.place || 'Spot TBD')}</b><span>${D.place ? 'No reservation' : 'Pick a spot'}</span></div></div>`;
+  if (D && D.mode === 'out') return `<div class="xt" data-xdn="${d}" role="button" tabindex="0">${stub(D.time ? `<em>~${esc(String(D.time).replace(':00', ''))}</em>` : '')}<div class="xtb"><small>Going out</small><b>${esc(D.place ? xNick(D.place) : 'Spot TBD')}</b><span>${D.place ? 'No reservation' : 'Pick a spot'}</span></div></div>`;
   return `<div class="xt xgh" data-xdn="${d}" role="button" tabindex="0">${stub()}<div class="xtb"><small>Dinner</small><b>Not planned</b><span class="pl">+ Plan it</span></div></div>`;
 }
 const xShelf = (title, sub, inner, cat) => `<section class="xsec"><div class="xsh"><h2>${title}${sub ? `<small>${esc(sub)}</small>` : ''}</h2>${cat ? `<button type="button" class="xall" data-xall="${esc(cat)}">See all ›</button>` : ''}</div><div class="xshelf">${inner}</div></section>`;
