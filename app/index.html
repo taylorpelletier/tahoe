@@ -2868,10 +2868,9 @@ function bpAnim(slid) {
   seats.forEach(s => { s.querySelectorAll('.sfx').forEach(x => x.remove()); s.classList.remove('ring'); s.style.color = ''; s.getAnimations().forEach(a => a.cancel());
     if (!s.classList.contains('on')) return;
     const a = s.animate([
-      { background: '#22404f', color: '#9fc3cf', boxShadow: 'inset 0 0 0 1.5px #3b6175, 0 0 0 0 rgba(108,182,209,0)' },
-      { background: '#1f4a50', color: '#9fd6df', boxShadow: 'inset 0 0 0 1.5px #6cb6d1, 0 0 6px 0 rgba(108,182,209,.35)', offset: .8 },
-      { background: '#1f4a50', color: '#9fd6df', boxShadow: 'inset 0 0 0 1.5px #6cb6d1, 0 0 0 0 rgba(108,182,209,0)' }
-    ], { duration: WD, delay: W0, easing: ease, fill: 'both' });
+      { background: '#22404f', color: '#9fc3cf', boxShadow: 'inset 0 0 0 1.5px #3b6175' },
+      { background: '#1f4a50', color: '#9fd6df', boxShadow: 'inset 0 0 0 1.5px #6cb6d1' }
+    ], { duration: WD, delay: W0, easing: 'ease-out', fill: 'both' }); // one steady build, no halo or overshoot
     a.onfinish = () => a.cancel(); // the finished frame matches the seat's lit CSS, so handing back is seamless
   });
 }
