@@ -3859,6 +3859,17 @@ function bgLock() {
   const heal = () => { sync(); if (!open()) { H.classList.remove('bglock'); locked = false; const b = document.body.style; if (b.position === 'fixed') Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); if (b.overflow === 'hidden') b.overflow = ''; } };
   addEventListener('hashchange', heal); document.addEventListener('visibilitychange', heal); document.addEventListener('touchstart', heal, { passive: true });
 }
+// iPhone home-screen apps can mis-aim the first tap on the fixed tab bar right after coming back, so it lands on
+// whatever full-width row is underneath (often Home's grocery row). Any tap that falls inside the tab bar's area
+// counts as a tab tap, and the layout gets nudged back into place whenever the app returns.
+{ const nav = document.querySelector('nav');
+  const covered = () => !!(document.querySelector('.modal.on') || document.documentElement.classList.contains('kbd') || [['xd'], ['lbx'], ['kGate']].some(([id]) => { const e = document.getElementById(id); return e && !e.hidden && getComputedStyle(e).display !== 'none'; }));
+  const tabAt = (x, y) => { const r = nav.getBoundingClientRect(); if (!r.height || y < r.top || y > r.bottom) return null;
+    return [...nav.querySelectorAll('a')].find(a => { if (!a.offsetWidth) return false; const q = a.getBoundingClientRect(); return x >= q.left && x <= q.right; }) || null; };
+  document.addEventListener('click', e => { if (!nav || nav.contains(e.target) || covered()) return; const a = tabAt(e.clientX, e.clientY); if (!a) return;
+    e.preventDefault(); e.stopPropagation(); if (location.hash !== a.getAttribute('href')) location.hash = a.getAttribute('href'); }, true);
+  const nudge = () => { if (!nav) return; nav.style.transform = 'translate3d(0,0,.01px)'; requestAnimationFrame(() => { nav.style.transform = ''; const y = scrollY; scrollTo(scrollX, y + 1); scrollTo(scrollX, y); }); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nudge(); }); addEventListener('pageshow', nudge); }
 xMount(); mObs(); bgLock(); route(); render(); load();
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => setTimeout(xWarm, 600), { timeout: 2500 });
 // Auto-update: when the app is opened or brought back to the front, check whether a newer version is up and reload into it.
