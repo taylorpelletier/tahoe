@@ -1594,7 +1594,8 @@ async function kBoardBar() { // 5 · a little plane flies the dotted route, then
   await kwait(450); gateClose();
 }
 // ?checkin=1 replays the check-in on a phone that's already in (for trying the animations again)
-if (!demo && /[?&]checkin=1/.test(location.search)) { try { const u = new URL(location.href); u.searchParams.delete('checkin'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {} gateOpen(); }
+// never inside a Home Screen app: an icon pinned from a ?checkin=1 link reopens at that address and would replay it every time
+if (!demo && !STANDALONE && /[?&]checkin=1/.test(location.search)) { try { const u = new URL(location.href); u.searchParams.delete('checkin'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {} gateOpen(); }
 // first visit with nothing stored: show the gate right away (it closes by itself if the trip has no password)
 if (!demo && !KEY && !LS.get('state', null)) gateOpen(KEY_LINK ? 'names' : undefined);
 if (!demo && !KEY && KEY_LINK) { // an invite link: check its password, then go straight to the names
