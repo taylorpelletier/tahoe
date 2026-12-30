@@ -2857,30 +2857,22 @@ function renderHome() {
 // Boarding pass (preview), every time you land on Home: the countdown counts up, and each checked-in seat lights its
 // ring from the top, counterclockwise, with a brighter tip on the line; then the middle fades in and the letter glows.
 function bpAnim(slid) {
-  // Every visit to Home: the countdown counts up; a reveal travels left to right at a steady pace along the seat row
-  // (about 2 s however many are checked in). Each checked-in seat draws its ring as the reveal reaches its spot, and the
-  // plane, route and bag are wiped in on the same clock: a bright sheen at the front and an afterglow that hugs each
-  // shape's own outline, follows the tip and fades.
+  // Every visit to Home: the countdown counts down; the plane, route and bag are wiped in (a bright sheen at the front and
+  // an afterglow that hugs each shape's outline), and the checked-in seats glow up from unlit to lit on that same clock.
   const pass = $('#homeHero .pass'); if (!NEWX || !pass || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   bpFlip(pass, slid ? 300 : 0);
   const C = 2 * Math.PI * 9.75, ease = 'cubic-bezier(.45,.05,.35,1)', RD = 600, STEP = 80, T = 'scale(-1,1) translate(-21,0) rotate(-90 10.5 10.5)';
   const seats = [...pass.querySelectorAll('.seat')], base = slid ? 500 : 200, W0 = base, WD = Math.max(0, seats.length - 1) * STEP + RD;
   bpRoute(pass, W0, WD);
-  seats.forEach((s, i) => { if (!s.classList.contains('on')) return;
-    s.querySelectorAll('.sfx').forEach(x => x.remove()); s.style.color = ''; s.classList.add('ring');
-    const d0 = base + i * STEP, fill = document.createElement('i'); fill.className = 'sfx sfill';
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 21 21'); svg.setAttribute('class', 'sfx sring');
-    svg.innerHTML = `<circle cx="10.5" cy="10.5" r="9.75" fill="none" stroke="#6cb6d1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="${T}"/><circle cx="10.5" cy="10.5" r="9.75" fill="none" stroke="#e3f5f8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 ${C}" stroke-dashoffset="6" transform="${T}" style="opacity:0;filter:drop-shadow(0 0 1.5px rgba(159,214,223,.8))"/>`;
-    s.append(fill, svg); const [ring, tip] = svg.querySelectorAll('circle'), o = (d, x) => Object.assign({ fill: 'both', delay: d }, x);
-    ring.animate([{ strokeDashoffset: C }, { strokeDashoffset: 0 }], o(d0, { duration: RD, easing: ease }));
-    ring.animate([{ filter: 'drop-shadow(0 0 0px #6cb6d1)' }, { filter: 'drop-shadow(0 0 2px #9fd6df)', offset: .5 }, { filter: 'drop-shadow(0 0 0px #6cb6d1)' }], o(d0, { duration: RD })); // glow rides along while drawing and is gone when the ring closes
-    tip.animate([{ strokeDashoffset: 6 }, { strokeDashoffset: 6 - C }], o(d0, { duration: RD, easing: ease }));
-    tip.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], o(d0, { duration: RD }));
-    fill.animate([{ opacity: 0 }, { opacity: 1 }], o(d0 + RD * .55, { duration: 500, easing: 'ease-out' }));
-    const last = s.animate([{ color: '#9fc3cf' }, { color: '#9fd6df' }], o(d0 + RD * .5, { duration: 450, easing: 'ease-out' })); // the letter just warms to teal: no flash at the end
-    // no hand-off at the end: the drawn ring and fill simply stay as the seat's lit look (swapping to the plain CSS
-    // ring made iPhone redraw it a hair bigger, which read as a pop). The next visit clears and redraws them.
-    last.onfinish = () => { s.style.color = '#9fd6df'; last.cancel(); };
+  // Checked-in seats start in the unlit look and their glow builds to lit teal on the same clock as the plane and bag
+  seats.forEach(s => { s.querySelectorAll('.sfx').forEach(x => x.remove()); s.classList.remove('ring'); s.style.color = ''; s.getAnimations().forEach(a => a.cancel());
+    if (!s.classList.contains('on')) return;
+    const a = s.animate([
+      { background: '#22404f', color: '#9fc3cf', boxShadow: 'inset 0 0 0 1.5px #3b6175, 0 0 0 0 rgba(108,182,209,0)' },
+      { background: '#1f4a50', color: '#9fd6df', boxShadow: 'inset 0 0 0 1.5px #6cb6d1, 0 0 6px 0 rgba(108,182,209,.35)', offset: .8 },
+      { background: '#1f4a50', color: '#9fd6df', boxShadow: 'inset 0 0 0 1.5px #6cb6d1, 0 0 0 0 rgba(108,182,209,0)' }
+    ], { duration: WD, delay: W0, easing: ease, fill: 'both' });
+    a.onfinish = () => a.cancel(); // the finished frame matches the seat's lit CSS, so handing back is seamless
   });
 }
 // Split-flap countdown (preview). Each character is drawn in two halves with a soft shaded seam where the flaps meet.
