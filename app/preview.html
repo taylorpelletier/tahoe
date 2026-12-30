@@ -3080,7 +3080,7 @@ function dnDraw() {
     w.innerHTML = dnNights().map(n => { const busy = slotBusy(n, DN.slot); return `<button type="button" data-day="${n}" class="${n === d ? 'on' : ''}"><span>${DOW(n)} 3/${n}${busy ? '<i class="bz"></i>' : ''}</span></button>`; }).join('');
     // the date highlight slides to the new night, same as the time strip
     if (NEWX) { if (keep) w.prepend(keep); requestAnimationFrame(() => tSel(w, glide)); } }
-  $('#dnMode').innerHTML = `<button type="button" data-m="home" class="${DN.mode === 'home' ? 'on' : ''}">${DN_HOUSE}At the house</button><button type="button" data-m="takeout" class="${DN.mode === 'takeout' ? 'on' : ''}">${DN_BAG}Takeout</button><button type="button" data-m="out" class="${DN.mode === 'out' ? 'on' : ''}">${DN_FORK}Going out</button>`;
+  $('#dnMode').innerHTML = `<button type="button" data-m="home" class="${DN.mode === 'home' ? 'on' : ''}">${DN_HOUSE}Cook</button><button type="button" data-m="takeout" class="${DN.mode === 'takeout' ? 'on' : ''}">${DN_BAG}Takeout</button><button type="button" data-m="out" class="${DN.mode === 'out' ? 'on' : ''}">${DN_FORK}Go out</button>`;
   const TK = DN.mode === 'takeout'; $('#dnMode').classList.add('m3');
   $('#dnHome').hidden = DN.mode !== 'home'; $('#dnOut').hidden = DN.mode !== 'out' && !TK;
   $('label[for=dnPlace]').textContent = TK ? 'Where from?' : 'Where?';
