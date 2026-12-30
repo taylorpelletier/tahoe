@@ -1116,7 +1116,7 @@ html.nx #v-events .xshelf .xt:not(.hm):not(.xgh):not(.xpl){border:1.5px solid #6
   <label>Closes</label><div class="dchips pnc" id="pnClose"></div><div class="sub" id="pnCap" style="margin-top:6px;font-size:12.5px"></div>
   </div><div class="two" style="margin-top:14px"><button type="button" class="btn" style="background:#eef2f3;color:var(--ink)" id="pnCancel">Cancel</button><button type="submit" class="btn or" id="pnSend">Send to the group</button></div>
 </form></div>
-<div class="modal" id="npModal"><div class="sheet npsheet"><div class="kk">Notifications</div><h2 class="h2">What pings you</h2><div class="sub">Quiet from 10 PM to 7 AM Tahoe time. Anything sent then waits till morning. You never get pinged for something you did.</div>
+<div class="modal" id="npModal"><div class="sheet npsheet"><div class="kk">Notifications on</div><h2 class="h2">What pings you</h2><div class="sub">Quiet from 10 PM to 7 AM Tahoe time. Anything sent then waits till morning. You never get pinged for something you did.</div>
   <div id="npList"></div><button type="button" class="btn npt" id="npTest">Send me a test</button><button type="button" class="btn" style="background:#eef2f3;color:var(--ink);margin-top:8px" id="npDone">Done</button></div></div>
 <div class="modal" id="pvModal"><div class="sheet pvsheet"><div id="pvBody"></div><button type="button" class="btn" style="background:#eef2f3;color:var(--ink);margin-top:10px" id="pvDone">Done</button></div></div>
 <div class="modal" id="ikonModal"><form autocomplete="off" class="sheet" id="ikonForm">
@@ -3983,7 +3983,7 @@ async function npAsk() {
     try { await OS.Notifications.requestPermission(); } catch (e) {}
     if (!OS.Notifications.permission) return toast('Notifications are off for this app. Turn them on in Settings > Notifications');
     try { await OS.User.PushSubscription.optIn(); } catch (e) {}
-    osWho(); renderPush(); toast('Notifications on');
+    osWho(); renderPush(); setTimeout(npOpen, 350); // straight to the choices, so nobody has to find Settings
   });
 }
 function renderPush() {
