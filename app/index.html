@@ -2431,8 +2431,9 @@ const assets = [
 `
 ];
 // Deterministic frames allow seeking without restarting the storm.
-// (app) SP speeds up the pile building (0.5 = twice as fast, 0.3 = about three times); flakes still fall at their own speed
-const SP=.3, duration=9*SP+1, clamp=x=>Math.max(0,Math.min(1,x));
+// (app) SP sets how long the piles take to build (1 = the original timing); the build eases out, fast at first then settling.
+// Flakes still fall at their own speed
+const SP=.4, duration=9*SP+1, clamp=x=>Math.max(0,Math.min(1,x));
 function ease(x){x=clamp(x);return x*x*(3-2*x)}
 function makeDrift(d,i){
   const pts=d.match(/-?[\d.]+/g).map(Number), n=i===2?3:4;
@@ -2452,7 +2453,7 @@ function makeDrift(d,i){
   // the fall-past flakes run at full strength during the storm, then ease down to a light flurry
   const kIdle=t=>ease((t-6*SP)/2), kPast=t=>1-.55*ease((t-6.5*SP)/2.5);
   return function frame(t){
-    const u=clamp((t-.58)/([6.12,7.05,7.92][i]*SP));
+    const u0=clamp((t-.3)/([6.12,7.05,7.92][i]*SP)), u=u0===1?1:1-Math.pow(1-u0,3);
     const p=clamp(u+.045*Math.sin(6.283185307*u)+.017*Math.sin(12.566370614*u));
     const finish=u===1, width=1-.15*(1-ease(p*2.5));
     // Bias early deposition toward windward pockets, then fill in the hollows.
