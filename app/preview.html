@@ -3005,6 +3005,10 @@ function renderWeek() {
       else plans += row('m', FORK, 'Dinner TBD', '#', dt);
     }
     if (cel) { const B = dinnerOf(d, 'drinks'); plans += row('bd', CAKE, B && B.place ? 'Bday Drinks · ' + short(B.place) : cel[2], '#', ` data-dn="${d}" data-slot="drinks"`, B && B.place ? (B.time ? '~' + B.time : '') : B && B.time ? '~' + B.time : (cel[3] || '')); }
+    // keep each day's plans in time order; rows with no time sit where that kind of plan usually happens
+    plans = plans.split('</a>').filter(Boolean).map((h, i) => { const t = (h.match(/<time>([^<]*)<\/time>/) || [])[1] || '', m = mins(t.replace('~', ''));
+      const k = m < 9999 && /\d/.test(t) ? m : /class="ap"|>Après</.test(h) ? 960 : /class="bd"/.test(h) ? 1260 : 1140; return [k, i, h + '</a>']; })
+      .sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]).join('');
     if (d === 13) items += row('', HOUSE, 'Check out', '#house', '', C.checkOut || '10:00 AM') + row('', PLANE, 'Fly home', '#crew');
     const wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(2027, 2, d).getDay()];
     return `<div class="dc${d === today ? ' today' : d === hot ? ' big' : ''}${fold && d < today ? ' past' : ''}" data-d="${d}"${fold && d < today && !weekPast ? ' hidden' : ''}><div class="dch"><b>${d}</b><span class="wd">${wd}</span>${(C.celebrations || []).filter(x => x[0] === d).map(x => `<span class="bdpill"><svg viewBox="0 0 24 24" aria-hidden="true">${CAKEP}</svg>${esc(x[1])}</span>`).join('')}<small>DAY ${d - 5}</small>${d === today ? '<em>Today</em>' : ''}</div><div class="dcl"><div class="dg">${items}</div>${plans ? `<div class="dg">${plans}</div>` : ''}</div></div>`;
