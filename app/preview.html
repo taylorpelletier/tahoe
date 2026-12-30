@@ -2431,8 +2431,8 @@ const assets = [
 `
 ];
 // Deterministic frames allow seeking without restarting the storm.
-// (app) SP speeds up the pile building (0.5 = twice as fast); flakes still fall at their own speed
-const SP=.5, duration=9*SP+1, clamp=x=>Math.max(0,Math.min(1,x));
+// (app) SP speeds up the pile building (0.5 = twice as fast, 0.3 = about three times); flakes still fall at their own speed
+const SP=.3, duration=9*SP+1, clamp=x=>Math.max(0,Math.min(1,x));
 function ease(x){x=clamp(x);return x*x*(3-2*x)}
 function makeDrift(d,i){
   const pts=d.match(/-?[\d.]+/g).map(Number), n=i===2?3:4;
